@@ -114,7 +114,7 @@ def build_cms(images, key, gt_names, pred_names, cls_field, conf_thr, iou, gt_ma
         keep = np.ones(len(pred["boxes"]), bool)
         if "conf" in pred:
             keep &= pred["conf"] >= conf_thr
-        cls = np.zeros(len(pred["boxes"]), int) if cls_field is None else pred[cls_field]
+        cls = np.zeros(len(pred["boxes"]), int) if cls_field is None else pred[cls_field]  
         keep &= cls >= 0
         cms.append(image_confusion(pred["boxes"][keep], cls[keep], img["gt_boxes"],
                                    gt_map[img["gt_stage"]], img["ignore"],
@@ -174,7 +174,7 @@ def write_summary(results, boot, timing, split, out_dir):
                          f"{fmt(m['infected_f1'])} | {fmt(m['infected_recall'])} | "
                          f"{m['parasitemia_mae_pp']:.2f} | {fmt(m.get('image_sensitivity'))} | "
                          + " | ".join(fmt(m["per_class"][n]["f1"]) for n in names) + " |")
-    (out_dir / "summary.md").write_text("\n".join(lines) + "\n")
+    (out_dir / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return "\n".join(lines)
 
 
