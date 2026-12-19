@@ -13,6 +13,13 @@ Tasks:
     binary  Zelle -> uninfected / infected
     smear   ganzes Bild -> Multi-Label: welche der 4 Stadien kommen vor
 
+Knowledge Distillation (kleines Modell für Smartphone-Mikroskope):
+    python scripts/train.py --task stage --model mobilenet_v3_small --pretrained \
+        --teacher runs/<resnet18-run>/best.pt --kd-alpha 0.5 --kd-temperature 4
+
+--fraction verkleinert nur train. Val bleibt immer vollständig, sonst fehlen seltene
+Stadien und die Modellauswahl wird zum Zufall.
+
 Ergebnis in runs/<name>/: best.pt, history.json, metrics_val.json, config.json.
 Das Test-Set erst ganz am Schluss mit scripts/evaluate.py anfassen.
 """
@@ -32,8 +39,9 @@ sys.path.insert(0, str(ROOT))
 from src.data import (AUGMENTATIONS, NORMALIZATION_FILE, CellDataset, SmearDataset,  # noqa: E402
                       balanced_sampler, cell_transform, class_names, class_weights, load_cells,
                       load_smears, smear_transform, subsample_images)
-from src.engine import compute_metrics, fit, get_device, predict  # noqa: E402
-from src.models import build_model, count_parameters  # noqa: E402
+from src.engine import (DistillationLoss, compute_metrics, fit, get_device, predict,  # noqa: E402
+                        seed_everything, worker_init_fn)
+from src.models import build_model, count_parameters, load_checkpoint  # noqa: E402
 
 
 # Name, Anteil der Bilder, vorgeschlagene Epochen
@@ -43,7 +51,7 @@ PRESETS = [("Schnelltest", 0.05, 3), ("Klein", 0.2, 10), ("Mittel", 0.5, 15), ("
 def ask_fraction(train_df):
     """Menü: wie viel der Daten verwenden? Gibt (Anteil, vorgeschlagene Epochen) zurück."""
     n_img, n_rows = train_df["image_id"].nunique(), len(train_df)
-    print("\nWie viele Daten sollen verwendet werden? (Train und Val werden gleich verkleinert)")
+    print("\nWie viele Trainingsdaten sollen verwendet werden? (Val bleibt immer vollständig)")
     for k, (label, frac, ep) in enumerate(PRESETS, 1):
         print(f"  [{k}] {label:12s} {frac:5.0%}  ~{round(n_img * frac):5d} Bilder, "
               f"~{round(n_rows * frac):6d} Samples, {ep} Epochen vorgeschlagen")
@@ -106,12 +114,27 @@ def main():
                    help="domain: Farbe/JPEG/Auflösung/Schärfe gegen Kamera-Unterschiede (Standard)")
     p.add_argument("--balance", choices=["sampler", "loss", "none"], default="sampler",
                    help="Umgang mit Klassen-Ungleichgewicht (nur Zell-Tasks)")
+    p.add_argument("--backbone-lr", type=float, default=None,
+                   help="LR für alles ausser dem Kopf. Default mit --pretrained: lr/10")
+    p.add_argument("--warmup-epochs", type=int, default=None,
+                   help="lineares Warmup. Default: 1 mit --pretrained, sonst 0")
+    p.add_argument("--patience", type=int, default=None, help="Early Stopping (Epochen)")
+    p.add_argument("--amp", action="store_true", help="Mixed Precision (nur CUDA)")
+    p.add_argument("--samples-per-epoch", type=int, default=None,
+                   help="Zell-Tasks mit Sampler: so viele Samples pro Epoche ziehen (Default: alle)")
+    p.add_argument("--teacher", type=Path, default=None, help="best.pt eines Teacher-Modells (KD)")
+    p.add_argument("--kd-alpha", type=float, default=0.5, help="Gewicht des Distillation-Terms")
+    p.add_argument("--kd-temperature", type=float, default=4.0)
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--name", default=None, help="Ordnername unter runs/")
     args = p.parse_args()
 
-    torch.manual_seed(args.seed)
+    seed_everything(args.seed)
+    if args.pretrained:
+        args.backbone_lr = args.backbone_lr if args.backbone_lr is not None else args.lr / 10
+        args.warmup_epochs = 1 if args.warmup_epochs is None else args.warmup_epochs
+    args.warmup_epochs = args.warmup_epochs or 0
     img_size = args.img_size or (384 if args.task == "smear" else 96)
     names = class_names(args.task)
     multilabel = args.task == "smear"
@@ -128,21 +151,34 @@ def main():
     if args.epochs is None:
         args.epochs = ask_epochs(suggested) if interactive else suggested
     train_df = subsample_images(train_df, args.fraction, args.seed)
-    val_df = subsample_images(val_df, args.fraction, args.seed)
     train_ds, val_ds = make_datasets(args.task, img_size, train_df, val_df, args.augment)
     sampler = None
     if not multilabel and args.balance == "sampler":
-        sampler = balanced_sampler(train_ds.labels)
+        sampler = balanced_sampler(train_ds.labels, num_samples=args.samples_per_epoch,
+                                   seed=args.seed)
+    generator = torch.Generator().manual_seed(args.seed)
     train_loader = DataLoader(train_ds, args.batch_size, shuffle=sampler is None, sampler=sampler,
-                              num_workers=args.workers, pin_memory=device.type == "cuda")
+                              num_workers=args.workers, pin_memory=device.type == "cuda",
+                              worker_init_fn=worker_init_fn, generator=generator,
+                              persistent_workers=args.workers > 0)
     val_loader = DataLoader(val_ds, args.batch_size, num_workers=args.workers)
 
     model = build_model(args.model, len(names), args.pretrained)
     criterion = make_criterion(args.task, train_ds, len(names), args.balance)
+    if args.teacher:
+        if multilabel:
+            sys.exit("--teacher ist nur für Zell-Tasks (stage/binary) umgesetzt.")
+        teacher, tckpt = load_checkpoint(args.teacher, device)
+        if tckpt["task"] != args.task or list(tckpt["class_names"]) != list(names):
+            sys.exit(f"Teacher hat task {tckpt['task']}, erwartet {args.task}.")
+        if tckpt.get("img_size") != img_size:
+            print(f"Warnung: Teacher wurde mit img_size {tckpt.get('img_size')} trainiert.")
+        criterion = DistillationLoss(teacher, criterion, args.kd_alpha, args.kd_temperature)
     name = args.name or f"{datetime.now():%Y%m%d-%H%M}_{args.task}_{args.model}"
     out_dir = ROOT / "runs" / name
     normalization = json.loads(NORMALIZATION_FILE.read_text()) if NORMALIZATION_FILE.exists() else None
-    config = {**vars(args), "img_size": img_size, "class_names": list(names),
+    config = {**{k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
+              "img_size": img_size, "class_names": list(names),
               "normalization": normalization,
               "n_train": len(train_ds), "n_val": len(val_ds), "parameters": count_parameters(model)}
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -150,13 +186,15 @@ def main():
 
     norm = normalization["method"] if normalization else "unbekannt"
     print(f"\n{args.task} | {args.model} ({config['parameters']:,} Parameter) | {device} | "
-          f"{args.fraction:.0%} der Daten: train {len(train_ds)} / val {len(val_ds)} | "
+          f"{args.fraction:.0%} der Trainingsdaten: train {len(train_ds)} / val {len(val_ds)} | "
           f"{args.epochs} Epochen | Normalisierung {norm}, Augmentation {args.augment}\n"
           f"-> {out_dir}")
     fit(model, train_loader, val_loader, criterion, names, epochs=args.epochs, lr=args.lr,
-        multilabel=multilabel, device=device, out_dir=out_dir,
+        multilabel=multilabel, device=device, out_dir=out_dir, backbone_lr=args.backbone_lr,
+        warmup_epochs=args.warmup_epochs, patience=args.patience, amp=args.amp,
         checkpoint_extra={"task": args.task, "model": args.model, "img_size": img_size,
-                          "normalization": normalization})
+                          "normalization": normalization,
+                          "teacher": str(args.teacher) if args.teacher else None})
 
     best = torch.load(out_dir / "best.pt", map_location=device)
     model.load_state_dict(best["state_dict"])

@@ -288,7 +288,7 @@ def class_weights(labels, num_classes):
     return torch.tensor(weights / weights.mean(), dtype=torch.float32)
 
 
-def balanced_sampler(labels, power=0.5):
+def balanced_sampler(labels, power=0.5, num_samples=None, seed=None):
     """Zieht seltene Klassen öfter. power=1: voll ausbalanciert, 0: wie im Datensatz.
 
     >95 % der Zellen sind gesunde Erythrozyten; power=0.5 ist ein Kompromiss, bei dem
@@ -296,4 +296,6 @@ def balanced_sampler(labels, power=0.5):
     """
     counts = np.bincount(labels)
     weights = (1.0 / np.maximum(counts, 1)) ** power
-    return WeightedRandomSampler(weights[labels], num_samples=len(labels), replacement=True)
+    generator = torch.Generator().manual_seed(seed) if seed is not None else None
+    return WeightedRandomSampler(weights[labels], num_samples=num_samples or len(labels),
+                                 replacement=True, generator=generator)
