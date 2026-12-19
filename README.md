@@ -150,7 +150,17 @@ Jeder Lauf landet in `runs/<datum>_<task>_<modell>/` (`best.pt`, `history.json`,
 
 ## Ergebnisse
 
-Die vollständige Analyse mit allen Zahlen, Abbildungen und Einordnung steht in [docs/analyse.md](docs/analyse.md).
+Die vollständige Analyse mit allen Zahlen, Abbildungen und Einordnung steht in [docs/analyse.md](docs/analyse.md). Rohzahlen und Abbildungen liegen in [docs/analysis/](docs/analysis/).
+
+| Kennzahl (Zell-Ebene, annotierte Boxen) | val (gleiche Kamera) | test (andere Kamera) |
+|---|---|---|
+| ResNet18 vortr.: Macro-F1 Stadien | 83.2 % [78.6, 87.1] | 55.2 % [47.1, 64.3] |
+| ResNet18 vortr.: PR-AUC infiziert | 98.5 % | 94.1 % |
+| MobileNetV3-S + KD: PR-AUC infiziert (7× kleiner) | 98.0 % | 95.5 % |
+| Ganze Pipeline YOLO `cell` + CNN: Recall infiziert | 90.0 % | 78.9 % |
+| Ganze Pipeline Otsu/Watershed + CNN: Recall infiziert | 67.8 % | 65.7 % |
+
+Gepaarte Modellvergleiche: `python scripts/compare_runs.py` (Bootstrap über Bilder, EM-Label-Shift-Analyse).
 
 ## Vergleich: Segmentierung vs. YOLO (optional)
 

@@ -1,0 +1,1025 @@
+{
+  "split": "test",
+  "iou": 0.5,
+  "fraction": 1.0,
+  "results": {
+    "seg": {
+      "loc_precision": 0.7409379831644047,
+      "loc_recall": 0.7289166807503803,
+      "loc_f1": 0.73487817345374,
+      "count_rel_error": 0.2812913874574547,
+      "loc_recall_infected": 0.7326732673267327,
+      "n_images": 120,
+      "n_gt_cells": 5917,
+      "n_gt_infected": 303,
+      "conf": null
+    },
+    "yolo:cell_pretrained_Model1": {
+      "loc_precision": 0.9164280601288475,
+      "loc_recall": 0.8654723677539293,
+      "loc_f1": 0.8902216427640156,
+      "count_rel_error": 0.10128143648690972,
+      "loc_recall_infected": 0.8844884488448845,
+      "n_images": 120,
+      "n_gt_cells": 5917,
+      "n_gt_infected": 303,
+      "conf": 0.7,
+      "ap50": 0.9206865238819915
+    },
+    "yolo:cell_scratch_Model2": {
+      "loc_precision": 0.9310781476121563,
+      "loc_recall": 0.8698664863951326,
+      "loc_f1": 0.8994320664045435,
+      "count_rel_error": 0.1032691576727707,
+      "loc_recall_infected": 0.8382838283828383,
+      "n_images": 120,
+      "n_gt_cells": 5917,
+      "n_gt_infected": 303,
+      "conf": 0.65,
+      "ap50": 0.9319669664074515
+    },
+    "yolo:stage_e2e_Model3": {
+      "loc_precision": 0.9231826774359856,
+      "loc_recall": 0.9078925130978537,
+      "loc_f1": 0.9154737559645536,
+      "count_rel_error": 0.07684409989526121,
+      "loc_recall_infected": 0.5478547854785478,
+      "n_images": 120,
+      "n_gt_cells": 5917,
+      "n_gt_infected": 303,
+      "conf": 0.65,
+      "ap50": 0.9418506482501174
+    },
+    "seg+cnn": {
+      "loc_precision": 0.7409379831644047,
+      "loc_recall": 0.7289166807503803,
+      "loc_f1": 0.73487817345374,
+      "count_rel_error": 0.2812913874574547,
+      "loc_recall_infected": 0.7326732673267327,
+      "n_images": 120,
+      "n_gt_cells": 5917,
+      "n_gt_infected": 303,
+      "per_class": {
+        "rbc": {
+          "precision": 0.7370713119216113,
+          "recall": 0.7235482721767011,
+          "f1": 0.730247191011236,
+          "support": 5614
+        },
+        "leukocyte": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "ring": {
+          "precision": 0.5631067961165048,
+          "recall": 0.6863905325443787,
+          "f1": 0.6186666666666666,
+          "support": 169
+        },
+        "trophozoite": {
+          "precision": 0.4583333333333333,
+          "recall": 0.3963963963963964,
+          "f1": 0.4251207729468599,
+          "support": 111
+        },
+        "schizont": {
+          "precision": 0.4,
+          "recall": 0.18181818181818182,
+          "f1": 0.25000000000000006,
+          "support": 11
+        },
+        "gametocyte": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 12
+        }
+      },
+      "macro_f1_present": 0.4048069261249525,
+      "infected_precision": 0.6482084690553745,
+      "infected_recall": 0.6567656765676567,
+      "infected_f1": 0.6524590163934425,
+      "parasitemia_mae_pp": 2.1281241771178783,
+      "image_sensitivity": 0.9130434782608695,
+      "image_specificity": 0.4,
+      "conf": null
+    },
+    "yolo:cell_pretrained_Model1+cnn": {
+      "loc_precision": 0.9164280601288475,
+      "loc_recall": 0.8654723677539293,
+      "loc_f1": 0.8902216427640156,
+      "count_rel_error": 0.10128143648690972,
+      "loc_recall_infected": 0.8844884488448845,
+      "n_images": 120,
+      "n_gt_cells": 5917,
+      "n_gt_infected": 303,
+      "per_class": {
+        "rbc": {
+          "precision": 0.9163657099410758,
+          "recall": 0.8587459921624511,
+          "f1": 0.8866206896551725,
+          "support": 5614
+        },
+        "leukocyte": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "ring": {
+          "precision": 0.5423728813559322,
+          "recall": 0.757396449704142,
+          "f1": 0.6320987654320988,
+          "support": 169
+        },
+        "trophozoite": {
+          "precision": 0.6931818181818182,
+          "recall": 0.5495495495495496,
+          "f1": 0.6130653266331658,
+          "support": 111
+        },
+        "schizont": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 11
+        },
+        "gametocyte": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 12
+        }
+      },
+      "macro_f1_present": 0.4263569563440875,
+      "infected_precision": 0.7331288343558282,
+      "infected_recall": 0.7887788778877888,
+      "infected_f1": 0.7599364069952305,
+      "parasitemia_mae_pp": 2.14592613119746,
+      "image_sensitivity": 0.9217391304347826,
+      "image_specificity": 0.8,
+      "conf": 0.7
+    },
+    "yolo:cell_scratch_Model2+cnn": {
+      "loc_precision": 0.9310781476121563,
+      "loc_recall": 0.8698664863951326,
+      "loc_f1": 0.8994320664045435,
+      "count_rel_error": 0.1032691576727707,
+      "loc_recall_infected": 0.8382838283828383,
+      "n_images": 120,
+      "n_gt_cells": 5917,
+      "n_gt_infected": 303,
+      "per_class": {
+        "rbc": {
+          "precision": 0.9326941514860978,
+          "recall": 0.8664054150338439,
+          "f1": 0.8983285621941084,
+          "support": 5614
+        },
+        "leukocyte": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "ring": {
+          "precision": 0.5575221238938053,
+          "recall": 0.7455621301775148,
+          "f1": 0.6379746835443038,
+          "support": 169
+        },
+        "trophozoite": {
+          "precision": 0.6626506024096386,
+          "recall": 0.4954954954954955,
+          "f1": 0.5670103092783505,
+          "support": 111
+        },
+        "schizont": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 11
+        },
+        "gametocyte": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 12
+        }
+      },
+      "macro_f1_present": 0.42066271100335245,
+      "infected_precision": 0.7115384615384616,
+      "infected_recall": 0.7326732673267327,
+      "infected_f1": 0.7219512195121952,
+      "parasitemia_mae_pp": 2.3317942726529535,
+      "image_sensitivity": 0.9130434782608695,
+      "image_specificity": 0.4,
+      "conf": 0.65
+    },
+    "yolo:stage_e2e_Model3+cnn": {
+      "loc_precision": 0.9231826774359856,
+      "loc_recall": 0.9078925130978537,
+      "loc_f1": 0.9154737559645536,
+      "count_rel_error": 0.07684409989526121,
+      "loc_recall_infected": 0.5478547854785478,
+      "n_images": 120,
+      "n_gt_cells": 5917,
+      "n_gt_infected": 303,
+      "per_class": {
+        "rbc": {
+          "precision": 0.9231593995711223,
+          "recall": 0.9201995012468828,
+          "f1": 0.9216770740410348,
+          "support": 5614
+        },
+        "leukocyte": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "ring": {
+          "precision": 0.5081967213114754,
+          "recall": 0.5502958579881657,
+          "f1": 0.5284090909090909,
+          "support": 169
+        },
+        "trophozoite": {
+          "precision": 0.5675675675675675,
+          "recall": 0.1891891891891892,
+          "f1": 0.28378378378378377,
+          "support": 111
+        },
+        "schizont": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 11
+        },
+        "gametocyte": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 12
+        }
+      },
+      "macro_f1_present": 0.3467739897467819,
+      "infected_precision": 0.6199095022624435,
+      "infected_recall": 0.4521452145214521,
+      "infected_f1": 0.5229007633587786,
+      "parasitemia_mae_pp": 2.923402163453143,
+      "image_sensitivity": 0.7478260869565218,
+      "image_specificity": 0.6,
+      "conf": 0.65
+    },
+    "yolo:stage_e2e_Model3 e2e": {
+      "loc_precision": 0.9231826774359856,
+      "loc_recall": 0.9078925130978537,
+      "loc_f1": 0.9154737559645536,
+      "count_rel_error": 0.07684409989526121,
+      "loc_recall_infected": 0.5478547854785478,
+      "n_images": 120,
+      "n_gt_cells": 5917,
+      "n_gt_infected": 303,
+      "per_class": {
+        "rbc": {
+          "precision": 0.9025658807212206,
+          "recall": 0.9273245457784112,
+          "f1": 0.9147777192057635,
+          "support": 5614
+        },
+        "leukocyte": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "ring": {
+          "precision": 0.5862068965517241,
+          "recall": 0.10059171597633136,
+          "f1": 0.17171717171717174,
+          "support": 169
+        },
+        "trophozoite": {
+          "precision": 0.6363636363636364,
+          "recall": 0.12612612612612611,
+          "f1": 0.2105263157894737,
+          "support": 111
+        },
+        "schizont": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 11
+        },
+        "gametocyte": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 12
+        }
+      },
+      "macro_f1_present": 0.2594042413424818,
+      "infected_precision": 0.9019607843137255,
+      "infected_recall": 0.15181518151815182,
+      "infected_f1": 0.2598870056497175,
+      "parasitemia_mae_pp": 4.818744244839915,
+      "image_sensitivity": 0.3739130434782609,
+      "image_specificity": 1.0,
+      "conf": 0.65
+    },
+    "yolo:stage_e2e_Model3 e2e-pc": {
+      "loc_precision": 0.9288865360861126,
+      "loc_recall": 0.8896400202805476,
+      "loc_f1": 0.9088397790055248,
+      "count_rel_error": 0.08329107489022854,
+      "loc_recall_infected": 0.594059405940594,
+      "n_images": 120,
+      "n_gt_cells": 5917,
+      "n_gt_infected": 303,
+      "per_class": {
+        "rbc": {
+          "precision": 0.9098067287043665,
+          "recall": 0.9055931599572498,
+          "f1": 0.9076950544545617,
+          "support": 5614
+        },
+        "leukocyte": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "ring": {
+          "precision": 0.45454545454545453,
+          "recall": 0.029585798816568046,
+          "f1": 0.05555555555555555,
+          "support": 169
+        },
+        "trophozoite": {
+          "precision": 0.6417910447761194,
+          "recall": 0.38738738738738737,
+          "f1": 0.4831460674157303,
+          "support": 111
+        },
+        "schizont": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 11
+        },
+        "gametocyte": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 12
+        }
+      },
+      "macro_f1_present": 0.2892793354851695,
+      "infected_precision": 0.9113924050632911,
+      "infected_recall": 0.2376237623762376,
+      "infected_f1": 0.3769633507853403,
+      "parasitemia_mae_pp": 4.350283593715676,
+      "image_sensitivity": 0.5043478260869565,
+      "image_specificity": 1.0,
+      "conf": [
+        0.7,
+        0.5,
+        0.75,
+        0.35,
+        0.175,
+        0.35
+      ]
+    }
+  },
+  "bootstrap": {
+    "loc_f1": {
+      "seg": {
+        "value": 0.73487817345374,
+        "ci95": [
+          0.7031280360322846,
+          0.7653060038548544
+        ]
+      },
+      "yolo:cell_pretrained_Model1": {
+        "value": 0.8902216427640156,
+        "ci95": [
+          0.8763747310912569,
+          0.9031767062395195
+        ],
+        "diff_vs_baseline": 0.15534346931027565,
+        "diff_ci95": [
+          0.13413514826666081,
+          0.17732758726286782
+        ],
+        "p_not_better": 0.0
+      },
+      "yolo:cell_scratch_Model2": {
+        "value": 0.8994320664045435,
+        "ci95": [
+          0.8835258266936518,
+          0.9139927251951703
+        ],
+        "diff_vs_baseline": 0.16455389295080358,
+        "diff_ci95": [
+          0.1444884917192422,
+          0.18516726118291277
+        ],
+        "p_not_better": 0.0
+      },
+      "yolo:stage_e2e_Model3": {
+        "value": 0.9154737559645536,
+        "ci95": [
+          0.9076025565606933,
+          0.9227546822750922
+        ],
+        "diff_vs_baseline": 0.18059558251081365,
+        "diff_ci95": [
+          0.15420601032864825,
+          0.2100834670166915
+        ],
+        "p_not_better": 0.0
+      }
+    },
+    "loc_recall_infected": {
+      "seg": {
+        "value": 0.7326732673267327,
+        "ci95": [
+          0.6571129995406523,
+          0.8020151705816555
+        ]
+      },
+      "yolo:cell_pretrained_Model1": {
+        "value": 0.8844884488448845,
+        "ci95": [
+          0.8410591241434751,
+          0.9283544726301736
+        ],
+        "diff_vs_baseline": 0.15181518151815188,
+        "diff_ci95": [
+          0.0946328568933097,
+          0.21382753759398498
+        ],
+        "p_not_better": 0.0
+      },
+      "yolo:cell_scratch_Model2": {
+        "value": 0.8382838283828383,
+        "ci95": [
+          0.7880794701986755,
+          0.8856232492997198
+        ],
+        "diff_vs_baseline": 0.10561056105610567,
+        "diff_ci95": [
+          0.05015417823003389,
+          0.16782093449070928
+        ],
+        "p_not_better": 0.0005
+      },
+      "yolo:stage_e2e_Model3": {
+        "value": 0.5478547854785478,
+        "ci95": [
+          0.47945077215124926,
+          0.6132427409988385
+        ],
+        "diff_vs_baseline": -0.18481848184818483,
+        "diff_ci95": [
+          -0.2634925997425997,
+          -0.10713724168912847
+        ],
+        "p_not_better": 1.0
+      }
+    },
+    "pairs_loc_f1": {
+      "seg vs yolo:cell_pretrained_Model1": {
+        "diff": -0.15534346931027565,
+        "ci95": [
+          -0.17732758726286782,
+          -0.13413514826666084
+        ],
+        "p_a_not_better": 1.0
+      },
+      "seg vs yolo:cell_scratch_Model2": {
+        "diff": -0.16455389295080358,
+        "ci95": [
+          -0.18516726118291277,
+          -0.1444884917192422
+        ],
+        "p_a_not_better": 1.0
+      },
+      "seg vs yolo:stage_e2e_Model3": {
+        "diff": -0.18059558251081365,
+        "ci95": [
+          -0.21008346701669153,
+          -0.15420601032864828
+        ],
+        "p_a_not_better": 1.0
+      },
+      "yolo:cell_pretrained_Model1 vs yolo:cell_scratch_Model2": {
+        "diff": -0.009210423640527932,
+        "ci95": [
+          -0.014476786954447481,
+          -0.003498514944480373
+        ],
+        "p_a_not_better": 0.9995
+      },
+      "yolo:cell_pretrained_Model1 vs yolo:stage_e2e_Model3": {
+        "diff": -0.025252113200537996,
+        "ci95": [
+          -0.034964403527149676,
+          -0.0162184383548561
+        ],
+        "p_a_not_better": 1.0
+      },
+      "yolo:cell_scratch_Model2 vs yolo:stage_e2e_Model3": {
+        "diff": -0.016041689560010064,
+        "ci95": [
+          -0.02866530759446787,
+          -0.005098279975726426
+        ],
+        "p_a_not_better": 0.9995
+      }
+    },
+    "pairs_loc_recall_infected": {
+      "seg vs yolo:cell_pretrained_Model1": {
+        "diff": -0.15181518151815188,
+        "ci95": [
+          -0.21382753759398504,
+          -0.09463285689330973
+        ],
+        "p_a_not_better": 1.0
+      },
+      "seg vs yolo:cell_scratch_Model2": {
+        "diff": -0.10561056105610567,
+        "ci95": [
+          -0.16782093449070934,
+          -0.05015417823003396
+        ],
+        "p_a_not_better": 0.9995
+      },
+      "seg vs yolo:stage_e2e_Model3": {
+        "diff": 0.18481848184818483,
+        "ci95": [
+          0.10713724168912843,
+          0.2634925997425997
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:cell_pretrained_Model1 vs yolo:cell_scratch_Model2": {
+        "diff": 0.04620462046204621,
+        "ci95": [
+          0.011385836385836312,
+          0.07972059643255291
+        ],
+        "p_a_not_better": 0.004
+      },
+      "yolo:cell_pretrained_Model1 vs yolo:stage_e2e_Model3": {
+        "diff": 0.3366336633663367,
+        "ci95": [
+          0.27355012265561623,
+          0.4035087719298246
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:cell_scratch_Model2 vs yolo:stage_e2e_Model3": {
+        "diff": 0.2904290429042905,
+        "ci95": [
+          0.22290172462319363,
+          0.3604389866672687
+        ],
+        "p_a_not_better": 0.0
+      }
+    },
+    "macro_f1_present": {
+      "seg+cnn": {
+        "value": 0.4048069261249525,
+        "ci95": [
+          0.34358781522799664,
+          0.47145380023667033
+        ]
+      },
+      "yolo:cell_pretrained_Model1+cnn": {
+        "value": 0.4263569563440875,
+        "ci95": [
+          0.4004016312601712,
+          0.45198936569253406
+        ],
+        "diff_vs_baseline": 0.021550030219134986,
+        "diff_ci95": [
+          -0.044501945001085494,
+          0.08191309558021691
+        ],
+        "p_not_better": 0.2515
+      },
+      "yolo:cell_scratch_Model2+cnn": {
+        "value": 0.42066271100335245,
+        "ci95": [
+          0.39762394892169306,
+          0.4428131383711674
+        ],
+        "diff_vs_baseline": 0.015855784878399948,
+        "diff_ci95": [
+          -0.050902523843340264,
+          0.07581598085169369
+        ],
+        "p_not_better": 0.3055
+      },
+      "yolo:stage_e2e_Model3+cnn": {
+        "value": 0.3467739897467819,
+        "ci95": [
+          0.32000396653480107,
+          0.37199111014044517
+        ],
+        "diff_vs_baseline": -0.058032936378170585,
+        "diff_ci95": [
+          -0.1273052858701872,
+          0.0040080028157740396
+        ],
+        "p_not_better": 0.963
+      },
+      "yolo:stage_e2e_Model3 e2e": {
+        "value": 0.2594042413424818,
+        "ci95": [
+          0.23635225127177575,
+          0.2817620018180185
+        ],
+        "diff_vs_baseline": -0.1454026847824707,
+        "diff_ci95": [
+          -0.2147668770156258,
+          -0.08213133241035094
+        ],
+        "p_not_better": 1.0
+      },
+      "yolo:stage_e2e_Model3 e2e-pc": {
+        "value": 0.2892793354851695,
+        "ci95": [
+          0.26717919747791496,
+          0.30952649709527214
+        ],
+        "diff_vs_baseline": -0.11552759063978302,
+        "diff_ci95": [
+          -0.18267122380138764,
+          -0.0552280071250401
+        ],
+        "p_not_better": 1.0
+      }
+    },
+    "infected_recall": {
+      "seg+cnn": {
+        "value": 0.6567656765676567,
+        "ci95": [
+          0.5807428371067923,
+          0.7291038886497344
+        ]
+      },
+      "yolo:cell_pretrained_Model1+cnn": {
+        "value": 0.7887788778877888,
+        "ci95": [
+          0.7325942644715878,
+          0.8446611135628126
+        ],
+        "diff_vs_baseline": 0.13201320132013206,
+        "diff_ci95": [
+          0.07341630591630594,
+          0.1914292608506133
+        ],
+        "p_not_better": 0.0
+      },
+      "yolo:cell_scratch_Model2+cnn": {
+        "value": 0.7326732673267327,
+        "ci95": [
+          0.6749874161073826,
+          0.7909175084175084
+        ],
+        "diff_vs_baseline": 0.07590759075907594,
+        "diff_ci95": [
+          0.02265189476980891,
+          0.13461700336700344
+        ],
+        "p_not_better": 0.0015
+      },
+      "yolo:stage_e2e_Model3+cnn": {
+        "value": 0.4521452145214521,
+        "ci95": [
+          0.38235043164023286,
+          0.517990516677567
+        ],
+        "diff_vs_baseline": -0.2046204620462046,
+        "diff_ci95": [
+          -0.28271296915289845,
+          -0.12870204658949871
+        ],
+        "p_not_better": 1.0
+      },
+      "yolo:stage_e2e_Model3 e2e": {
+        "value": 0.15181518151815182,
+        "ci95": [
+          0.1111111111111111,
+          0.19594594594594594
+        ],
+        "diff_vs_baseline": -0.504950495049505,
+        "diff_ci95": [
+          -0.5855575179427183,
+          -0.41719124473712627
+        ],
+        "p_not_better": 1.0
+      },
+      "yolo:stage_e2e_Model3 e2e-pc": {
+        "value": 0.2376237623762376,
+        "ci95": [
+          0.18811881188118812,
+          0.295303804724259
+        ],
+        "diff_vs_baseline": -0.4191419141914191,
+        "diff_ci95": [
+          -0.5,
+          -0.32899022801302935
+        ],
+        "p_not_better": 1.0
+      }
+    },
+    "pairs_macro_f1": {
+      "seg+cnn vs yolo:cell_pretrained_Model1+cnn": {
+        "diff": -0.021550030219134986,
+        "ci95": [
+          -0.08191309558021692,
+          0.04450194500108544
+        ],
+        "p_a_not_better": 0.7485
+      },
+      "seg+cnn vs yolo:cell_scratch_Model2+cnn": {
+        "diff": -0.015855784878399948,
+        "ci95": [
+          -0.07581598085169369,
+          0.050902523843340215
+        ],
+        "p_a_not_better": 0.6945
+      },
+      "seg+cnn vs yolo:stage_e2e_Model3+cnn": {
+        "diff": 0.058032936378170585,
+        "ci95": [
+          -0.004008002815774096,
+          0.12730528587018716
+        ],
+        "p_a_not_better": 0.037
+      },
+      "seg+cnn vs yolo:stage_e2e_Model3 e2e": {
+        "diff": 0.1454026847824707,
+        "ci95": [
+          0.08213133241035094,
+          0.2147668770156258
+        ],
+        "p_a_not_better": 0.0
+      },
+      "seg+cnn vs yolo:stage_e2e_Model3 e2e-pc": {
+        "diff": 0.11552759063978302,
+        "ci95": [
+          0.055228007125040085,
+          0.1826712238013876
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:cell_pretrained_Model1+cnn vs yolo:cell_scratch_Model2+cnn": {
+        "diff": 0.005694245340735038,
+        "ci95": [
+          -0.00731892450394093,
+          0.017899160158038194
+        ],
+        "p_a_not_better": 0.2045
+      },
+      "yolo:cell_pretrained_Model1+cnn vs yolo:stage_e2e_Model3+cnn": {
+        "diff": 0.07958296659730557,
+        "ci95": [
+          0.058163829855317324,
+          0.1025271709200633
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:cell_pretrained_Model1+cnn vs yolo:stage_e2e_Model3 e2e": {
+        "diff": 0.1669527150016057,
+        "ci95": [
+          0.13472853241045338,
+          0.19712359150215258
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:cell_pretrained_Model1+cnn vs yolo:stage_e2e_Model3 e2e-pc": {
+        "diff": 0.137077620858918,
+        "ci95": [
+          0.11029371389372988,
+          0.16316922459367503
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:cell_scratch_Model2+cnn vs yolo:stage_e2e_Model3+cnn": {
+        "diff": 0.07388872125657053,
+        "ci95": [
+          0.051547755595456234,
+          0.09671210392597455
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:cell_scratch_Model2+cnn vs yolo:stage_e2e_Model3 e2e": {
+        "diff": 0.16125846966087065,
+        "ci95": [
+          0.13107110510488557,
+          0.1903374858464171
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:cell_scratch_Model2+cnn vs yolo:stage_e2e_Model3 e2e-pc": {
+        "diff": 0.13138337551818297,
+        "ci95": [
+          0.10501671583946404,
+          0.1577696380953903
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:stage_e2e_Model3+cnn vs yolo:stage_e2e_Model3 e2e": {
+        "diff": 0.08736974840430012,
+        "ci95": [
+          0.06058404450521074,
+          0.11292669742947527
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:stage_e2e_Model3+cnn vs yolo:stage_e2e_Model3 e2e-pc": {
+        "diff": 0.05749465426161243,
+        "ci95": [
+          0.030746867133512993,
+          0.0850117954734232
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:stage_e2e_Model3 e2e vs yolo:stage_e2e_Model3 e2e-pc": {
+        "diff": -0.029875094142687686,
+        "ci95": [
+          -0.05177252006864306,
+          -0.007464818449719933
+        ],
+        "p_a_not_better": 0.997
+      }
+    },
+    "pairs_infected_recall": {
+      "seg+cnn vs yolo:cell_pretrained_Model1+cnn": {
+        "diff": -0.13201320132013206,
+        "ci95": [
+          -0.19142926085061335,
+          -0.07341630591630599
+        ],
+        "p_a_not_better": 1.0
+      },
+      "seg+cnn vs yolo:cell_scratch_Model2+cnn": {
+        "diff": -0.07590759075907594,
+        "ci95": [
+          -0.13461700336700344,
+          -0.02265189476980892
+        ],
+        "p_a_not_better": 0.9985
+      },
+      "seg+cnn vs yolo:stage_e2e_Model3+cnn": {
+        "diff": 0.2046204620462046,
+        "ci95": [
+          0.12870204658949866,
+          0.2827129691528983
+        ],
+        "p_a_not_better": 0.0
+      },
+      "seg+cnn vs yolo:stage_e2e_Model3 e2e": {
+        "diff": 0.504950495049505,
+        "ci95": [
+          0.4171912447371262,
+          0.5855575179427183
+        ],
+        "p_a_not_better": 0.0
+      },
+      "seg+cnn vs yolo:stage_e2e_Model3 e2e-pc": {
+        "diff": 0.4191419141914191,
+        "ci95": [
+          0.32899022801302935,
+          0.5
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:cell_pretrained_Model1+cnn vs yolo:cell_scratch_Model2+cnn": {
+        "diff": 0.05610561056105612,
+        "ci95": [
+          0.02032884734500818,
+          0.09032988829731702
+        ],
+        "p_a_not_better": 0.001
+      },
+      "yolo:cell_pretrained_Model1+cnn vs yolo:stage_e2e_Model3+cnn": {
+        "diff": 0.33663366336633666,
+        "ci95": [
+          0.2744429380796135,
+          0.4034060948467727
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:cell_pretrained_Model1+cnn vs yolo:stage_e2e_Model3 e2e": {
+        "diff": 0.636963696369637,
+        "ci95": [
+          0.5655097451274363,
+          0.7055055871038651
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:cell_pretrained_Model1+cnn vs yolo:stage_e2e_Model3 e2e-pc": {
+        "diff": 0.5511551155115512,
+        "ci95": [
+          0.47523924633266007,
+          0.6233776508301825
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:cell_scratch_Model2+cnn vs yolo:stage_e2e_Model3+cnn": {
+        "diff": 0.28052805280528054,
+        "ci95": [
+          0.21629411379201122,
+          0.3447231741272221
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:cell_scratch_Model2+cnn vs yolo:stage_e2e_Model3 e2e": {
+        "diff": 0.5808580858085808,
+        "ci95": [
+          0.5054935064935064,
+          0.6527378150517674
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:cell_scratch_Model2+cnn vs yolo:stage_e2e_Model3 e2e-pc": {
+        "diff": 0.49504950495049505,
+        "ci95": [
+          0.4141387559808612,
+          0.5714285714285714
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:stage_e2e_Model3+cnn vs yolo:stage_e2e_Model3 e2e": {
+        "diff": 0.3003300330033003,
+        "ci95": [
+          0.22556838745763827,
+          0.3754133568696675
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:stage_e2e_Model3+cnn vs yolo:stage_e2e_Model3 e2e-pc": {
+        "diff": 0.2145214521452145,
+        "ci95": [
+          0.11593463472345461,
+          0.3071961393252953
+        ],
+        "p_a_not_better": 0.0
+      },
+      "yolo:stage_e2e_Model3 e2e vs yolo:stage_e2e_Model3 e2e-pc": {
+        "diff": -0.08580858085808579,
+        "ci95": [
+          -0.13759547375319187,
+          -0.038967289043277106
+        ],
+        "p_a_not_better": 1.0
+      }
+    }
+  },
+  "ms_per_image": {
+    "seg": 333.28320991689304,
+    "yolo:cell_pretrained_Model1": 200.53519845860137,
+    "yolo:cell_scratch_Model2": 194.19960136662365,
+    "yolo:stage_e2e_Model3": 194.8648235582065,
+    "cnn": 3.258106799325367
+  },
+  "operating_points": {
+    "yolo:cell_pretrained_Model1": {
+      "conf": 0.7,
+      "ap50": 0.9206865238819915,
+      "f1_at_conf": 0.9083646616541352
+    },
+    "yolo:cell_scratch_Model2": {
+      "conf": 0.65,
+      "ap50": 0.9319669664074515,
+      "f1_at_conf": 0.9164235590948514
+    },
+    "yolo:stage_e2e_Model3": {
+      "conf": 0.65,
+      "ap50": 0.9418506482501174,
+      "f1_at_conf": 0.9149103491664045,
+      "conf_per_class": [
+        0.7,
+        0.5,
+        0.75,
+        0.35,
+        0.175,
+        0.35
+      ]
+    }
+  },
+  "yolo": {
+    "yolo:cell_pretrained_Model1": "runs/yolo/cell_pretrained_Model1/weights/best.pt",
+    "yolo:cell_scratch_Model2": "runs/yolo/cell_scratch_Model2/weights/best.pt",
+    "yolo:stage_e2e_Model3": "runs/yolo/stage_e2e_Model3/weights/best.pt"
+  },
+  "cell_model": "runs/resnet18_pre/best.pt"
+}
