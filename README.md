@@ -112,7 +112,17 @@ Auswahl [1]:
 Epochen [3]:
 ```
 
-Mit `--fraction 0.1 --epochs 5` wird nicht gefragt (z. B. für Skripte oder Server). Die Teilmenge wird nach Bildern gezogen und ist mit gleichem `--seed` immer dieselbe, Läufe bleiben also vergleichbar. Für finale Resultate im Bericht immer `--fraction 1` verwenden.
+Mit `--fraction 0.1 --epochs 5` wird nicht gefragt (z. B. für Skripte oder Server). Die Teilmenge wird nach Bildern gezogen und ist mit gleichem `--seed` immer dieselbe, Läufe bleiben also vergleichbar. `--fraction` verkleinert nur train; **val bleibt immer vollständig**, sonst fehlen seltene Stadien und die Modellauswahl wird zum Zufall. Für finale Resultate im Bericht immer `--fraction 1` verwenden.
+
+Das beste Modell wird nach `macro_f1_present` auf val gewählt (Macro-F1 nur über Klassen, die in val vorkommen). `history.json` enthält pro Epoche Train-Loss, Val-Loss, Macro-F1 und F1 pro Klasse. `random`, `numpy` und `torch` werden geseedet.
+
+| Option | Wirkung |
+|---|---|
+| `--samples-per-epoch N` | Balanced Sampler zieht N Zellen pro Epoche (Standard: alle). Spart Zeit auf CPU |
+| `--backbone-lr`, `--warmup-epochs` | Feintuning: mit `--pretrained` automatisch Backbone-LR = lr/10 und 1 Epoche Warmup |
+| `--patience N` | Early Stopping |
+| `--amp` | Mixed Precision (nur CUDA) |
+| `--teacher runs/<x>/best.pt`, `--kd-alpha`, `--kd-temperature` | Knowledge Distillation (Hinton et al. 2015) |
 
 ```bash
 python scripts/train.py --task stage --model simplecnn                     # mit Abfrage
@@ -125,9 +135,22 @@ python scripts/evaluate.py runs/<name>/best.pt --split test   # erst ganz am Sch
 
 python scripts/evaluate_segmentation.py --split val --show 3  # findet die Segmentierung die Zellen?
 python scripts/predict.py <bild.png> runs/<name>/best.pt      # ganze Pipeline auf einem neuen Bild
+
+# Knowledge Distillation: grosses Modell als Teacher, kleines als Student
+python scripts/train.py --task stage --model resnet18 --pretrained --fraction 1 --name resnet18_pre
+python scripts/train.py --task stage --model mobilenet_v3_small --pretrained --fraction 1 \
+    --teacher runs/resnet18_pre/best.pt --name mobilenet_pre_kd
+python scripts/export_model.py runs/mobilenet_pre_kd/best.pt     # ONNX, Parameter, MACs, Latenz CPU
+
+# Gesamtauswertung für den Bericht: val + test, Bootstrap-CIs über Bilder, Abbildungen
+python scripts/report.py runs/resnet18_pre runs/mobilenet_pre runs/mobilenet_pre_kd runs/simplecnn_scratch
 ```
 
 Jeder Lauf landet in `runs/<datum>_<task>_<modell>/` (`best.pt`, `history.json`, `config.json`, `metrics_val.json`). `runs/` ist nicht im Repo.
+
+## Ergebnisse
+
+Die vollständige Analyse mit allen Zahlen, Abbildungen und Einordnung steht in [docs/analyse.md](docs/analyse.md).
 
 ## Vergleich: Segmentierung vs. YOLO (optional)
 
