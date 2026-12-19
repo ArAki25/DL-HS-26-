@@ -99,7 +99,8 @@ def main():
                 sess = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
                 run = lambda x: sess.run(None, {"image": x.numpy()})  # noqa: E731
                 out["onnx_latency_ms_per_cell_bs1"] = latency_ms(run, x1, args.runs)
-                ref = model(x1).numpy()
+                with torch.no_grad():
+                    ref = model(x1).numpy()
                 out["onnx_max_abs_diff"] = float(np.abs(run(x1)[0] - ref).max())
             except ImportError:
                 out["onnx_note"] = "onnxruntime nicht installiert, nur Export"

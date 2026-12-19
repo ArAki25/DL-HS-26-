@@ -177,7 +177,7 @@ def write_summary(results, boot, timing, split, out_dir):
              "Zählfehler | AP50 | ms/Bild |",
              "|---|---|---|---|---|---|---|---|---|"]
     for name, m in results.items():
-        if "+cnn" in name or name.endswith(" e2e"):
+        if name not in boot["loc_f1"]:  # Klassen-Pipelines (+cnn, e2e, e2e-pc) haben eigene Tabelle
             continue
         b = boot["loc_f1"][name]
         diff = (f"{b['diff_vs_baseline'] * 100:+.1f} [{b['diff_ci95'][0] * 100:+.1f}, "
@@ -290,7 +290,18 @@ def main():
 
     images = load_ground_truth(args.split, args.fraction)
     print(f"{args.split}: {len(images)} Bilder, {sum(len(i['gt_boxes']) for i in images)} Zellen")
-    timing = collect_predictions(images, detectors, cell_model, normalizer, device)
+    # Vorhersagen cachen: IoU-Varianten und Neuauswertungen brauchen keine neue Inferenz
+    import hashlib
+    import pickle
+    key = json.dumps([args.split, args.fraction, [str(w) for w in args.yolo], str(args.cell_model)])
+    cache = ROOT / "runs" / "compare" / f"cache_{args.split}_{hashlib.md5(key.encode()).hexdigest()[:10]}.pkl"
+    if cache.exists():
+        images, timing = pickle.loads(cache.read_bytes())
+        print(f"Vorhersagen aus Cache: {cache.name}")
+    else:
+        timing = collect_predictions(images, detectors, cell_model, normalizer, device)
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_bytes(pickle.dumps((images, timing)))
 
     op_file = args.op_file or ROOT / "runs" / "compare" / "val" / "operating_points.json"
     if args.split == "val":
