@@ -7,7 +7,10 @@ Damit der Vergleich fair ist, laufen alle Methoden durch exakt denselben Code:
 2. 'difficult'-Zellen sind keine Ground Truth, aber auch kein Hintergrund: eine sonst
    unzugeordnete Vorhersage, die eine difficult-Box mit IoU >= Schwelle trifft, wird
    ignoriert (wie "crowd" bei COCO). Gilt für jede Methode gleich.
-3. Pro Bild eine Detektions-Konfusionsmatrix cm[g, p] mit einer zusätzlichen Zeile/Spalte
+3. Am Bildrand angeschnittene Zellen sind in BBBC041 meist nicht annotiert. Eine unzugeordnete
+   Vorhersage, die näher als EDGE_MARGIN Pixel am Rand liegt, wird deshalb ebenfalls ignoriert
+   statt als FP gezählt. Annotierte Randzellen bleiben Ground Truth (Treffer = TP, verpasst = FN).
+4. Pro Bild eine Detektions-Konfusionsmatrix cm[g, p] mit einer zusätzlichen Zeile/Spalte
    "Hintergrund" (letzter Index): unzugeordnete GT -> cm[g, bg] (FN), unzugeordnete
    Vorhersage -> cm[bg, p] (FP). Alle Metriken (Lokalisierung, pro Klasse, Parasitämie,
    Bild-Ebene) werden daraus berechnet, damit auch das Bootstrap über Bilder billig ist.
@@ -19,10 +22,23 @@ import numpy as np
 
 from .segmentation import box_iou, match_boxes
 
+EDGE_MARGIN = 5  # Pixel im Originalbild
+
+
+def touches_edge(boxes, image_shape, margin=EDGE_MARGIN):
+    """True für Boxen (r0, c0, r1, c1), die näher als margin Pixel am Bildrand liegen."""
+    h, w = image_shape
+    boxes = np.asarray(boxes, float).reshape(-1, 4)
+    return ((boxes[:, 0] < margin) | (boxes[:, 1] < margin)
+            | (boxes[:, 2] > h - margin) | (boxes[:, 3] > w - margin))
+
 
 def image_confusion(pred_boxes, pred_cls, gt_boxes, gt_cls, ignore_boxes, n_gt, n_pred,
-                    iou_threshold=0.5):
-    """Konfusionsmatrix (n_gt + 1) x (n_pred + 1) für ein Bild, letzter Index = Hintergrund."""
+                    iou_threshold=0.5, image_shape=None):
+    """Konfusionsmatrix (n_gt + 1) x (n_pred + 1) für ein Bild, letzter Index = Hintergrund.
+
+    image_shape=(h, w): unzugeordnete Vorhersagen am Bildrand ignorieren (None: als FP zählen).
+    """
     pred_boxes = np.asarray(pred_boxes, float).reshape(-1, 4)
     gt_boxes = np.asarray(gt_boxes, float).reshape(-1, 4)
     pred_cls, gt_cls = np.asarray(pred_cls, int), np.asarray(gt_cls, int)
@@ -41,6 +57,8 @@ def image_confusion(pred_boxes, pred_cls, gt_boxes, gt_cls, ignore_boxes, n_gt, 
     if len(unmatched) and len(ignore_boxes):
         hits_ignore = (box_iou(pred_boxes[unmatched], ignore_boxes) >= iou_threshold).any(1)
         unmatched = unmatched[~hits_ignore]
+    if len(unmatched) and image_shape is not None:
+        unmatched = unmatched[~touches_edge(pred_boxes[unmatched], image_shape)]
     for p in unmatched:
         cm[n_gt, pred_cls[p]] += 1
     return cm
@@ -118,16 +136,16 @@ def summarize(cms, gt_names, pred_names, infected):
 def average_precision(per_image, thresholds, iou_threshold=0.5):
     """Klassen-agnostische AP aus einer Schwellen-Sweep über die Konfidenz.
 
-    per_image: Liste von (pred_boxes, conf, gt_boxes, ignore_boxes). Gibt (AP, P, R, F1
+    per_image: Liste von (pred_boxes, conf, gt_boxes, ignore_boxes, image_shape). Gibt (AP, P, R, F1
     je Schwelle) zurück. AP = Fläche unter der monoton gemachten PR-Kurve (VOC all-point).
     """
     curve = []
     for t in thresholds:
         tp = fp = fn = 0
-        for boxes, conf, gt, ign in per_image:
+        for boxes, conf, gt, ign, shape in per_image:
             keep = conf >= t
             cm = image_confusion(boxes[keep], np.zeros(keep.sum(), int), gt,
-                                 np.zeros(len(gt), int), ign, 1, 1, iou_threshold)
+                                 np.zeros(len(gt), int), ign, 1, 1, iou_threshold, shape)
             tp, fp, fn = tp + cm[0, 0], fp + cm[1, 0], fn + cm[0, 1]
         curve.append(_f1(tp, fp, fn))
     curve = np.array(curve)  # (T, 3): precision, recall, f1

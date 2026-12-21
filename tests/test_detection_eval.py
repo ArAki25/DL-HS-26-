@@ -32,6 +32,22 @@ def test_difficult_boxes_are_ignored_not_false_positives():
     assert cm[-1].sum() == 0  # keine FP
 
 
+def test_unmatched_predictions_at_image_edge_are_ignored():
+    # Rand links ohne Annotation, Rand unten rechts ohne Annotation, FP in der Bildmitte
+    pred = np.array([[0, 0, 10, 10], [50, 0, 60, 8], [90, 90, 100, 100], [60, 60, 70, 70]])
+    args = (pred, [0, 0, 0, 0], GT[:1], GT_CLS[:1], np.zeros((0, 4)), 2, 2)
+    assert image_confusion(*args)[-1].sum() == 3
+    cm = image_confusion(*args, image_shape=(100, 100))
+    assert cm[-1].sum() == 1  # nur die Bildmitte bleibt FP
+    assert cm[0, 0] == 1  # annotierte Randzelle bleibt ein Treffer
+
+
+def test_missed_annotated_edge_cell_still_counts():
+    cm = image_confusion(np.zeros((0, 4)), [], GT[:1], GT_CLS[:1], np.zeros((0, 4)), 2, 2,
+                         image_shape=(100, 100))
+    assert cm[0, -1] == 1
+
+
 def test_agnostic_methods_have_no_class_metrics():
     cm = image_confusion(GT, [0, 0, 0], GT, GT_CLS, np.zeros((0, 4)), 2, 1)
     m = summarize(cm[None], NAMES, ("cell",), infected=("ring",))
@@ -40,7 +56,7 @@ def test_agnostic_methods_have_no_class_metrics():
 
 def test_average_precision_perfect_detector():
     conf = np.array([0.9, 0.8, 0.7])
-    ap, curve = average_precision([(GT, conf, GT, np.zeros((0, 4)))], [0.1, 0.5, 0.95])
+    ap, curve = average_precision([(GT, conf, GT, np.zeros((0, 4)), None)], [0.1, 0.5, 0.95])
     assert abs(ap - 1.0) < 1e-9 and curve[0, 2] == 1.0
 
 
