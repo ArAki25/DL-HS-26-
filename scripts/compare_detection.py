@@ -81,6 +81,7 @@ def collect_predictions(images, detectors, cell_model, normalizer, device):
     for img in tqdm(images, desc="Bilder"):
         normalized = normalizer(Image.open(img["path"]))
         arr = np.asarray(normalized)
+        img["shape"] = arr.shape[:2]
 
         t0 = time.perf_counter()
         img["seg"] = {"boxes": detect_cells(arr)}
@@ -118,7 +119,7 @@ def build_cms(images, key, gt_names, pred_names, cls_field, conf_thr, iou, gt_ma
         keep &= cls >= 0
         cms.append(image_confusion(pred["boxes"][keep], cls[keep], img["gt_boxes"],
                                    gt_map[img["gt_stage"]], img["ignore"],
-                                   len(gt_names), len(pred_names), iou))
+                                   len(gt_names), len(pred_names), iou, img["shape"]))
     return np.stack(cms)
 
 
@@ -126,7 +127,8 @@ def choose_operating_points(images, detectors, iou):
     """Pro YOLO: Konfidenz mit max. Lokalisierungs-F1 (nur auf val aufrufen!) + AP50."""
     out = {}
     for tag in detectors:
-        per_image = [(img[tag]["boxes"], img[tag]["conf"], img["gt_boxes"], img["ignore"])
+        per_image = [(img[tag]["boxes"], img[tag]["conf"], img["gt_boxes"], img["ignore"],
+                      img["shape"])
                      for img in images]
         ap, curve = average_precision(per_image, CONF_GRID, iou)
         best = int(np.argmax(curve[:, 2]))

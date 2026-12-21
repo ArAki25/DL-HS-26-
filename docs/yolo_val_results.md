@@ -1,24 +1,39 @@
-﻿# YOLO-Vergleich – Ergebnisse auf Split `val`
+# YOLO-Vergleich: Ergebnisse auf `val` und `test`
 
-Auswertung auf 182 Validierungsbildern (12'101 Zellen), 95 %-CI aus paired Bootstrap über Bilder. Hardware: AMD Ryzen AI Max+ 395 (CPU).
+95-%-CI aus paired Bootstrap über Bilder (2000 Resamples). Konfidenzschwelle für alle drei Modelle 0.40, auf `val` gewählt und für `test` übernommen. Laufzeit: AMD Ryzen AI Max+ 395 (CPU).
+
+**Korrektur der Auswertung:** Am Bildrand abgeschnittene Zellen sind in BBBC041 meist nicht annotiert, wurden früher aber als Fehlalarm gezählt (`cell` vortrainiert auf `val`: Precision 86.4 % statt 98.6 %). Vorhersagen ohne passende Annotation, die näher als 5 px am Rand liegen, werden jetzt für alle Verfahren ignoriert (`EDGE_MARGIN` in `src/detection_eval.py`). Mit 10 px statt 5 px ändern sich die F1-Werte um höchstens 0.1 Prozentpunkte. Die Dateien in `runs/compare/` stammen noch von der alten Auswertung: vor `--split test` zuerst `--split val` neu laufen lassen.
 
 ## Lokalisierung (klassen-agnostisch)
 
-| Pipeline | Precision | Recall | F1 [95 %-CI] | Δ F1 [95 %-CI] | Recall infiziert | Zählfehler | AP50 | ms/Bild |
-|---|---|---|---|---|---|---|---|---|
-| seg (Otsu + Watershed) | 77.4 | 80.6 | 79.0 [76.7, 81.2] | Baseline | 72.5 | 18.0 | – | ~320 |
-| YOLO `cell` (vortrainiert, 100 Ep.) | 86.4 | 95.9 | 90.9 [90.4, 91.4] | +11.9 [+10.0, +13.9] | **93.8** | 13.0 | 92.5 | 221 |
-| YOLO `cell --scratch` (100 Ep.) | **87.5** | 96.1 | **91.6** [91.2, 92.1] | +12.7 [+10.7, +14.6] | 86.9 | 12.5 | **95.1** | 220 |
-| YOLO `stage` (End-to-End, 100 Ep.) | 87.3 | **96.2** | 91.5 [91.1, 92.0] | +12.6 [+10.5, +14.6] | 62.2 | **11.3** | 93.8 | **200** |
+**Validierung (182 Bilder, 12'101 Zellen)**
 
-## End-to-End-Pipeline (`stage`, Box gefunden UND Klasse richtig)
+| Pipeline | Precision (%) | Recall (%) | F1 [95 %-CI] | $\Delta$ F1 [95 %-CI] | Recall infiziert (%) | Zählfehler (%) | AP50 | ms/Bild |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **seg (Otsu + Watershed)** | 95.1 | 80.6 | 87.3 [84.8, 89.7] | Baseline | 72.5 | 11.3 | – | ~320 |
+| **YOLO `cell` (vortrainiert, 100 Ep.)** | **98.6** | **99.3** | **98.9** [98.7, 99.2] | +11.7 [+9.3, +13.9] | **98.1** | **1.1** | **99.7** | 221 |
+| **YOLO `cell --scratch` (100 Ep.)** | 98.0 | 99.1 | 98.5 [98.3, 98.8] | +11.3 [+9.0, +13.6] | 96.6 | 1.6 | 99.5 | 220 |
+| **YOLO `stage` (End-to-End, 100 Ep.)** | 98.5 | 99.2 | 98.8 [98.6, 99.0] | +11.6 [+9.2, +13.9] | 90.9 | 1.3 | 99.6 | **200** |
 
-| Pipeline | Macro-F1 | F1 infiziert | Recall infiziert | Parasitämie-MAE (pp) | Sens. Bild | F1 rbc | F1 leukocyte | F1 ring | F1 trophozoite | F1 schizont | F1 gametocyte |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| YOLO `stage` e2e | 64.7 | 74.7 | 60.9 | 1.38 | 64.1 | 91.8 | 93.3 | 69.5 | 73.2 | 18.8 | 41.4 |
+**Test (120 Bilder, 5'917 Zellen, andere Kamera)**
 
-## Kurzfazit (`val`)
+| Pipeline | Precision (%) | Recall (%) | F1 [95 %-CI] | $\Delta$ F1 [95 %-CI] | Recall infiziert (%) | Zählfehler (%) | AP50 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **seg (Otsu + Watershed)** | 91.8 | 73.0 | 81.3 [77.6, 84.8] | Baseline | 73.6 | 18.7 | – |
+| **YOLO `cell` (vortrainiert)** | **98.3** | 93.4 | 95.8 [94.9, 96.6] | +14.5 [+11.6, +17.6] | **94.7** | 5.5 | 96.6 |
+| **YOLO `cell --scratch`** | 97.7 | 93.3 | 95.4 [94.2, 96.5] | +14.1 [+11.4, +17.0] | 92.1 | 5.4 | 96.0 |
+| **YOLO `stage` (End-to-End)** | 97.5 | **96.0** | **96.8** [96.2, 97.3] | +15.4 [+12.1, +19.0] | 88.8 | **3.8** | **98.1** |
 
-* **Deutlicher Vorsprung gegenüber `seg`:** Alle drei YOLO-Varianten schlagen Otsu + Watershed um rund +12 Prozentpunkte im F1-Score und sind auf der CPU gleichzeitig rund ein Drittel schneller.
-* **Vortraining hilft bei infizierten Zellen:** `cell --scratch` hat zwar den leicht höheren Gesamt-F1 (91.6 % vs. 90.9 %), aber das vortrainierte `cell`-Modell findet deutlich mehr infizierte Zellen (**93.8 %** vs. 86.9 % Recall).
-* **End-to-End (`stage`) leidet unter Klassen-Ungleichgewicht:** Bei seltenen Stadien (`schizont` 18.8 %, `gametocyte` 41.4 %) bricht die Erkennung ein, wodurch der Recall auf infizierten Zellen auf 62.2 % fällt. Für die Hauptpipeline ist daher **YOLO `cell` (vortrainiert) + spezialisiertes Zell-CNN** der beste Ansatz.
+## End-to-End-Performance von `YOLO stage e2e` (Box UND Klasse korrekt)
+
+| Split | Macro-F1 | F1 infiziert | Recall infiziert | Parasitämie-MAE (pp) | Sens. Bild | F1 `rbc` | F1 `leukocyte` | F1 `ring` | F1 `trophozoite` | F1 `schizont` | F1 `gametocyte` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Validierung** | 76.7 | 91.0 | 88.8 | 0.54 | 88.5 | 98.9 | 93.8 | 62.4 | 86.6 | 48.8 | 70.0 |
+| **Test** (5 Klassen, ohne Leukozyten) | 33.5 | 51.5 | 37.6 | 3.50 | 66.1 | 95.8 | – | 26.7 | 45.1 | 0.0 | 0.0 |
+
+## Kurzfazit
+
+* **Deutlicher Vorsprung von YOLO bei der Lokalisierung:** Alle drei YOLO-Varianten übertreffen Otsu + Watershed im F1-Score um 11 bis 12 Prozentpunkte auf der Validierung und um 14 bis 15 Prozentpunkte im Test (alle Konfidenzintervalle klar über 0). Auf der CPU sind sie rund ein Drittel schneller (200–221 ms vs. ~320 ms/Bild).
+* **Die Segmentierung verpasst Zellen:** Ihre Precision ist mit 95.1 % gut, sie findet aber nur 72.5 % der infizierten Zellen. Was hier fehlt, kann das nachgeschaltete CNN nicht mehr erkennen.
+* **Vortraining bringt wenig für die Lokalisierung:** Das vortrainierte `cell`-Modell findet auf der Validierung 314 von 320 infizierten Zellen, `--scratch` 309 (+1.6 Prozentpunkte, 95-%-CI [−0.8, +4.2], nicht gesichert). Im Test beträgt der Vorsprung +2.6 Prozentpunkte [+0.6, +5.1].
+* **Die Lokalisierung verträgt den Kamerawechsel, die Stadien-Klassifikation von YOLO nicht:** `YOLO stage` findet im Test 88.8 % der infizierten Zellen, erkennt aber nur 37.6 % als infiziert. 155 der 303 infizierten Zellen werden als `rbc` eingestuft, und kein Schizont und kein Gametozyt wird richtig erkannt.

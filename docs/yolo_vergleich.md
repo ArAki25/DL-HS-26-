@@ -88,6 +88,7 @@ Der Unterschied zu YOLO liegt genau hier: In der Hauptpipeline ist nur die Klass
 | Vergrösserung | Bilder werden vor YOLO auf feste Zellgrösse skaliert (`estimate_cell_diameter`, ohne Annotation), dieselbe Idee wie bei der Segmentierung. Ablation: `prepare_yolo.py --cell-px 0` |
 | Zuordnung | ein Code für alle (`src/detection_eval.py`): greedy nach IoU, identisch zu `evaluate_segmentation.py` |
 | `difficult`-Zellen | weder GT noch Hintergrund: Treffer darauf werden für *alle* Methoden ignoriert (wie COCO "crowd") |
+| Zellen am Bildrand | meist nicht annotiert: Vorhersagen ohne passende Annotation, die näher als 5 px am Rand liegen, werden für *alle* Methoden ignoriert |
 | Schwelle | YOLO-Konfidenz wird auf **val** gewählt (max. Lokalisierungs-F1) und für **test** übernommen. AP50 wird zusätzlich schwellenunabhängig berichtet |
 | Unsicherheit | paired Bootstrap über Bilder (2000 Resamples): CI für jede Metrik und für die Differenz zur Hauptpipeline. Bilder sind die unabhängige Einheit, nicht Zellen |
 | Vortraining | Standard: COCO-vortrainiert. `--scratch` als fairere Variante gegenüber dem von Grund auf trainierten `simplecnn` |
