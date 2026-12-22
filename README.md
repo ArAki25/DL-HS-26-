@@ -34,7 +34,7 @@ Wir benutzen den Datensatz [BBBC041](https://bbbc.broadinstitute.org/bbbc041) (a
 | Janarthanan Ragunathan | Projektaufbau, Training und Auswertung der CNNs in Google Colab, Dokumentation |
 | Akishan Arichchandran | Datenaufbereitung, Trainings-Setup, Parameterstudie |
 | Sibirnan Gnaneswaran | YOLO: Training und Vergleich mit der Segmentierung |
-| Eufrat Özmen | Fehleranalyse, Grad-CAM, Präsentation |
+| Eufrat Özmen | Fehleranalyse und Grad-CAM |
 
 ## Ergebnisse
 
