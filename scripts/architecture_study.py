@@ -1,12 +1,13 @@
 """Architekturstudie: Wie wirken Tiefe, Breite und Dropout beim eigenen SimpleCNN?
 
-    python scripts/architecture_study.py            # ca. 4 Stunden auf 4 CPU-Kernen
+    python scripts/architecture_study.py            # ca. 6 Stunden auf 4 CPU-Kernen
     python scripts/architecture_study.py --only depth_3 basis
 
 Jeder Lauf ändert genau eine Eigenschaft gegenüber der Basis (4 Blöcke, 32 Kanäle im ersten
 Block, Dropout 0.3). Bedingungen wie in der Parameterstudie: 20 % der Trainingsbilder,
-10 Epochen, ausgewertet auf dem ganzen Val-Set. Die Basis läuft mit drei Seeds: Der Seed ändert
-Startgewichte, Reihenfolge und Auswahl der Bilder und zeigt damit, wie gross der Zufall ist.
+10 Epochen, ausgewertet auf dem ganzen Val-Set. Basis, 3 Blöcke, 16 Kanäle und
+"ohne Dropout" laufen mit drei Seeds: Der Seed ändert Startgewichte, Reihenfolge und Auswahl
+der Bilder und zeigt damit, wie gross der Zufall ist.
 Das Test-Set wird nicht benutzt.
 
 Fertige Läufe werden übersprungen. Ergebnis: docs/architekturstudie/ergebnisse.json
@@ -28,6 +29,13 @@ RUNS = {
     "basis_seed43": ["--seed", "43"],
     "basis_seed44": ["--seed", "44"],
     "width_64": ["--width", "64"],
+    # Nachträglich ergänzt: Diese drei wichen im ersten Durchgang am stärksten von der Basis ab
+    "depth_3_seed43": ["--depth", "3", "--seed", "43"],
+    "depth_3_seed44": ["--depth", "3", "--seed", "44"],
+    "width_16_seed43": ["--width", "16", "--seed", "43"],
+    "width_16_seed44": ["--width", "16", "--seed", "44"],
+    "dropout_0_seed43": ["--dropout", "0", "--seed", "43"],
+    "dropout_0_seed44": ["--dropout", "0", "--seed", "44"],
 }
 
 
