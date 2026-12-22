@@ -1,22 +1,35 @@
 # Malaria-Diagnose aus Blutausstrichen (P. vivax)
 
-Deep-Learning-Projekt (FHNW, BSc Business Artificial Intelligence).
+Deep-Learning-Projekt im Modul Deep Learning, FHNW, BSc Business Artificial Intelligence, Herbstsemester 2026.
 
-**Problem:** Infizierte Blutzellen auf Mikroskopbildern erkennen und das Parasitenstadium bestimmen, für Regionen ohne Fachpersonal.
-**DL-Kern:** Ein eigenes CNN (`SimpleCNN`) bestimmt das Stadium jeder Zelle. Wir vergleichen es mit vortrainierten Modellen (`ResNet-18`, `MobileNetV3-Small`). Die Zellen finden wir mit klassischer Segmentierung (Otsu + Watershed) und vergleichen das mit YOLO ([unten](#vergleich-segmentierung-vs-yolo)).
-**Schwierig:** Extremes Klassen-Ungleichgewicht (>95 % gesunde Erythrozyten, nur wenige Gametozyten/Schizonten) und Domain Shift: das offizielle Test-Set stammt aus anderen Ausstrichen.
-**Daten:** [P. vivax (malaria) infected human blood smears](https://www.kaggle.com/datasets/orvile/p-vivax-malaria-infected-human-blood-smears) (= [BBBC041](https://bbbc.broadinstitute.org/bbbc041), Lizenz CC BY-NC-SA 3.0). 1'328 Giemsa-gefärbte Mikroskopbilder (ca. 1600 x 1200 px), ca. 80'000 Zellen mit Box und Kategorie.
+## Worum geht es?
 
-| Kategorie | Bedeutung |
+Malaria wird oft unter dem Mikroskop erkannt. Eine Fachperson sucht dabei in einem gefärbten Blutausstrich nach Parasiten. Das braucht Zeit und Erfahrung, und nicht überall gibt es genug Fachpersonal.
+
+Unser Ziel: Ein Programm soll auf Mikroskopbildern die infizierten Blutzellen finden und erkennen, in welchem Stadium der Parasit ist.
+
+So gehen wir vor:
+1. **Zellen finden:** mit klassischer Bildverarbeitung (Otsu + Watershed). Zum Vergleich testen wir auch YOLO.
+2. **Zellen einordnen:** Ein CNN bestimmt für jede Zelle, ob sie gesund ist und in welchem Stadium der Parasit ist. Unser eigenes CNN (`SimpleCNN`) vergleichen wir mit zwei vortrainierten Modellen (`ResNet-18` und `MobileNetV3-Small`).
+
+Was schwierig ist:
+- Über 95 % der Zellen sind gesund. Von manchen Stadien gibt es nur wenige Beispiele.
+- Die Testbilder kommen von einer anderen Kamera. Sie haben andere Farben und eine andere Grösse.
+
+## Daten
+
+Wir benutzen den Datensatz [BBBC041](https://bbbc.broadinstitute.org/bbbc041) (auf Kaggle: [P. vivax (malaria) infected human blood smears](https://www.kaggle.com/datasets/orvile/p-vivax-malaria-infected-human-blood-smears), Lizenz CC BY-NC-SA 3.0). Er enthält 1'328 Mikroskopbilder mit rund 80'000 markierten Zellen. Zu jeder Zelle gibt es eine Box und eine Klasse:
+
+| Klasse | Bedeutung |
 |---|---|
-| `rbc` | gesunder Erythrozyt |
+| `rbc` | gesundes rotes Blutkörperchen |
 | `leukocyte` | weisses Blutkörperchen |
-| `ring`, `trophozoite`, `schizont`, `gametocyte` | infiziert, Entwicklungsstadien des Parasiten |
-| `difficult` | von Annotatoren unklar, wird standardmässig weggelassen |
+| `ring`, `trophozoite`, `schizont`, `gametocyte` | infizierte Zelle, je nach Stadium des Parasiten |
+| `difficult` | unklare Zelle, lassen wir weg |
 
 ## Team
 
-| Name | Zuständig für |
+| Name | Aufgaben |
 |---|---|
 | Janarthanan Ragunathan | Projektaufbau, Training und Auswertung der CNNs in Google Colab, Dokumentation |
 | Akishan Arichchandran | Datenaufbereitung, Trainings-Setup, Parameterstudie |
@@ -25,146 +38,118 @@ Deep-Learning-Projekt (FHNW, BSc Business Artificial Intelligence).
 
 ## Ergebnisse
 
-Die ganze Dokumentation mit allen Zahlen und Grafiken steht in [notebooks/DL_HS26_Malaria_Dokumentation.ipynb](notebooks/DL_HS26_Malaria_Dokumentation.ipynb). Das Training der CNNs in Google Colab steht in [notebooks/colab_cnn_training.ipynb](notebooks/colab_cnn_training.ipynb).
+Alle Zahlen und Grafiken stehen in der Dokumentation: [notebooks/DL_HS26_Malaria_Dokumentation.ipynb](notebooks/DL_HS26_Malaria_Dokumentation.ipynb). Das Training der CNNs in Google Colab steht in [notebooks/colab_cnn_training.ipynb](notebooks/colab_cnn_training.ipynb).
 
 | | Validierung | Test (andere Kamera) |
 |---|---|---|
 | `SimpleCNN`, Macro-F1 | 0.851 | 0.651 |
 | `SimpleCNN`, erkannte infizierte Zellen | 96.6 % | 85.1 % |
-| Zellen finden, F1 Otsu + Watershed | 87.3 % | 81.3 % |
-| Zellen finden, F1 YOLO `cell` | 98.9 % | 95.8 % |
+| Zellen finden, F1 mit Otsu + Watershed | 87.3 % | 81.3 % |
+| Zellen finden, F1 mit YOLO `cell` | 98.9 % | 95.8 % |
 
 Auf der Validierung funktioniert das CNN gut. Im Test sinken die Werte, weil die Bilder von einer anderen Kamera kommen. YOLO findet die Zellen deutlich besser als die Segmentierung.
 
-## Setup (einmalig pro Rechner)
+## Installation
+
+Das muss man nur einmal pro Computer machen.
 
 ```bash
 git clone https://github.com/ArAki25/DL-HS-26-.git
 cd DL-HS-26-
 
-# 1. Python-Umgebung (.venv) erstellen und Pakete installieren
+# 1. Python-Umgebung erstellen und Pakete installieren
 bash scripts/setup_venv.sh            # Mac / Linux
 # Windows: powershell -ExecutionPolicy Bypass -File scripts\setup_venv.ps1
 
-# 2. Umgebung aktivieren (bei jeder Arbeitssession)
+# 2. Umgebung aktivieren (bei jedem Arbeiten neu)
 source .venv/bin/activate             # Windows: .\.venv\Scripts\Activate.ps1
 
-# 3. Kaggle-Zugang eintragen und Daten laden
-cp .env.example .env                  # Windows: copy .env.example .env, dann KAGGLE_USERNAME und KAGGLE_KEY ausfüllen
-python scripts/download_data.py       # ca. 2.3 GB nach data/raw/p_vivax/
+# 3. Kaggle-Zugang eintragen und Daten herunterladen (ca. 2.3 GB)
+cp .env.example .env                  # Windows: copy .env.example .env
+python scripts/download_data.py
 
-# 4. Bilder normalisieren, Zellen ausschneiden (einmalig, ca. 10-20 Minuten)
-python scripts/prepare_data.py        # -> data/processed/
+# 4. Bilder vorbereiten und Zellen ausschneiden (dauert ca. 10 bis 20 Minuten)
+python scripts/prepare_data.py
 ```
 
-Den Kaggle-Key holst du auf kaggle.com unter Settings → API → "Create New Token". Jeder nutzt seinen eigenen Key, die `.env` wird nie committet.
+**Kaggle-Zugang:** Den Schlüssel bekommt man auf kaggle.com unter Settings, API, "Create New Token". Dann trägt man `KAGGLE_USERNAME` und `KAGGLE_KEY` in die Datei `.env` ein. Jeder benutzt seinen eigenen Schlüssel. Die Datei `.env` kommt nie auf GitHub.
 
-**Ohne Kaggle-Key:** Das ZIP auf der Kaggle-Seite über "Download" holen, unverändert nach `data/raw/` legen und `python scripts/download_data.py` ausführen. Das Skript entpackt es nach `data/raw/p_vivax/`, danach kann das ZIP gelöscht werden.
+**Ohne Kaggle-Zugang:** Man lädt das ZIP auf der Kaggle-Seite über "Download" herunter und legt es unverändert in den Ordner `data/raw/`. Danach führt man `python scripts/download_data.py` aus. Das Skript entpackt die Daten nach `data/raw/p_vivax/`. Das ZIP kann man danach löschen.
 
-## Ansatz
+## Andere Kamera im Test
 
-```
-Mikroskopbild ──► Annotationen (Boxen) ──► Zellen ausschneiden ──► Zell-CNN ──► Stadium / infiziert
-      │                                                                 ▲
-      │           (bei neuen Bildern ohne Annotation)                   │
-      ├──────► Segmentierung (Otsu + Watershed) ──► Boxen ──────────────┘
-      │
-      └──────► verkleinertes Gesamtbild ──► Ausstrich-CNN ──► welche Stadien kommen vor (Multi-Label)
-```
+Die Testbilder kommen von einer anderen Kamera und aus anderen Ausstrichen:
 
-Drei Klassifikationsaufgaben (`--task`):
-
-| Task | Eingabe | Ziel | Loss |
-|---|---|---|---|
-| `stage` | Zelle, 96 px | 6 Klassen (rbc, leukocyte, ring, trophozoite, schizont, gametocyte) | Cross-Entropy |
-| `binary` | Zelle, 96 px | uninfected / infected | Cross-Entropy |
-| `smear` | ganzes Bild, 384 px | Multi-Label über die 4 Stadien | BCE mit `pos_weight` |
-
-Modelle (`--model`): `simplecnn` (eigenes CNN, von Grund auf trainiert, [src/models.py](src/models.py)), `simplecnn-deep` (mehr Blöcke, für ganze Bilder), `resnet18` und `mobilenet_v3_small` als Vergleich (mit `--pretrained` ImageNet-Gewichte).
-
-Hauptmetrik ist **Macro-F1**, nicht Accuracy: ein Modell, das immer "rbc" sagt, hätte schon >95 % Accuracy. Auf dem offiziellen Test-Set fehlen Leukozyten ganz, dort deshalb `macro_f1_present` (Mittel nur über vorhandene Klassen) berichten.
-
-## Domain Shift: andere Kamera, andere Färbung
-
-Das offizielle Test-Set stammt aus anderen Ausstrichen und von einer anderen Kamera. Gemessen:
-
-| | Train / Val | Test |
+| | Training und Validierung | Test |
 |---|---|---|
-| Hintergrund (RGB) | ~237, fast weiss | ~153, grau-gelblich |
-| Zellfarbe | kräftig violett | blass rosa |
-| Durchmesser Erythrozyt | ~108 px | ~135 px |
-| Format | PNG | JPG |
+| Hintergrund | fast weiss | grau-gelblich |
+| Farbe der Zellen | kräftig violett | blass rosa |
+| Grösse eines roten Blutkörperchens | ca. 108 Pixel | ca. 135 Pixel |
+| Dateiformat | PNG | JPG |
 
-Gegenmassnahmen, auf drei Ebenen:
+Damit das Modell trotzdem funktioniert, machen wir drei Dinge:
+1. **Farben angleichen** ([src/stain.py](src/stain.py)): Alle Bilder bekommen einen weissen Hintergrund und ähnliche Zellfarben. Das passiert für Training, Test und neue Bilder gleich.
+2. **Bilder beim Training verändern** ([src/augment.py](src/augment.py)): Wir ändern zufällig Farbe, Schärfe, Grösse und Bildqualität. So lernt das Modell, auf die Form der Parasiten zu achten und nicht auf die Farbe.
+3. **Grösse angleichen:** Jede Zelle wird auf 96 x 96 Pixel gebracht. Ganze Bilder werden so skaliert, dass die Zellen überall etwa gleich gross sind.
 
-1. **Normalisierung** ([src/stain.py](src/stain.py), in `prepare_data.py`): Weissabgleich auf den Hintergrund, dann Zellfarbe im LAB-Farbraum auf eine Referenz aus Trainingsbildern (Reinhard, nur Vordergrund). Gleiche Funktion für Training, Test und neue Bilder; die Referenz wird im Checkpoint gespeichert, damit `predict.py` identisch vorgeht.
-2. **Augmentation** ([src/augment.py](src/augment.py), `--augment domain`): zufällige Färbung (LAB), JPEG-Kompression, geringere Auflösung, Unschärfe, andere Vergrösserung. Das Netz soll lernen, dass nur die Form der Parasiten zählt.
-3. **Skalierung**: Zellbilder werden aus den Boxen ausgeschnitten und auf 96 px gebracht, sind also unabhängig von der Vergrösserung. Für ganze Bilder und die Segmentierung wird der Zelldurchmesser pro Bild geschätzt ([src/segmentation.py](src/segmentation.py)) und das Bild auf gleiche Zellgrösse skaliert.
-
-Ob es hilft, misst die **Lücke zwischen Val (gleiche Kamera) und Test (andere Kamera)**. Für den Bericht als Ablation:
-
-```bash
-python scripts/prepare_data.py --normalize none     # bzw. whitebalance / stain (Standard)
-python scripts/train.py --task stage --augment basic    # bzw. domain (Standard) / none
-python scripts/evaluate.py runs/<name>/best.pt --split test
-```
-
-`--normalize` wirkt auf die vorbereiteten Daten, nach einem Wechsel also neu trainieren.
+Ob das hilft, sieht man am Unterschied zwischen Validierung (gleiche Kamera) und Test (andere Kamera).
 
 ## Training und Auswertung
 
-Vor dem Start fragt `train.py`, wie viele Daten verwendet werden. Das spart beim Ausprobieren viel Zeit:
-
-```
-Wie viele Daten sollen verwendet werden? (Train und Val werden gleich verkleinert)
-  [1] Schnelltest     5%  ~   51 Bilder, ~  3384 Samples, 3 Epochen vorgeschlagen
-  [2] Klein          20%  ...
-  [3] Mittel         50%  ...
-  [4] Alles         100%  ...
-  oder eigenen Prozentwert eingeben, z. B. 10%
-Auswahl [1]:
-Epochen [3]:
-```
-
-Mit `--fraction 0.1 --epochs 5` wird nicht gefragt (z. B. für Skripte oder Server). Die Teilmenge wird nach Bildern gezogen und ist mit gleichem `--seed` immer dieselbe, Läufe bleiben also vergleichbar. Für finale Resultate im Bericht immer `--fraction 1` verwenden.
+Ein Training startet man so:
 
 ```bash
-python scripts/train.py --task stage --model simplecnn                     # mit Abfrage
-python scripts/train.py --task stage --model simplecnn --fraction 0.05 --epochs 3   # Schnelltest ohne Abfrage
+python scripts/train.py --task stage --model simplecnn
+```
+
+Ohne weitere Angaben fragt das Skript zuerst, wie viele Daten es benutzen soll: Schnelltest (5 %), Klein (20 %), Mittel (50 %) oder Alles (100 %). Für schnelle Versuche reicht ein kleiner Teil. Für die Ergebnisse in der Dokumentation haben wir alle Daten benutzt. Die Auswahl ist bei gleichem `--seed` immer dieselbe, so lassen sich Läufe vergleichen.
+
+Weitere Beispiele:
+
+```bash
+python scripts/train.py --task stage --model simplecnn --fraction 0.05 --epochs 3   # Schnelltest ohne Nachfrage
 python scripts/train.py --task binary --model resnet18 --pretrained
 python scripts/train.py --task smear --model simplecnn-deep --batch-size 16
 
-python scripts/evaluate.py runs/<name>/best.pt --split val    # Metriken + Konfusionsmatrix
-python scripts/evaluate.py runs/<name>/best.pt --split test   # erst ganz am Schluss!
+python scripts/evaluate.py runs/<name>/best.pt --split val    # Auswertung auf der Validierung
+python scripts/evaluate.py runs/<name>/best.pt --split test   # erst ganz am Schluss
 
-python scripts/evaluate_segmentation.py --split val --show 3  # findet die Segmentierung die Zellen?
-python scripts/predict.py <bild.png> runs/<name>/best.pt      # ganze Pipeline auf einem neuen Bild
+python scripts/evaluate_segmentation.py --split val --show 3  # Wie gut findet die Segmentierung die Zellen?
+python scripts/predict.py <bild.png> runs/<name>/best.pt      # ganzes Programm auf einem neuen Bild
 ```
 
-Jeder Lauf landet in `runs/<datum>_<task>_<modell>/` (`best.pt`, `history.json`, `config.json`, `metrics_val.json`). `runs/` ist nicht im Repo.
+Was die Optionen bedeuten:
 
-## Vergleich: Segmentierung vs. YOLO
+| Option | Möglichkeiten |
+|---|---|
+| `--task` | `stage`: Stadium jeder Zelle (6 Klassen). `binary`: Zelle gesund oder infiziert. `smear`: Welche Stadien kommen im ganzen Bild vor? |
+| `--model` | `simplecnn` (unser eigenes CNN), `simplecnn-deep` (grösser, für ganze Bilder), `resnet18`, `mobilenet_v3_small` |
+| `--pretrained` | Modell startet mit vortrainierten Gewichten (ImageNet) |
 
-Misst, ob ein gelernter Detektor die Zellen besser findet als Otsu + Watershed. Ergebnisse: [docs/yolo_val_results.md](docs/yolo_val_results.md). Die Hauptpipeline bleibt unverändert; YOLO hat eigene Skripte und eigene Abhängigkeiten (`pip install -r requirements-yolo.txt`, Ultralytics, AGPL-3.0). Methodik, Fairness-Regeln und Hypothesen: [docs/yolo_vergleich.md](docs/yolo_vergleich.md).
+Jeder Lauf wird im Ordner `runs/<datum>_<task>_<modell>/` gespeichert. Dieser Ordner kommt nicht auf GitHub.
+
+**Welche Metrik?** Wir benutzen den **Macro-F1** und nicht die Accuracy. Ein Modell, das immer "gesund" sagt, hätte schon über 95 % Accuracy, würde aber keinen einzigen Parasiten finden. Im Test gibt es keine weissen Blutkörperchen. Dort benutzen wir deshalb `macro_f1_present`, also den Durchschnitt nur über die Klassen, die vorkommen.
+
+## Vergleich: Segmentierung und YOLO
+
+Hier testen wir, ob YOLO die Zellen besser findet als Otsu + Watershed. YOLO braucht eigene Pakete: `pip install -r requirements-yolo.txt`. Die Ergebnisse stehen in [docs/yolo_val_results.md](docs/yolo_val_results.md), die Erklärung des Vergleichs in [docs/yolo_vergleich.md](docs/yolo_vergleich.md).
 
 ```bash
-python scripts/prepare_yolo.py --mode cell      # 1 Klasse, gleiche Splits/Normalisierung/Skalierung
-python scripts/prepare_yolo.py --mode stage     # 6 Klassen (End-to-End)
-python scripts/train_yolo.py --mode cell        # bzw. --scratch, --mode stage
+python scripts/prepare_yolo.py --mode cell      # Daten für YOLO vorbereiten (nur Zellen finden)
+python scripts/prepare_yolo.py --mode stage     # Daten für YOLO mit allen 6 Klassen
+python scripts/train_yolo.py --mode cell        # oder --scratch (ohne Vortraining) oder --mode stage
 python scripts/compare_detection.py --split val \
     --yolo runs/yolo/<cell-run>/weights/best.pt --yolo runs/yolo/<stage-run>/weights/best.pt \
     --cell-model runs/<stage-run>/best.pt --show 3
-python scripts/compare_detection.py --split test ...   # ganz am Schluss, nutzt die val-Schwellen
+python scripts/compare_detection.py --split test ...   # erst ganz am Schluss
 ```
 
-Ergebnis in `runs/compare/<split>/summary.md`: Lokalisierung (P/R/F1, Recall infizierter Zellen, Zählfehler, AP50, ms/Bild) und ganze Pipeline (Macro-F1, F1 pro Stadium, Parasitämie-Fehler) für `seg`, `seg+cnn`, `yolo`, `yolo+cnn` und `yolo e2e`, jeweils mit 95 %-CI aus paired Bootstrap.
+## Daten in eigenen Notebooks benutzen
 
-## Daten in Notebooks verwenden
-
-Alle nutzen denselben Split aus [src/data.py](src/data.py): Test = offizielles `test.json` (120 Bilder), Validierung = 15 % der Bilder aus `training.json` (Seed 42). Zellen vom selben Bild landen immer im selben Split.
+Alle benutzen dieselbe Aufteilung aus [src/data.py](src/data.py): Test sind die 120 offiziellen Testbilder, Validierung sind 15 % der Trainingsbilder (Seed 42). Zellen aus demselben Bild sind immer im gleichen Teil.
 
 ```python
-import sys; sys.path.append("..")     # im Notebook, damit src gefunden wird
+import sys; sys.path.append("..")     # damit das Notebook den Ordner src findet
 from torch.utils.data import DataLoader
 from src.data import load_cells, CellDataset, cell_transform, balanced_sampler
 
@@ -173,32 +158,32 @@ val_ds = CellDataset(load_cells("val"), task="stage")
 train_loader = DataLoader(train_ds, batch_size=128, sampler=balanced_sampler(train_ds.labels))
 ```
 
-`load_cells()` und `load_smears()` geben pandas-DataFrames zurück (gut für Exploration), `load_annotations()` die rohen Boxen.
+`load_cells()` und `load_smears()` geben Tabellen (pandas) zurück, `load_annotations()` die ursprünglichen Boxen.
 
 ## Ordner
 
-```
-data/raw/p_vivax/    Rohdaten von Kaggle (lokal, nicht im Repo)
-data/processed/      ausgeschnittene Zellen, verkleinerte Bilder, cells.csv, smears.csv
-data/yolo/           YOLO-Export (nur für den Vergleich)
-src/data.py          Annotationen, Split, Datasets, Transforms, Ungleichgewicht
-src/stain.py         Farbnormalisierung gegen Kamera-/Färbungsunterschiede
-src/augment.py       Domain-Augmentationen (Färbung, JPEG, Auflösung)
-src/models.py        eigenes CNN + torchvision-Modelle
-src/engine.py        Trainingsschleife, Metriken
-src/segmentation.py  Zellen finden ohne YOLO (Otsu + Watershed), Zellgrösse schätzen
-src/yolo.py          nur Vergleich: YOLO-Export mit gleicher Vorverarbeitung, Detektor-Wrapper
-src/detection_eval.py gemeinsame Auswertung aller Detektions-Pipelines (+ Bootstrap)
-tests/               Tests für die Auswertung (python -m pytest tests)
-scripts/             Download, Vorbereitung, Training, Auswertung, Vorhersage
-notebooks/           Dokumentation und Colab-Training (weitere Notebooks: <kürzel>_<thema>.ipynb)
-docs/                Notizen, Abbildungen, Bericht
-runs/                Trainingsergebnisse (lokal, nicht im Repo)
-```
+| Ordner oder Datei | Inhalt |
+|---|---|
+| `data/raw/p_vivax/` | Originaldaten von Kaggle (nur lokal) |
+| `data/processed/` | ausgeschnittene Zellen und verkleinerte Bilder |
+| `data/yolo/` | Daten für YOLO (nur für den Vergleich) |
+| `src/data.py` | Daten laden und aufteilen |
+| `src/stain.py` | Farben angleichen |
+| `src/augment.py` | Bilder beim Training zufällig verändern |
+| `src/models.py` | unser eigenes CNN und die Vergleichsmodelle |
+| `src/engine.py` | Training und Metriken |
+| `src/segmentation.py` | Zellen finden mit Otsu + Watershed |
+| `src/yolo.py` | YOLO vorbereiten und benutzen |
+| `src/detection_eval.py` | Auswertung für das Finden der Zellen |
+| `scripts/` | Programme für Download, Vorbereitung, Training und Auswertung |
+| `notebooks/` | Dokumentation und Training in Google Colab |
+| `tests/` | Tests für die Auswertung (`python -m pytest tests`) |
+| `docs/` | Notizen und Ergebnisse |
+| `runs/` | Trainingsergebnisse (nur lokal) |
 
 ## Zusammenarbeit
 
-Siehe [CONTRIBUTING.md](CONTRIBUTING.md). Kurz: nie direkt auf `main` pushen, pro Aufgabe ein Branch, Änderungen per Pull Request mit einem Review.
+Die Regeln stehen in [CONTRIBUTING.md](CONTRIBUTING.md). Kurz gesagt: nie direkt auf `main` hochladen, für jede Aufgabe einen eigenen Branch erstellen und Änderungen über einen Pull Request mit Review einbringen.
 
 ## KI-Nutzung
 
