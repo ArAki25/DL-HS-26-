@@ -1,0 +1,22 @@
+{
+  "mode": "cell",
+  "names": [
+    "cell"
+  ],
+  "cell_px": 48,
+  "imgsz": 768,
+  "normalization": {
+    "method": "stain",
+    "ref_mean": [
+      45.8931884765625,
+      10.788766860961914,
+      -23.71480941772461
+    ],
+    "ref_std": [
+      17.05388069152832,
+      5.741304397583008,
+      7.552245140075684
+    ]
+  },
+  "note": "rekonstruiert: Standardwerte von prepare_yolo.py/train_yolo.py (cell_px 48, imgsz 768 laut train_args im Checkpoint)"
+}

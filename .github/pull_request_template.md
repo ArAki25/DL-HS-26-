@@ -3,5 +3,5 @@
 ## Wie getestet / geprüft?
 
 - [ ] Notebook läuft mit Restart & Run All durch
-- [ ] Keine Daten, Modelle oder `.env` im Commit
+- [ ] Keine Daten, keine `.env` und keine Zwischenstände von Modellen im Commit
 - [ ] Neue Pakete in `requirements.txt` eingetragen

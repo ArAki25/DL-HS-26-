@@ -44,11 +44,15 @@ class SimpleCNN(nn.Module):
         return self.head(self.pool(self.features(x)))
 
 
-def build_model(name, num_classes, pretrained=False):
+def build_model(name, num_classes, pretrained=False, arch=None):
     """'simplecnn' (eigenes Modell), 'simplecnn-deep' (6 Blöcke, für ganze Bilder),
-    'resnet18' oder 'mobilenet_v3_small' (klein, für Smartphone / Distillation)."""
+    'resnet18' oder 'mobilenet_v3_small' (klein, für Smartphone).
+
+    arch: width / depth / dropout für 'simplecnn' überschreiben (Architekturstudie)."""
+    if arch and name != "simplecnn":
+        raise ValueError("arch (width/depth/dropout) gibt es nur für simplecnn")
     if name == "simplecnn":
-        return SimpleCNN(num_classes)
+        return SimpleCNN(num_classes, **(arch or {}))
     if name == "simplecnn-deep":
         return SimpleCNN(num_classes, depth=6)
     if name == "resnet18":
@@ -69,6 +73,6 @@ def count_parameters(model):
 def load_checkpoint(path, device="cpu"):
     """best.pt aus scripts/train.py laden -> (Modell im eval-Modus, Checkpoint-Dict)."""
     ckpt = torch.load(path, map_location=device)
-    model = build_model(ckpt["model"], len(ckpt["class_names"]))
+    model = build_model(ckpt["model"], len(ckpt["class_names"]), arch=ckpt.get("arch"))
     model.load_state_dict(ckpt["state_dict"])
     return model.to(device).eval(), ckpt

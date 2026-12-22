@@ -26,14 +26,21 @@ def get_device():
 
 
 @torch.no_grad()
-def predict(model, loader, device, multilabel=False):
-    """Wahrscheinlichkeiten (N x K) und Ziele für einen ganzen DataLoader."""
+def predict(model, loader, device, multilabel=False, criterion=None):
+    """Wahrscheinlichkeiten (N x K) und Ziele für einen ganzen DataLoader.
+
+    Mit criterion zusätzlich der mittlere Loss: (probs, targets, loss).
+    """
     model.eval()
-    probs, targets = [], []
+    probs, targets, total = [], [], 0.0
     for x, y in loader:
         logits = model(x.to(device))
         probs.append((torch.sigmoid(logits) if multilabel else torch.softmax(logits, 1)).cpu())
         targets.append(y)
+        if criterion is not None:
+            total += criterion(logits, y.to(device)).item() * len(y)
+    if criterion is not None:
+        return torch.cat(probs).numpy(), torch.cat(targets).numpy(), total / sum(map(len, targets))
     return torch.cat(probs).numpy(), torch.cat(targets).numpy()
 
 
@@ -107,12 +114,12 @@ def fit(model, train_loader, val_loader, criterion, class_names, epochs=20, lr=1
             n += len(x)
         scheduler.step()
 
-        probs, targets = predict(model, val_loader, device, multilabel)
+        probs, targets, val_loss = predict(model, val_loader, device, multilabel, criterion)
         val = compute_metrics(probs, targets, class_names, multilabel)
-        row = {"epoch": epoch, "train_loss": total / n, "val_macro_f1": val["macro_f1"],
+        row = {"epoch": epoch, "train_loss": total / n, "val_loss": val_loss, "val_macro_f1": val["macro_f1"],
                "lr": scheduler.get_last_lr()[0], "seconds": round(time.time() - start, 1)}
         history.append(row)
-        print(f"Epoche {epoch:3d}  loss {row['train_loss']:.4f}  val macro-F1 {val['macro_f1']:.4f}"
+        print(f"Epoche {epoch:3d}  loss {row['train_loss']:.4f}  val loss {val_loss:.4f}  val macro-F1 {val['macro_f1']:.4f}"
               f"  ({row['seconds']} s)")
 
         if out_dir and val["macro_f1"] > best:

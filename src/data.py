@@ -1,8 +1,8 @@
 """P. vivax Malaria Dataset (BBBC041, Kaggle: orvile/p-vivax-malaria-infected-human-blood-smears).
 
 Die Rohdaten sind ganze Mikroskopbilder (ca. 1600 x 1200 px) mit einer Bounding-Box und
-einer Kategorie pro Zelle (training.json / test.json). Wir verwenden die Boxen nicht für
-einen Objektdetektor (kein YOLO), sondern für zwei Klassifikationsaufgaben:
+einer Kategorie pro Zelle (training.json / test.json). Hier werden daraus zwei
+Klassifikationsaufgaben (die Boxen für den YOLO-Vergleich bereitet src/yolo.py auf):
 
 * Zellen: jede Box wird ausgeschnitten und einzeln klassifiziert (Stadium oder infiziert ja/nein)
 * Ausstriche: ganzes Bild, Multi-Label "welche Parasitenstadien kommen vor"

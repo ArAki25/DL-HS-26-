@@ -1,4 +1,4 @@
-# Daten und Modelle gehören nie ins Repo
+# Daten gehören nie ins Repo, Modelle nur die finalen Gewichte (Ausnahmen unten)
 data/*
 !data/.gitkeep
 malaria/
@@ -12,11 +12,24 @@ smears/
 *.png
 !docs/**/*.png
 !docs/**/*.jpg
-runs/
 checkpoints/
 *.pt
 *.pth
 *.onnx
+
+# Trainingsläufe bleiben lokal, ausser den finalen Modellen und den Auswertungen
+runs/*
+!runs/README.md
+!runs/compare/
+!runs/compare/**/*.png
+!runs/final_simplecnn/
+!runs/final_simplecnn/best.pt
+!runs/yolo/
+runs/yolo/*
+!runs/yolo/cell_pretrained_Model1/
+!runs/yolo/cell_scratch_Model2/
+!runs/yolo/stage_e2e_Model3/
+!runs/yolo/*/weights/best.pt
 
 # Geheimnisse
 .env
