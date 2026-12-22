@@ -11,7 +11,7 @@ Diese Analyse fasst alle Experimente zusammen. Rohzahlen, Konfidenzintervalle un
 | `detection/summary_*.md` | Segmentierung vs. YOLO, ganze Pipeline |
 | `export_*.json` | Grösse, MACs, CPU-Latenz, ONNX |
 
-Alle Zahlen stammen aus Läufen auf dem Branch `claude/affectionate-ride-howrp4`. Die Befehle stehen am Ende des Dokuments.
+Alle Zahlen stammen aus Läufen auf dem Branch `analyse-bericht`. Die Befehle stehen am Ende des Dokuments.
 
 ---
 
