@@ -112,7 +112,7 @@ Die Erwartungen haben wir vor den Messungen aufgeschrieben. Die Zahlen stehen in
 | **Finden und Einordnen** | YOLO allein ist bei seltenen Stadien schwach, weil es seltene Klassen nicht ausgleicht und Zellen nur mit ca. 48 px sieht | **Passt dazu.** `schizont` erreicht auf val nur F1 48.8 %, im Test wird kein Schizont und kein Gametozyt richtig erkannt. Die einzelnen Ursachen haben wir nicht getrennt getestet |
 | **Kosten** | Die Segmentierung ist schnell genug und braucht kein Training | **Nur teilweise.** YOLO ist auf der CPU sogar rund ein Drittel schneller, braucht aber annotierte Boxen und ein Training |
 
-`seg+cnn` und `yolo+cnn` mit unserem `SimpleCNN` haben wir noch nicht ausgewertet. Der Code dafür ist vorhanden (`--cell-model`).
+`seg+cnn` und `yolo+cnn` haben wir mit `ResNet-18` ausgewertet, siehe [zweite Auswertung](zweite_auswertung/README.md). Mit unserem `SimpleCNN` fehlt das noch, der Code dafür ist vorhanden (`--cell-model`).
 
 ## Ablauf
 

@@ -201,7 +201,7 @@ train_loader = DataLoader(train_ds, batch_size=128, sampler=balanced_sampler(tra
 | `scripts/` | Programme für Download, Vorbereitung, Training und Auswertung |
 | `notebooks/` | Dokumentation und Training in Google Colab |
 | `tests/` | Tests für die Auswertung und die gespeicherten Ergebnisse (`python -m pytest tests`) |
-| `docs/` | Ergebnisse aller Läufe (`docs/ergebnisse/`, `docs/architekturstudie/`), Datenanalyse (`docs/datenanalyse/`) und YOLO-Vergleich |
+| `docs/` | Ergebnisse aller Läufe (`docs/ergebnisse/`, `docs/architekturstudie/`), [zweite Auswertung](docs/zweite_auswertung/README.md) mit anderem Training, Datenanalyse (`docs/datenanalyse/`) und YOLO-Vergleich |
 | `runs/` | finale Modelle und Auswertungen, eigene Läufe nur lokal ([Übersicht](runs/README.md)) |
 
 ## Zusammenarbeit

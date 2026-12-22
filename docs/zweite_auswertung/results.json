@@ -1,0 +1,1250 @@
+[
+  {
+    "run": "resnet18_pre",
+    "model": "resnet18",
+    "pretrained": true,
+    "augment": "domain",
+    "teacher": null,
+    "parameters": 11179590,
+    "normalization": "stain",
+    "epochs_trained": 12,
+    "best_epoch": 9,
+    "seconds_per_epoch": 173.6833333333333,
+    "val": {
+      "macro_f1": 0.8324661381295063,
+      "accuracy": 0.9940500785059087,
+      "balanced_accuracy": 0.8147822186292415,
+      "f1_per_class": {
+        "rbc": 0.9983844911147012,
+        "leukocyte": 1.0,
+        "ring": 0.7090909090909091,
+        "trophozoite": 0.8973214285714286,
+        "schizont": 0.64,
+        "gametocyte": 0.75
+      },
+      "confusion_matrix": [
+        [
+          11742,
+          0,
+          14,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          0,
+          39,
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          3,
+          201,
+          5,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          12,
+          16,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          7,
+          0,
+          15
+        ]
+      ],
+      "macro_f1_present": 0.8324661381295063,
+      "missing_classes": [],
+      "infected_roc_auc": 0.9992336707410238,
+      "infected_pr_auc": 0.9852178480273803,
+      "infected_recall_argmax": 0.953125,
+      "infected_precision_argmax": 0.9298780487804879,
+      "infected_sens_at_spec95": 0.99375,
+      "infected_sens_at_spec99": 0.984375,
+      "ece": 0.0018196722863380722,
+      "macro_f1_present_ci95": [
+        0.78564222618238,
+        0.8705569034129824
+      ],
+      "infected_recall_ci95": [
+        0.9276998904709748,
+        0.9749235893416928
+      ],
+      "smear": {
+        "n_images": 182,
+        "share_positive": 0.7197802197802198,
+        "auc": 0.9753030983385721,
+        "threshold": 0.9835275411605835,
+        "sensitivity": 0.9007633587786259,
+        "specificity": 0.9607843137254902,
+        "parasitemia_mae_pp": 0.4024158290631448,
+        "parasitemia_bias_pp": 0.03180581236245968,
+        "stage_presence_f1": {
+          "ring": 0.6842105263157895,
+          "trophozoite": 0.9050279329608939,
+          "schizont": 0.6976744186046512,
+          "gametocyte": 0.8205128205128205
+        },
+        "stage_presence_macro_f1": 0.7768564245985388
+      }
+    },
+    "test": {
+      "macro_f1": 0.46040256384229505,
+      "accuracy": 0.9761703565996281,
+      "balanced_accuracy": 0.5309235790244806,
+      "f1_per_class": {
+        "rbc": 0.9928736860858721,
+        "leukocyte": 0.0,
+        "ring": 0.7178082191780822,
+        "trophozoite": 0.647887323943662,
+        "schizont": 0.25,
+        "gametocyte": 0.15384615384615385
+      },
+      "confusion_matrix": [
+        [
+          5573,
+          1,
+          36,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          25,
+          0,
+          131,
+          13,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          29,
+          69,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          7,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          2,
+          1
+        ]
+      ],
+      "macro_f1_present": 0.552483076610754,
+      "missing_classes": [
+        "leukocyte"
+      ],
+      "infected_roc_auc": 0.9950154082027369,
+      "infected_pr_auc": 0.9414440500699226,
+      "infected_recall_argmax": 0.8712871287128713,
+      "infected_precision_argmax": 0.868421052631579,
+      "infected_sens_at_spec95": 0.976897689768977,
+      "infected_sens_at_spec99": 0.9075907590759076,
+      "ece": 0.005041271503539382,
+      "macro_f1_present_ci95": [
+        0.4708736814438693,
+        0.6432319688566909
+      ],
+      "infected_recall_ci95": [
+        0.8260835167859109,
+        0.911595027481965
+      ],
+      "smear": {
+        "n_images": 120,
+        "share_positive": 0.9583333333333334,
+        "auc": 0.9965217391304348,
+        "threshold": 0.9835275411605835,
+        "sensitivity": 0.7043478260869566,
+        "specificity": 1.0,
+        "parasitemia_mae_pp": 1.0439862164539513,
+        "parasitemia_bias_pp": -0.1805986618303137,
+        "stage_presence_f1": {
+          "ring": 0.8059701492537313,
+          "trophozoite": 0.8225806451612904,
+          "schizont": 0.2857142857142857,
+          "gametocyte": 0.16666666666666666
+        },
+        "stage_presence_macro_f1": 0.5202329366989935
+      }
+    }
+  },
+  {
+    "run": "mobilenet_pre",
+    "model": "mobilenet_v3_small",
+    "pretrained": true,
+    "augment": "domain",
+    "teacher": null,
+    "parameters": 1524006,
+    "normalization": "stain",
+    "epochs_trained": 12,
+    "best_epoch": 11,
+    "seconds_per_epoch": 113.3,
+    "val": {
+      "macro_f1": 0.7561476616512098,
+      "accuracy": 0.9907445665647467,
+      "balanced_accuracy": 0.7861565116169444,
+      "f1_per_class": {
+        "rbc": 0.9972327472433905,
+        "leukocyte": 0.9090909090909091,
+        "ring": 0.6119402985074627,
+        "trophozoite": 0.8609865470852018,
+        "schizont": 0.5862068965517241,
+        "gametocyte": 0.5714285714285714
+      },
+      "confusion_matrix": [
+        [
+          11712,
+          1,
+          33,
+          16,
+          2,
+          1
+        ],
+        [
+          0,
+          15,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          6,
+          0,
+          41,
+          7,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          6,
+          192,
+          7,
+          4
+        ],
+        [
+          0,
+          1,
+          0,
+          9,
+          17,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          7,
+          3,
+          12
+        ]
+      ],
+      "macro_f1_present": 0.7561476616512098,
+      "missing_classes": [],
+      "infected_roc_auc": 0.9978795306001189,
+      "infected_pr_auc": 0.9754381325760634,
+      "infected_recall_argmax": 0.959375,
+      "infected_precision_argmax": 0.8527777777777777,
+      "infected_sens_at_spec95": 0.99375,
+      "infected_sens_at_spec99": 0.978125,
+      "ece": 0.002502986918539208,
+      "macro_f1_present_ci95": [
+        0.6951209559670115,
+        0.807470397231973
+      ],
+      "infected_recall_ci95": [
+        0.9306308117617492,
+        0.9813398773006135
+      ],
+      "smear": {
+        "n_images": 182,
+        "share_positive": 0.7197802197802198,
+        "auc": 0.965124981290226,
+        "threshold": 0.9694530367851257,
+        "sensitivity": 0.9007633587786259,
+        "specificity": 0.9803921568627451,
+        "parasitemia_mae_pp": 0.6077974792537771,
+        "parasitemia_bias_pp": 0.3424197001407353,
+        "stage_presence_f1": {
+          "ring": 0.6363636363636364,
+          "trophozoite": 0.8901734104046243,
+          "schizont": 0.6122448979591837,
+          "gametocyte": 0.6341463414634146
+        },
+        "stage_presence_macro_f1": 0.6932320715477148
+      }
+    },
+    "test": {
+      "macro_f1": 0.5018080493224985,
+      "accuracy": 0.9604529322291702,
+      "balanced_accuracy": 0.6511798373873954,
+      "f1_per_class": {
+        "rbc": 0.9850207543764663,
+        "leukocyte": 0.0,
+        "ring": 0.6078431372549019,
+        "trophozoite": 0.6058631921824105,
+        "schizont": 0.5454545454545454,
+        "gametocyte": 0.26666666666666666
+      },
+      "confusion_matrix": [
+        [
+          5458,
+          0,
+          102,
+          52,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          124,
+          36,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          13,
+          93,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          2
+        ]
+      ],
+      "macro_f1_present": 0.6021696591869982,
+      "missing_classes": [
+        "leukocyte"
+      ],
+      "infected_roc_auc": 0.9961400130037941,
+      "infected_pr_auc": 0.94378939309013,
+      "infected_recall_argmax": 0.966996699669967,
+      "infected_precision_argmax": 0.6525612472160356,
+      "infected_sens_at_spec95": 0.9867986798679867,
+      "infected_sens_at_spec99": 0.9042904290429042,
+      "ece": 0.021532994288134558,
+      "macro_f1_present_ci95": [
+        0.5131636088242938,
+        0.6763148198463446
+      ],
+      "infected_recall_ci95": [
+        0.9435581515221645,
+        0.9866253959113158
+      ],
+      "smear": {
+        "n_images": 120,
+        "share_positive": 0.9583333333333334,
+        "auc": 1.0,
+        "threshold": 0.9694530367851257,
+        "sensitivity": 0.8956521739130435,
+        "specificity": 1.0,
+        "parasitemia_mae_pp": 2.61936092836654,
+        "parasitemia_bias_pp": 2.251012077834376,
+        "stage_presence_f1": {
+          "ring": 0.7857142857142857,
+          "trophozoite": 0.7724137931034483,
+          "schizont": 0.7,
+          "gametocyte": 0.2857142857142857
+        },
+        "stage_presence_macro_f1": 0.6359605911330048
+      }
+    }
+  },
+  {
+    "run": "mobilenet_pre_kd",
+    "model": "mobilenet_v3_small",
+    "pretrained": true,
+    "augment": "domain",
+    "teacher": "runs/resnet18_pre/best.pt",
+    "parameters": 1524006,
+    "normalization": "stain",
+    "epochs_trained": 12,
+    "best_epoch": 10,
+    "seconds_per_epoch": 145.58333333333334,
+    "val": {
+      "macro_f1": 0.7770336679801567,
+      "accuracy": 0.9917362201470953,
+      "balanced_accuracy": 0.7864999694475427,
+      "f1_per_class": {
+        "rbc": 0.9977451606041268,
+        "leukocyte": 0.9090909090909091,
+        "ring": 0.6229508196721312,
+        "trophozoite": 0.8609865470852018,
+        "schizont": 0.5714285714285714,
+        "gametocyte": 0.7
+      },
+      "confusion_matrix": [
+        [
+          11726,
+          1,
+          23,
+          12,
+          2,
+          1
+        ],
+        [
+          0,
+          15,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          8,
+          0,
+          38,
+          8,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          7,
+          192,
+          8,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          12,
+          16,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          7,
+          1,
+          14
+        ]
+      ],
+      "macro_f1_present": 0.7770336679801567,
+      "missing_classes": [],
+      "infected_roc_auc": 0.9987721224853578,
+      "infected_pr_auc": 0.9796151215969112,
+      "infected_recall_argmax": 0.953125,
+      "infected_precision_argmax": 0.8866279069767442,
+      "infected_sens_at_spec95": 0.996875,
+      "infected_sens_at_spec99": 0.984375,
+      "ece": 0.002764533060304923,
+      "macro_f1_present_ci95": [
+        0.7190681087327592,
+        0.8248076654803247
+      ],
+      "infected_recall_ci95": [
+        0.9249246686959998,
+        0.9763812556148602
+      ],
+      "smear": {
+        "n_images": 182,
+        "share_positive": 0.7197802197802198,
+        "auc": 0.9676695105523125,
+        "threshold": 0.9831365346908569,
+        "sensitivity": 0.9007633587786259,
+        "specificity": 0.9803921568627451,
+        "parasitemia_mae_pp": 0.5490805921112099,
+        "parasitemia_bias_pp": 0.24029930976036282,
+        "stage_presence_f1": {
+          "ring": 0.6419753086419753,
+          "trophozoite": 0.872093023255814,
+          "schizont": 0.6086956521739131,
+          "gametocyte": 0.7692307692307693
+        },
+        "stage_presence_macro_f1": 0.7229986883256179
+      }
+    },
+    "test": {
+      "macro_f1": 0.44982690070546244,
+      "accuracy": 0.9672131147540983,
+      "balanced_accuracy": 0.5616228564339057,
+      "f1_per_class": {
+        "rbc": 0.9890386343216532,
+        "leukocyte": 0.0,
+        "ring": 0.6631016042780749,
+        "trophozoite": 0.6072607260726073,
+        "schizont": 0.2857142857142857,
+        "gametocyte": 0.15384615384615385
+      },
+      "confusion_matrix": [
+        [
+          5504,
+          0,
+          64,
+          46,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          0,
+          124,
+          34,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          17,
+          92,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          0,
+          1
+        ]
+      ],
+      "macro_f1_present": 0.539792280846555,
+      "missing_classes": [
+        "leukocyte"
+      ],
+      "infected_roc_auc": 0.9972422785563202,
+      "infected_pr_auc": 0.9547432931124277,
+      "infected_recall_argmax": 0.9603960396039604,
+      "infected_precision_argmax": 0.7256857855361596,
+      "infected_sens_at_spec95": 0.9966996699669967,
+      "infected_sens_at_spec99": 0.9273927392739274,
+      "ece": 0.004854840157058964,
+      "macro_f1_present_ci95": [
+        0.44983899610780564,
+        0.6290633807322767
+      ],
+      "infected_recall_ci95": [
+        0.9342549171371335,
+        0.983447779828466
+      ],
+      "smear": {
+        "n_images": 120,
+        "share_positive": 0.9583333333333334,
+        "auc": 1.0,
+        "threshold": 0.9831365346908569,
+        "sensitivity": 0.9043478260869565,
+        "specificity": 1.0,
+        "parasitemia_mae_pp": 1.8643168105718577,
+        "parasitemia_bias_pp": 1.416923274162174,
+        "stage_presence_f1": {
+          "ring": 0.8208955223880597,
+          "trophozoite": 0.7724137931034483,
+          "schizont": 0.3333333333333333,
+          "gametocyte": 0.16666666666666666
+        },
+        "stage_presence_macro_f1": 0.523327328872877
+      }
+    }
+  },
+  {
+    "run": "simplecnn_scratch",
+    "model": "simplecnn",
+    "pretrained": false,
+    "augment": "domain",
+    "teacher": null,
+    "parameters": 1174758,
+    "normalization": "stain",
+    "epochs_trained": 15,
+    "best_epoch": 14,
+    "seconds_per_epoch": 368.08000000000004,
+    "val": {
+      "macro_f1": 0.8113647587293435,
+      "accuracy": 0.9915709445500371,
+      "balanced_accuracy": 0.8617563476517046,
+      "f1_per_class": {
+        "rbc": 0.9973596797547057,
+        "leukocyte": 0.9411764705882353,
+        "ring": 0.5657894736842105,
+        "trophozoite": 0.897196261682243,
+        "schizont": 0.6666666666666666,
+        "gametocyte": 0.8
+      },
+      "confusion_matrix": [
+        [
+          11710,
+          1,
+          46,
+          6,
+          2,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          43,
+          6,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          9,
+          192,
+          11,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          5,
+          22,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          2,
+          16
+        ]
+      ],
+      "macro_f1_present": 0.8113647587293435,
+      "missing_classes": [],
+      "infected_roc_auc": 0.9985434704184705,
+      "infected_pr_auc": 0.9740960515722918,
+      "infected_recall_argmax": 0.975,
+      "infected_precision_argmax": 0.8524590163934426,
+      "infected_sens_at_spec95": 0.996875,
+      "infected_sens_at_spec99": 0.984375,
+      "ece": 0.004039703368766248,
+      "macro_f1_present_ci95": [
+        0.7604220290284814,
+        0.8502442824623017
+      ],
+      "infected_recall_ci95": [
+        0.9575954677544783,
+        0.9905377609445922
+      ],
+      "smear": {
+        "n_images": 182,
+        "share_positive": 0.7197802197802198,
+        "auc": 0.9615327046849275,
+        "threshold": 0.9875240921974182,
+        "sensitivity": 0.9236641221374046,
+        "specificity": 0.9607843137254902,
+        "parasitemia_mae_pp": 0.5907669814013237,
+        "parasitemia_bias_pp": 0.4162367487929956,
+        "stage_presence_f1": {
+          "ring": 0.6138613861386139,
+          "trophozoite": 0.9079754601226994,
+          "schizont": 0.7272727272727273,
+          "gametocyte": 0.7894736842105263
+        },
+        "stage_presence_macro_f1": 0.7596458144361418
+      }
+    },
+    "test": {
+      "macro_f1": 0.4065121318879734,
+      "accuracy": 0.9732972790265337,
+      "balanced_accuracy": 0.5110847341041087,
+      "f1_per_class": {
+        "rbc": 0.9938243981025687,
+        "leukocyte": 0.0,
+        "ring": 0.7109826589595376,
+        "trophozoite": 0.5804195804195804,
+        "schizont": 0.15384615384615385,
+        "gametocyte": 0.0
+      },
+      "confusion_matrix": [
+        [
+          5552,
+          3,
+          26,
+          33,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          123,
+          39,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          27,
+          83,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          1,
+          0
+        ]
+      ],
+      "macro_f1_present": 0.4878145582655681,
+      "missing_classes": [
+        "leukocyte"
+      ],
+      "infected_roc_auc": 0.9980506066281726,
+      "infected_pr_auc": 0.9636252222429033,
+      "infected_recall_argmax": 0.9735973597359736,
+      "infected_precision_argmax": 0.8333333333333334,
+      "infected_sens_at_spec95": 0.9933993399339934,
+      "infected_sens_at_spec99": 0.9702970297029703,
+      "ece": 0.01495122648643366,
+      "macro_f1_present_ci95": [
+        0.4388747360220213,
+        0.5371776119569326
+      ],
+      "infected_recall_ci95": [
+        0.9532280236416927,
+        0.9929090500449506
+      ],
+      "smear": {
+        "n_images": 120,
+        "share_positive": 0.9583333333333334,
+        "auc": 1.0,
+        "threshold": 0.9875240921974182,
+        "sensitivity": 0.6782608695652174,
+        "specificity": 1.0,
+        "parasitemia_mae_pp": 1.0241194795852564,
+        "parasitemia_bias_pp": 0.9007908213337367,
+        "stage_presence_f1": {
+          "ring": 0.803030303030303,
+          "trophozoite": 0.738255033557047,
+          "schizont": 0.18181818181818182,
+          "gametocyte": 0.0
+        },
+        "stage_presence_macro_f1": 0.43077587960138297
+      }
+    }
+  },
+  {
+    "run": "resnet18_pre_augbasic",
+    "model": "resnet18",
+    "pretrained": true,
+    "augment": "basic",
+    "teacher": null,
+    "parameters": 11179590,
+    "normalization": "stain",
+    "epochs_trained": 12,
+    "best_epoch": 12,
+    "seconds_per_epoch": 164.26666666666668,
+    "val": {
+      "macro_f1": 0.8093199369060714,
+      "accuracy": 0.9927278737294438,
+      "balanced_accuracy": 0.82069428547606,
+      "f1_per_class": {
+        "rbc": 0.9980856766069681,
+        "leukocyte": 1.0,
+        "ring": 0.6666666666666666,
+        "trophozoite": 0.8699551569506726,
+        "schizont": 0.6545454545454545,
+        "gametocyte": 0.6666666666666666
+      },
+      "confusion_matrix": [
+        [
+          11731,
+          0,
+          19,
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          39,
+          7,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          5,
+          194,
+          7,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          18,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          1,
+          15
+        ]
+      ],
+      "macro_f1_present": 0.8093199369060714,
+      "missing_classes": [],
+      "infected_roc_auc": 0.999454365079365,
+      "infected_pr_auc": 0.9875029440668668,
+      "infected_recall_argmax": 0.965625,
+      "infected_precision_argmax": 0.9008746355685131,
+      "infected_sens_at_spec95": 0.996875,
+      "infected_sens_at_spec99": 0.9875,
+      "ece": 0.002276169163719182,
+      "macro_f1_present_ci95": [
+        0.765870915428533,
+        0.8463640145145627
+      ],
+      "infected_recall_ci95": [
+        0.9418940783986656,
+        0.9838200751644222
+      ],
+      "smear": {
+        "n_images": 182,
+        "share_positive": 0.7197802197802198,
+        "auc": 0.9760514892980092,
+        "threshold": 0.9859033823013306,
+        "sensitivity": 0.9083969465648855,
+        "specificity": 0.9803921568627451,
+        "parasitemia_mae_pp": 0.45527140486494017,
+        "parasitemia_bias_pp": 0.15603073353412641,
+        "stage_presence_f1": {
+          "ring": 0.6419753086419753,
+          "trophozoite": 0.898876404494382,
+          "schizont": 0.6956521739130435,
+          "gametocyte": 0.7441860465116279
+        },
+        "stage_presence_macro_f1": 0.7451724833902572
+      }
+    },
+    "test": {
+      "macro_f1": 0.46418901123531753,
+      "accuracy": 0.9552137907723508,
+      "balanced_accuracy": 0.5836660602822121,
+      "f1_per_class": {
+        "rbc": 0.9816073208299356,
+        "leukocyte": 0.0,
+        "ring": 0.5767790262172284,
+        "trophozoite": 0.6553191489361702,
+        "schizont": 0.2857142857142857,
+        "gametocyte": 0.2857142857142857
+      },
+      "confusion_matrix": [
+        [
+          5417,
+          0,
+          179,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          154,
+          12,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          32,
+          77,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          8,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          1,
+          2
+        ]
+      ],
+      "macro_f1_present": 0.557026813482381,
+      "missing_classes": [
+        "leukocyte"
+      ],
+      "infected_roc_auc": 0.9969142443278883,
+      "infected_pr_auc": 0.9535015659337528,
+      "infected_recall_argmax": 0.9801980198019802,
+      "infected_precision_argmax": 0.6012145748987854,
+      "infected_sens_at_spec95": 0.9933993399339934,
+      "infected_sens_at_spec99": 0.9240924092409241,
+      "ece": 0.006903062806412292,
+      "macro_f1_present_ci95": [
+        0.4655858333102982,
+        0.6468122576997015
+      ],
+      "infected_recall_ci95": [
+        0.9640516998166173,
+        0.9936913477372379
+      ],
+      "smear": {
+        "n_images": 120,
+        "share_positive": 0.9583333333333334,
+        "auc": 0.9947826086956523,
+        "threshold": 0.9859033823013306,
+        "sensitivity": 0.9043478260869565,
+        "specificity": 1.0,
+        "parasitemia_mae_pp": 2.8978731778398052,
+        "parasitemia_bias_pp": 2.703610530252034,
+        "stage_presence_f1": {
+          "ring": 0.7702702702702703,
+          "trophozoite": 0.8461538461538461,
+          "schizont": 0.3333333333333333,
+          "gametocyte": 0.3076923076923077
+        },
+        "stage_presence_macro_f1": 0.5643624393624393
+      }
+    }
+  },
+  {
+    "run": "resnet18_pre_augnone",
+    "model": "resnet18",
+    "pretrained": true,
+    "augment": "none",
+    "teacher": null,
+    "parameters": 11179590,
+    "normalization": "stain",
+    "epochs_trained": 12,
+    "best_epoch": 6,
+    "seconds_per_epoch": 140.20000000000002,
+    "val": {
+      "macro_f1": 0.7796157481272475,
+      "accuracy": 0.99305842492356,
+      "balanced_accuracy": 0.7419501124439941,
+      "f1_per_class": {
+        "rbc": 0.9986396871280394,
+        "leukocyte": 0.9333333333333333,
+        "ring": 0.6593406593406593,
+        "trophozoite": 0.8559139784946237,
+        "schizont": 0.5818181818181818,
+        "gametocyte": 0.6486486486486487
+      },
+      "confusion_matrix": [
+        [
+          11746,
+          0,
+          4,
+          14,
+          1,
+          0
+        ],
+        [
+          0,
+          14,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          8,
+          0,
+          30,
+          16,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          3,
+          199,
+          6,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          13,
+          16,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          2,
+          12
+        ]
+      ],
+      "macro_f1_present": 0.7796157481272475,
+      "missing_classes": [],
+      "infected_roc_auc": 0.9966360028860028,
+      "infected_pr_auc": 0.9780331623547953,
+      "infected_recall_argmax": 0.959375,
+      "infected_precision_argmax": 0.9359756097560976,
+      "infected_sens_at_spec95": 0.990625,
+      "infected_sens_at_spec99": 0.9875,
+      "ece": 0.004291508948642362,
+      "macro_f1_present_ci95": [
+        0.7254304936444086,
+        0.8266041103386493
+      ],
+      "infected_recall_ci95": [
+        0.9365413842016064,
+        0.9790943366789744
+      ],
+      "smear": {
+        "n_images": 182,
+        "share_positive": 0.7197802197802198,
+        "auc": 0.9679688669360873,
+        "threshold": 0.9490056037902832,
+        "sensitivity": 0.9236641221374046,
+        "specificity": 0.9411764705882353,
+        "parasitemia_mae_pp": 0.3411682233482325,
+        "parasitemia_bias_pp": 0.037210909816317375,
+        "stage_presence_f1": {
+          "ring": 0.5666666666666667,
+          "trophozoite": 0.8602150537634409,
+          "schizont": 0.625,
+          "gametocyte": 0.6285714285714286
+        },
+        "stage_presence_macro_f1": 0.670113287250384
+      }
+    },
+    "test": {
+      "macro_f1": 0.39697890461403335,
+      "accuracy": 0.968565151259084,
+      "balanced_accuracy": 0.48001175234054577,
+      "f1_per_class": {
+        "rbc": 0.9917793688676744,
+        "leukocyte": 0.0,
+        "ring": 0.4666666666666667,
+        "trophozoite": 0.5198237885462555,
+        "schizont": 0.2702702702702703,
+        "gametocyte": 0.13333333333333333
+      },
+      "confusion_matrix": [
+        [
+          5610,
+          1,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          67,
+          0,
+          56,
+          46,
+          0,
+          0
+        ],
+        [
+          20,
+          0,
+          13,
+          59,
+          17,
+          2
+        ],
+        [
+          2,
+          1,
+          0,
+          3,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          6,
+          4,
+          1
+        ]
+      ],
+      "macro_f1_present": 0.47637468553684004,
+      "missing_classes": [
+        "leukocyte"
+      ],
+      "infected_roc_auc": 0.990472898376407,
+      "infected_pr_auc": 0.9443545697323942,
+      "infected_recall_argmax": 0.7029702970297029,
+      "infected_precision_argmax": 0.9861111111111112,
+      "infected_sens_at_spec95": 0.966996699669967,
+      "infected_sens_at_spec99": 0.9141914191419142,
+      "ece": 0.017852727481797913,
+      "macro_f1_present_ci95": [
+        0.4049529980139243,
+        0.5459265520639177
+      ],
+      "infected_recall_ci95": [
+        0.6506371359223301,
+        0.7564673583379669
+      ],
+      "smear": {
+        "n_images": 120,
+        "share_positive": 0.9583333333333334,
+        "auc": 0.9843478260869566,
+        "threshold": 0.9490056037902832,
+        "sensitivity": 0.7565217391304347,
+        "specificity": 1.0,
+        "parasitemia_mae_pp": 1.638075855611977,
+        "parasitemia_bias_pp": -1.5893907099119062,
+        "stage_presence_f1": {
+          "ring": 0.6990291262135923,
+          "trophozoite": 0.6818181818181818,
+          "schizont": 0.3333333333333333,
+          "gametocyte": 0.14285714285714285
+        },
+        "stage_presence_macro_f1": 0.4642594460555625
+      }
+    }
+  }
+]
