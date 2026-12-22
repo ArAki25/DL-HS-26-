@@ -109,6 +109,7 @@ def main():
     p.add_argument("--width", type=int, default=None, help="Kanäle im 1. Block (nur simplecnn, sonst 32)")
     p.add_argument("--depth", type=int, default=None, help="Anzahl Conv-Blöcke (nur simplecnn, sonst 4)")
     p.add_argument("--dropout", type=float, default=None, help="Dropout (nur simplecnn, sonst 0.3)")
+    p.add_argument("--amp", action="store_true", help="Training in bfloat16 (schneller auf neuen CPUs/GPUs)")
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--name", default=None, help="Ordnername unter runs/")
@@ -160,7 +161,7 @@ def main():
           f"{args.epochs} Epochen | Normalisierung {norm}, Augmentation {args.augment}\n"
           f"-> {out_dir}")
     fit(model, train_loader, val_loader, criterion, names, epochs=args.epochs, lr=args.lr,
-        multilabel=multilabel, device=device, out_dir=out_dir,
+        multilabel=multilabel, device=device, out_dir=out_dir, amp=args.amp,
         checkpoint_extra={"task": args.task, "model": args.model, "arch": arch, "img_size": img_size,
                           "normalization": normalization})
 

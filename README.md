@@ -10,7 +10,7 @@ Deep-Learning-Projekt im Modul Deep Learning, FHNW, BSc Business Artificial Inte
 |---|---|---|
 | 1 Datensatzanalyse | Abschnitt 1 | [scripts/analyze_dataset.py](scripts/analyze_dataset.py) |
 | 2 Datenaufbereitung und Splitting | Abschnitt 2 | [src/data.py](src/data.py), [src/stain.py](src/stain.py) |
-| 3 Metriken | Abschnitt 3 | [src/engine.py](src/engine.py), [src/detection_eval.py](src/detection_eval.py) |
+| 3 Metriken, Ablauf der Auswertung, Übersicht aller Tests | Abschnitt 3 | [src/engine.py](src/engine.py), [src/detection_eval.py](src/detection_eval.py) |
 | 4 Data Augmentation | Abschnitt 4 | [src/augment.py](src/augment.py) |
 | 5 Lossfunktion | Abschnitt 5 | [scripts/train.py](scripts/train.py) |
 | 6 Baseline-Netzwerke | Abschnitt 6 | [src/models.py](src/models.py) |

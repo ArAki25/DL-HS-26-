@@ -84,11 +84,13 @@ def _to_float(m):
 
 
 def fit(model, train_loader, val_loader, criterion, class_names, epochs=20, lr=1e-3,
-        weight_decay=1e-4, multilabel=False, device=None, out_dir=None, checkpoint_extra=None):
+        weight_decay=1e-4, multilabel=False, device=None, out_dir=None, checkpoint_extra=None,
+        amp=False):
     """Trainiert mit AdamW + Cosine-LR und speichert das beste Modell (Val-Macro-F1).
 
     Gibt die History (Liste von Dicts pro Epoche) zurück. In out_dir landen
-    best.pt und history.json.
+    best.pt und history.json. amp=True rechnet den Vorwärtsschritt im Training in bfloat16
+    (schneller); ausgewertet wird immer in voller Genauigkeit.
     """
     device = device or get_device()
     model.to(device)
@@ -107,7 +109,8 @@ def fit(model, train_loader, val_loader, criterion, class_names, epochs=20, lr=1
         for x, y in tqdm(train_loader, desc=f"Epoche {epoch}/{epochs}", leave=False):
             x, y = x.to(device), y.to(device)
             optimizer.zero_grad()
-            loss = criterion(model(x), y)
+            with torch.autocast(device.type, dtype=torch.bfloat16, enabled=amp):
+                loss = criterion(model(x), y)
             loss.backward()
             optimizer.step()
             total += loss.item() * len(x)
