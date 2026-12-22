@@ -2,7 +2,9 @@
 
 95-%-CI aus paired Bootstrap über Bilder (2000 Resamples). Konfidenzschwelle für alle drei Modelle 0.40, auf `val` gewählt und für `test` übernommen. Laufzeit: AMD Ryzen AI Max+ 395 (CPU).
 
-**Korrektur der Auswertung:** Am Bildrand abgeschnittene Zellen sind in BBBC041 meist nicht annotiert, wurden früher aber als Fehlalarm gezählt (`cell` vortrainiert auf `val`: Precision 86.4 % statt 98.6 %). Vorhersagen ohne passende Annotation, die näher als 5 px am Rand liegen, werden jetzt für alle Verfahren ignoriert (`EDGE_MARGIN` in `src/detection_eval.py`). Mit 10 px statt 5 px ändern sich die F1-Werte um höchstens 0.1 Prozentpunkte. Die Dateien in `runs/compare/` stammen noch von der alten Auswertung: vor `--split test` zuerst `--split val` neu laufen lassen.
+**Korrektur der Auswertung:** Am Bildrand abgeschnittene Zellen sind in BBBC041 meist nicht annotiert, wurden früher aber als Fehlalarm gezählt (`cell` vortrainiert auf `val`: Precision 86.4 % statt 98.6 %). Vorhersagen ohne passende Annotation, die näher als 5 px am Rand liegen, werden jetzt für alle Verfahren ignoriert (`EDGE_MARGIN` in `src/detection_eval.py`). Mit 10 px statt 5 px ändern sich die F1-Werte um höchstens 0.1 Prozentpunkte. 
+
+**Nachgerechnet:** Wir haben die Auswertung mit denselben Gewichten auf einem zweiten Rechner wiederholt (`runs/compare/val/` und `runs/compare/test/`). Beim Finden der Zellen weichen die F1-Werte um höchstens 0.2 Prozentpunkte ab, die Schlüsse bleiben gleich. Einzelne Werte seltener Klassen bei `YOLO stage e2e` unterscheiden sich um bis zu 4.3 Prozentpunkte (`ring` auf `val`: 66.7 statt 62.4), weil dort wenige Zellen viel ausmachen. Die Tabellen hier zeigen den ersten Lauf, die Laufzeiten hängen vom Rechner ab.
 
 ## Lokalisierung (klassen-agnostisch)
 

@@ -134,6 +134,7 @@ python scripts/evaluate.py runs/<name>/best.pt --split test   # erst ganz am Sch
 
 python scripts/evaluate_segmentation.py --split val --show 3  # Wie gut findet die Segmentierung die Zellen?
 python scripts/predict.py <bild.png> runs/<name>/best.pt      # ganzes Programm auf einem neuen Bild
+python scripts/analyze_dataset.py                             # Grafiken der Datensatzanalyse neu erstellen
 ```
 
 Was die Optionen bedeuten:
@@ -196,7 +197,7 @@ train_loader = DataLoader(train_ds, batch_size=128, sampler=balanced_sampler(tra
 | `scripts/` | Programme für Download, Vorbereitung, Training und Auswertung |
 | `notebooks/` | Dokumentation und Training in Google Colab |
 | `tests/` | Tests für die Auswertung (`python -m pytest tests`) |
-| `docs/` | Notizen und Ergebnisse |
+| `docs/` | Notizen, Ergebnisse und Abbildungen der Datenanalyse (`docs/datenanalyse/`) |
 | `runs/` | finale Modelle und Auswertungen, eigene Läufe nur lokal ([Übersicht](runs/README.md)) |
 
 ## Zusammenarbeit

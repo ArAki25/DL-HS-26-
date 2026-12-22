@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.data import (CELL_CLASSES, NORMALIZATION_FILE, STAGES, assign_splits,  # noqa: E402
                       load_annotations)
-from src.stain import StainNormalizer  # noqa: E402
+from src.stain import StainNormalizer, _foreground_stats  # noqa: E402
 
 OUT = ROOT / "docs" / "datenanalyse"
 SPLITS = ("train", "val", "test")
@@ -37,27 +37,27 @@ CELL_COLORS = {"rbc": "#4c9be8", "leukocyte": "#9b59b6", "ring": "#e67e22", "tro
 
 
 def image_stats(job):
-    """Hintergrund (Median der hellsten 20 %) und Zellfarbe (Median dunkler Pixel), roh und normalisiert."""
+    """Helligkeit des Hintergrunds und mittlere Zellfarbe (LAB), roh und normalisiert."""
     image_id, path, normalizer = job
     raw = Image.open(path).convert("RGB").reduce(4)
     row = {"image_id": image_id}
     for name, img in (("roh", raw), ("normalisiert", normalizer(raw))):
         a = np.asarray(img, dtype=np.float32)
         lum = a.mean(2)
-        background = np.median(a[lum >= np.percentile(lum, 80)], axis=0)
-        cells = a[lum < background.mean() - 25]
-        row[f"hintergrund_{name}"] = float(background.mean())
-        # Rot minus Grün: wie stark violett/rosa die Zellen gefärbt sind
-        row[f"farbe_{name}"] = float(np.median(cells[:, 0] - cells[:, 1])) if len(cells) else np.nan
+        row[f"hintergrund_{name}"] = float(np.median(lum[lum >= np.percentile(lum, 80)]))
+        # Gleiche Definition von "Zelle" wie in der Normalisierung (src/stain.py)
+        for channel, value in zip(("L", "a", "b"), _foreground_stats(img)[0]):
+            row[f"zelle_{channel}_{name}"] = float(value)
     return row
 
 
 def plot_examples(ann, path):
-    fig, axes = plt.subplots(1, 2, figsize=(15, 6))
+    fig, axes = plt.subplots(1, 2, figsize=(15, 6.4))
     for ax, split, title in zip(axes, ("train", "test"), ("Training", "Test (andere Kamera)")):
         part = ann[ann.split == split]
         infected = part[part.category.isin(STAGES)].groupby("image_id").category.agg(["nunique", "size"])
-        # Bild mit den meisten verschiedenen Stadien, bei Gleichstand mit den meisten infizierten Zellen
+        # Typisch volles Bild (ab 50 Zellen) mit möglichst vielen verschiedenen Stadien
+        infected = infected[infected.index.map(part.groupby("image_id").size()) >= 50]
         image_id = infected.sort_values(["nunique", "size"], ascending=False).index[0]
         objs = part[part.image_id == image_id]
         ax.imshow(Image.open(objs.image_path.iloc[0]).convert("RGB"))
@@ -69,7 +69,7 @@ def plot_examples(ann, path):
         ax.axis("off")
     fig.legend(handles=[Line2D([], [], color=c, lw=3, label=k) for k, c in CELL_COLORS.items()],
                loc="lower center", ncol=len(CELL_COLORS), frameon=False)
-    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    fig.tight_layout(rect=(0, 0.05, 1, 0.97))
     fig.savefig(path, dpi=110, pil_kwargs={"quality": 88})
     plt.close(fig)
 
@@ -99,19 +99,21 @@ def plot_per_image(per_image, path):
 
 
 def plot_shift(stats, rbc, path):
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4.3))
+    fig, axes = plt.subplots(1, 4, figsize=(18, 4.3))
     kw = dict(density=True, histtype="stepfilled", alpha=0.45)
     for s in ("train", "test"):
         part, c = stats[stats.split == s], SPLIT_COLORS[s]
         for ax, col, bins in ((axes[0], "hintergrund", np.linspace(100, 256, 40)),
-                              (axes[1], "farbe", np.linspace(-20, 100, 40))):
+                              (axes[1], "zelle_L", np.linspace(20, 90, 40)),
+                              (axes[2], "zelle_b", np.linspace(-45, 15, 40))):
             ax.hist(part[f"{col}_roh"], bins, color=c, label=f"{s}, roh", **kw)
             ax.hist(part[f"{col}_normalisiert"], bins, color=c, density=True, histtype="step", lw=2,
                     label=f"{s}, normalisiert")
-        axes[2].hist(rbc[rbc.split == s].size_px, np.linspace(50, 200, 50), color=c, label=s, **kw)
+        axes[3].hist(rbc[rbc.split == s].size_px, np.linspace(50, 200, 50), color=c, label=s, **kw)
     axes[0].set(title="Helligkeit des Hintergrunds", xlabel="Mittelwert RGB", ylabel="Dichte")
-    axes[1].set(title="Farbe der Zellen", xlabel="Rot minus Grün")
-    axes[2].set(title="Grösse der roten Blutkörperchen (Box)", xlabel="Pixel im Originalbild")
+    axes[1].set(title="Helligkeit der Zellen", xlabel="L in LAB (0 = schwarz)")
+    axes[2].set(title="Farbton der Zellen", xlabel="b in LAB (negativ = blau, positiv = gelb)")
+    axes[3].set(title="Grösse der roten Blutkörperchen (Box)", xlabel="Pixel im Originalbild")
     for ax in axes:
         ax.legend(fontsize=8)
         ax.grid(linestyle=":", alpha=0.6)
