@@ -106,10 +106,17 @@ def main():
                    help="domain: Farbe/JPEG/Auflösung/Schärfe gegen Kamera-Unterschiede (Standard)")
     p.add_argument("--balance", choices=["sampler", "loss", "none"], default="sampler",
                    help="Umgang mit Klassen-Ungleichgewicht (nur Zell-Tasks)")
+    p.add_argument("--width", type=int, default=None, help="Kanäle im 1. Block (nur simplecnn, sonst 32)")
+    p.add_argument("--depth", type=int, default=None, help="Anzahl Conv-Blöcke (nur simplecnn, sonst 4)")
+    p.add_argument("--dropout", type=float, default=None, help="Dropout (nur simplecnn, sonst 0.3)")
+    p.add_argument("--amp", action="store_true", help="Training in bfloat16 (schneller auf neuen CPUs/GPUs)")
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--name", default=None, help="Ordnername unter runs/")
     args = p.parse_args()
+    arch = {k: getattr(args, k) for k in ("width", "depth", "dropout") if getattr(args, k) is not None}
+    if arch and args.model != "simplecnn":
+        p.error("--width/--depth/--dropout gibt es nur mit --model simplecnn")
 
     torch.manual_seed(args.seed)
     img_size = args.img_size or (384 if args.task == "smear" else 96)
@@ -137,7 +144,7 @@ def main():
                               num_workers=args.workers, pin_memory=device.type == "cuda")
     val_loader = DataLoader(val_ds, args.batch_size, num_workers=args.workers)
 
-    model = build_model(args.model, len(names), args.pretrained)
+    model = build_model(args.model, len(names), args.pretrained, arch)
     criterion = make_criterion(args.task, train_ds, len(names), args.balance)
     name = args.name or f"{datetime.now():%Y%m%d-%H%M}_{args.task}_{args.model}"
     out_dir = ROOT / "runs" / name
@@ -154,8 +161,8 @@ def main():
           f"{args.epochs} Epochen | Normalisierung {norm}, Augmentation {args.augment}\n"
           f"-> {out_dir}")
     fit(model, train_loader, val_loader, criterion, names, epochs=args.epochs, lr=args.lr,
-        multilabel=multilabel, device=device, out_dir=out_dir,
-        checkpoint_extra={"task": args.task, "model": args.model, "img_size": img_size,
+        multilabel=multilabel, device=device, out_dir=out_dir, amp=args.amp,
+        checkpoint_extra={"task": args.task, "model": args.model, "arch": arch, "img_size": img_size,
                           "normalization": normalization})
 
     best = torch.load(out_dir / "best.pt", map_location=device)

@@ -1,0 +1,1695 @@
+{
+ "final_simplecnn": {
+  "befehl": "python scripts/train.py --task stage --name final_simplecnn --model simplecnn --fraction 1 --epochs 20",
+  "parameters": 1174758,
+  "n_train": 67571,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 0.3046,
+    "val_macro_f1": 0.6519
+   },
+   {
+    "epoch": 2,
+    "train_loss": 0.2031,
+    "val_macro_f1": 0.6689
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.1706,
+    "val_macro_f1": 0.6637
+   },
+   {
+    "epoch": 4,
+    "train_loss": 0.1453,
+    "val_macro_f1": 0.6248
+   },
+   {
+    "epoch": 5,
+    "train_loss": 0.1313,
+    "val_macro_f1": 0.755
+   },
+   {
+    "epoch": 6,
+    "train_loss": 0.1161,
+    "val_macro_f1": 0.7702
+   },
+   {
+    "epoch": 7,
+    "train_loss": 0.1046,
+    "val_macro_f1": 0.7511
+   },
+   {
+    "epoch": 8,
+    "train_loss": 0.0925,
+    "val_macro_f1": 0.7094
+   },
+   {
+    "epoch": 9,
+    "train_loss": 0.083,
+    "val_macro_f1": 0.8029
+   },
+   {
+    "epoch": 10,
+    "train_loss": 0.0747,
+    "val_macro_f1": 0.7945
+   },
+   {
+    "epoch": 11,
+    "train_loss": 0.0673,
+    "val_macro_f1": 0.8117
+   },
+   {
+    "epoch": 12,
+    "train_loss": 0.0608,
+    "val_macro_f1": 0.8052
+   },
+   {
+    "epoch": 13,
+    "train_loss": 0.0522,
+    "val_macro_f1": 0.7971
+   },
+   {
+    "epoch": 14,
+    "train_loss": 0.0432,
+    "val_macro_f1": 0.8076
+   },
+   {
+    "epoch": 15,
+    "train_loss": 0.0389,
+    "val_macro_f1": 0.8345
+   },
+   {
+    "epoch": 16,
+    "train_loss": 0.0347,
+    "val_macro_f1": 0.814
+   },
+   {
+    "epoch": 17,
+    "train_loss": 0.0303,
+    "val_macro_f1": 0.8327
+   },
+   {
+    "epoch": 18,
+    "train_loss": 0.028,
+    "val_macro_f1": 0.8514
+   },
+   {
+    "epoch": 19,
+    "train_loss": 0.027,
+    "val_macro_f1": 0.8321
+   },
+   {
+    "epoch": 20,
+    "train_loss": 0.0257,
+    "val_macro_f1": 0.846
+   }
+  ],
+  "metrics_val": {
+   "macro_f1": 0.8513532235258582,
+   "accuracy": 0.994711180894141,
+   "balanced_accuracy": 0.8445527215862855,
+   "f1_per_class": {
+    "rbc": 0.9986393400799388,
+    "leukocyte": 0.9375,
+    "ring": 0.7272727272727273,
+    "trophozoite": 0.9078651685393259,
+    "schizont": 0.7368421052631579,
+    "gametocyte": 0.8
+   },
+   "confusion_matrix": [
+    [
+     11743,
+     0,
+     13,
+     7,
+     2,
+     0
+    ],
+    [
+     0,
+     15,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     7,
+     0,
+     40,
+     7,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     3,
+     202,
+     5,
+     2
+    ],
+    [
+     0,
+     1,
+     0,
+     7,
+     21,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     6,
+     0,
+     16
+    ]
+   ],
+   "macro_f1_present": 0.8513532235258582,
+   "missing_classes": []
+  },
+  "metrics_test": {
+   "macro_f1": 0.54223227890293,
+   "accuracy": 0.9756633429102586,
+   "balanced_accuracy": 0.6150165596453723,
+   "f1_per_class": {
+    "rbc": 0.9934955003118596,
+    "leukocyte": 0.0,
+    "ring": 0.710691823899371,
+    "trophozoite": 0.6285714285714286,
+    "schizont": 0.7777777777777778,
+    "gametocyte": 0.14285714285714285
+   },
+   "confusion_matrix": [
+    [
+     5575,
+     5,
+     15,
+     19,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     29,
+     2,
+     113,
+     25,
+     0,
+     0
+    ],
+    [
+     5,
+     8,
+     20,
+     77,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     2,
+     7,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     11,
+     0,
+     1
+    ]
+   ],
+   "macro_f1_present": 0.650678734683516,
+   "missing_classes": [
+    "leukocyte"
+   ]
+  }
+ },
+ "final_resnet18": {
+  "befehl": "python scripts/train.py --task stage --name final_resnet18 --model resnet18 --pretrained --fraction 1 --epochs 20",
+  "parameters": 11179590,
+  "n_train": 67571,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 0.2013,
+    "val_macro_f1": 0.6448
+   },
+   {
+    "epoch": 2,
+    "train_loss": 0.1288,
+    "val_macro_f1": 0.7043
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.1019,
+    "val_macro_f1": 0.706
+   },
+   {
+    "epoch": 4,
+    "train_loss": 0.087,
+    "val_macro_f1": 0.6993
+   },
+   {
+    "epoch": 5,
+    "train_loss": 0.0714,
+    "val_macro_f1": 0.6853
+   },
+   {
+    "epoch": 6,
+    "train_loss": 0.0602,
+    "val_macro_f1": 0.7567
+   },
+   {
+    "epoch": 7,
+    "train_loss": 0.0497,
+    "val_macro_f1": 0.6796
+   },
+   {
+    "epoch": 8,
+    "train_loss": 0.0421,
+    "val_macro_f1": 0.7754
+   },
+   {
+    "epoch": 9,
+    "train_loss": 0.0329,
+    "val_macro_f1": 0.7527
+   },
+   {
+    "epoch": 10,
+    "train_loss": 0.0288,
+    "val_macro_f1": 0.8099
+   },
+   {
+    "epoch": 11,
+    "train_loss": 0.0233,
+    "val_macro_f1": 0.7471
+   },
+   {
+    "epoch": 12,
+    "train_loss": 0.0194,
+    "val_macro_f1": 0.7815
+   },
+   {
+    "epoch": 13,
+    "train_loss": 0.0144,
+    "val_macro_f1": 0.8001
+   },
+   {
+    "epoch": 14,
+    "train_loss": 0.0109,
+    "val_macro_f1": 0.7763
+   },
+   {
+    "epoch": 15,
+    "train_loss": 0.0096,
+    "val_macro_f1": 0.7796
+   },
+   {
+    "epoch": 16,
+    "train_loss": 0.0063,
+    "val_macro_f1": 0.8102
+   },
+   {
+    "epoch": 17,
+    "train_loss": 0.0056,
+    "val_macro_f1": 0.7998
+   },
+   {
+    "epoch": 18,
+    "train_loss": 0.0044,
+    "val_macro_f1": 0.7918
+   },
+   {
+    "epoch": 19,
+    "train_loss": 0.0037,
+    "val_macro_f1": 0.8051
+   },
+   {
+    "epoch": 20,
+    "train_loss": 0.0046,
+    "val_macro_f1": 0.8105
+   }
+  ],
+  "metrics_val": {
+   "macro_f1": 0.8104951592132147,
+   "accuracy": 0.9942153541029667,
+   "balanced_accuracy": 0.7989858507015706,
+   "f1_per_class": {
+    "rbc": 0.9989373007438895,
+    "leukocyte": 0.9696969696969697,
+    "ring": 0.7090909090909091,
+    "trophozoite": 0.8878923766816144,
+    "schizont": 0.46808510638297873,
+    "gametocyte": 0.8292682926829268
+   },
+   "confusion_matrix": [
+    [
+     11750,
+     0,
+     11,
+     3,
+     0,
+     1
+    ],
+    [
+     0,
+     16,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     7,
+     0,
+     39,
+     8,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     6,
+     198,
+     7,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     17,
+     11,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     5,
+     0,
+     17
+    ]
+   ],
+   "macro_f1_present": 0.8104951592132147,
+   "missing_classes": []
+  },
+  "metrics_test": {
+   "macro_f1": 0.47403176436086364,
+   "accuracy": 0.9792124387358458,
+   "balanced_accuracy": 0.534449580469147,
+   "f1_per_class": {
+    "rbc": 0.9953810623556582,
+    "leukocyte": 0.0,
+    "ring": 0.7202380952380952,
+    "trophozoite": 0.6285714285714286,
+    "schizont": 0.5,
+    "gametocyte": 0.0
+   },
+   "confusion_matrix": [
+    [
+     5603,
+     1,
+     6,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     34,
+     0,
+     121,
+     14,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     40,
+     66,
+     0,
+     0
+    ],
+    [
+     2,
+     1,
+     0,
+     4,
+     4,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     11,
+     1,
+     0
+    ]
+   ],
+   "macro_f1_present": 0.5688381172330363,
+   "missing_classes": [
+    "leukocyte"
+   ]
+  }
+ },
+ "final_mobilenet_v3_small": {
+  "befehl": "python scripts/train.py --task stage --name final_mobilenet_v3_small --model mobilenet_v3_small --pretrained --fraction 1 --epochs 20",
+  "parameters": 1524006,
+  "n_train": 67571,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 0.178,
+    "val_macro_f1": 0.6728
+   },
+   {
+    "epoch": 2,
+    "train_loss": 0.094,
+    "val_macro_f1": 0.7186
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.0654,
+    "val_macro_f1": 0.7639
+   },
+   {
+    "epoch": 4,
+    "train_loss": 0.0482,
+    "val_macro_f1": 0.7105
+   },
+   {
+    "epoch": 5,
+    "train_loss": 0.0396,
+    "val_macro_f1": 0.7726
+   },
+   {
+    "epoch": 6,
+    "train_loss": 0.0309,
+    "val_macro_f1": 0.7628
+   },
+   {
+    "epoch": 7,
+    "train_loss": 0.0244,
+    "val_macro_f1": 0.7758
+   },
+   {
+    "epoch": 8,
+    "train_loss": 0.0211,
+    "val_macro_f1": 0.7977
+   },
+   {
+    "epoch": 9,
+    "train_loss": 0.0159,
+    "val_macro_f1": 0.7765
+   },
+   {
+    "epoch": 10,
+    "train_loss": 0.0127,
+    "val_macro_f1": 0.7849
+   },
+   {
+    "epoch": 11,
+    "train_loss": 0.0109,
+    "val_macro_f1": 0.7824
+   },
+   {
+    "epoch": 12,
+    "train_loss": 0.0077,
+    "val_macro_f1": 0.7684
+   },
+   {
+    "epoch": 13,
+    "train_loss": 0.0062,
+    "val_macro_f1": 0.7872
+   },
+   {
+    "epoch": 14,
+    "train_loss": 0.0051,
+    "val_macro_f1": 0.8015
+   },
+   {
+    "epoch": 15,
+    "train_loss": 0.0038,
+    "val_macro_f1": 0.8345
+   },
+   {
+    "epoch": 16,
+    "train_loss": 0.0026,
+    "val_macro_f1": 0.8404
+   },
+   {
+    "epoch": 17,
+    "train_loss": 0.0026,
+    "val_macro_f1": 0.8071
+   },
+   {
+    "epoch": 18,
+    "train_loss": 0.0019,
+    "val_macro_f1": 0.8026
+   },
+   {
+    "epoch": 19,
+    "train_loss": 0.0017,
+    "val_macro_f1": 0.8126
+   },
+   {
+    "epoch": 20,
+    "train_loss": 0.0018,
+    "val_macro_f1": 0.8071
+   }
+  ],
+  "metrics_val": {
+   "macro_f1": 0.8403866793102406,
+   "accuracy": 0.9952070076853152,
+   "balanced_accuracy": 0.8286286327427885,
+   "f1_per_class": {
+    "rbc": 0.9990649438966338,
+    "leukocyte": 0.8387096774193549,
+    "ring": 0.75,
+    "trophozoite": 0.9090909090909091,
+    "schizont": 0.7272727272727273,
+    "gametocyte": 0.8181818181818182
+   },
+   "confusion_matrix": [
+    [
+     11753,
+     1,
+     7,
+     4,
+     0,
+     0
+    ],
+    [
+     1,
+     13,
+     0,
+     2,
+     0,
+     0
+    ],
+    [
+     7,
+     0,
+     39,
+     8,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     4,
+     200,
+     6,
+     3
+    ],
+    [
+     0,
+     1,
+     0,
+     7,
+     20,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     4,
+     0,
+     18
+    ]
+   ],
+   "macro_f1_present": 0.8403866793102406,
+   "missing_classes": []
+  },
+  "metrics_test": {
+   "macro_f1": 0.43590952287024826,
+   "accuracy": 0.9781984113571066,
+   "balanced_accuracy": 0.5072189909519662,
+   "f1_per_class": {
+    "rbc": 0.994052374611629,
+    "leukocyte": 0.0,
+    "ring": 0.6996699669966997,
+    "trophozoite": 0.6864406779661016,
+    "schizont": 0.23529411764705882,
+    "gametocyte": 0.0
+   },
+   "confusion_matrix": [
+    [
+     5599,
+     0,
+     9,
+     5,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     43,
+     0,
+     106,
+     20,
+     0,
+     0
+    ],
+    [
+     8,
+     0,
+     19,
+     81,
+     2,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     9,
+     2,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     10,
+     1,
+     0
+    ]
+   ],
+   "macro_f1_present": 0.5230914274442979,
+   "missing_classes": [
+    "leukocyte"
+   ]
+  }
+ },
+ "ablation_basis": {
+  "befehl": "python scripts/train.py --task stage --name ablation_basis --model simplecnn --fraction 0.2 --epochs 10",
+  "parameters": 1174758,
+  "n_train": 13849,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 0.4372,
+    "val_macro_f1": 0.5037
+   },
+   {
+    "epoch": 2,
+    "train_loss": 0.2847,
+    "val_macro_f1": 0.6164
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.244,
+    "val_macro_f1": 0.594
+   },
+   {
+    "epoch": 4,
+    "train_loss": 0.2107,
+    "val_macro_f1": 0.682
+   },
+   {
+    "epoch": 5,
+    "train_loss": 0.1938,
+    "val_macro_f1": 0.4928
+   },
+   {
+    "epoch": 6,
+    "train_loss": 0.1718,
+    "val_macro_f1": 0.7219
+   },
+   {
+    "epoch": 7,
+    "train_loss": 0.1446,
+    "val_macro_f1": 0.6739
+   },
+   {
+    "epoch": 8,
+    "train_loss": 0.1285,
+    "val_macro_f1": 0.7217
+   },
+   {
+    "epoch": 9,
+    "train_loss": 0.1129,
+    "val_macro_f1": 0.7688
+   },
+   {
+    "epoch": 10,
+    "train_loss": 0.1033,
+    "val_macro_f1": 0.7775
+   }
+  ],
+  "metrics_val": {
+   "macro_f1": 0.7557332056833196,
+   "accuracy": 0.989504999586811,
+   "balanced_accuracy": 0.7953581990697033,
+   "f1_per_class": {
+    "rbc": 0.9965919740990031,
+    "leukocyte": 0.8484848484848485,
+    "ring": 0.535031847133758,
+    "trophozoite": 0.8669724770642202,
+    "schizont": 0.5846153846153846,
+    "gametocyte": 0.7027027027027027
+   },
+   "confusion_matrix": [
+    [
+     11697,
+     1,
+     53,
+     11,
+     2,
+     1
+    ],
+    [
+     1,
+     14,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     6,
+     0,
+     42,
+     6,
+     0,
+     0
+    ],
+    [
+     5,
+     1,
+     8,
+     189,
+     11,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     9,
+     19,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     5,
+     4,
+     13
+    ]
+   ],
+   "macro_f1_present": 0.7557332056833196,
+   "missing_classes": []
+  }
+ },
+ "ablation_lr_3e-4": {
+  "befehl": "python scripts/train.py --task stage --name ablation_lr_3e-4 --model simplecnn --fraction 0.2 --epochs 10 --lr 3e-4",
+  "parameters": 1174758,
+  "n_train": 13849,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 0.4806,
+    "val_macro_f1": 0.5726
+   },
+   {
+    "epoch": 2,
+    "train_loss": 0.2938,
+    "val_macro_f1": 0.621
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.2452,
+    "val_macro_f1": 0.6767
+   },
+   {
+    "epoch": 4,
+    "train_loss": 0.2118,
+    "val_macro_f1": 0.576
+   },
+   {
+    "epoch": 5,
+    "train_loss": 0.1967,
+    "val_macro_f1": 0.512
+   },
+   {
+    "epoch": 6,
+    "train_loss": 0.1803,
+    "val_macro_f1": 0.7469
+   },
+   {
+    "epoch": 7,
+    "train_loss": 0.1597,
+    "val_macro_f1": 0.6401
+   },
+   {
+    "epoch": 8,
+    "train_loss": 0.1448,
+    "val_macro_f1": 0.6646
+   },
+   {
+    "epoch": 9,
+    "train_loss": 0.1356,
+    "val_macro_f1": 0.7045
+   },
+   {
+    "epoch": 10,
+    "train_loss": 0.1288,
+    "val_macro_f1": 0.6902
+   }
+  ],
+  "metrics_val": {
+   "macro_f1": 0.7112327159533502,
+   "accuracy": 0.9889265349971077,
+   "balanced_accuracy": 0.7717627575620462,
+   "f1_per_class": {
+    "rbc": 0.99637943519189,
+    "leukocyte": 0.8205128205128205,
+    "ring": 0.5217391304347826,
+    "trophozoite": 0.8539823008849557,
+    "schizont": 0.43478260869565216,
+    "gametocyte": 0.64
+   },
+   "confusion_matrix": [
+    [
+     11696,
+     5,
+     46,
+     17,
+     0,
+     1
+    ],
+    [
+     0,
+     16,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     8,
+     0,
+     36,
+     10,
+     0,
+     0
+    ],
+    [
+     8,
+     1,
+     2,
+     193,
+     5,
+     6
+    ],
+    [
+     0,
+     1,
+     0,
+     13,
+     10,
+     5
+    ],
+    [
+     0,
+     0,
+     0,
+     4,
+     2,
+     16
+    ]
+   ],
+   "macro_f1_present": 0.7112327159533502,
+   "missing_classes": []
+  }
+ },
+ "ablation_lr_3e-3": {
+  "befehl": "python scripts/train.py --task stage --name ablation_lr_3e-3 --model simplecnn --fraction 0.2 --epochs 10 --lr 3e-3",
+  "parameters": 1174758,
+  "n_train": 13849,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 0.4825,
+    "val_macro_f1": 0.4481
+   },
+   {
+    "epoch": 2,
+    "train_loss": 0.3322,
+    "val_macro_f1": 0.4391
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.2783,
+    "val_macro_f1": 0.7293
+   },
+   {
+    "epoch": 4,
+    "train_loss": 0.2488,
+    "val_macro_f1": 0.5856
+   },
+   {
+    "epoch": 5,
+    "train_loss": 0.2268,
+    "val_macro_f1": 0.6312
+   },
+   {
+    "epoch": 6,
+    "train_loss": 0.1975,
+    "val_macro_f1": 0.6672
+   },
+   {
+    "epoch": 7,
+    "train_loss": 0.1738,
+    "val_macro_f1": 0.7443
+   },
+   {
+    "epoch": 8,
+    "train_loss": 0.1572,
+    "val_macro_f1": 0.7221
+   },
+   {
+    "epoch": 9,
+    "train_loss": 0.1375,
+    "val_macro_f1": 0.7989
+   },
+   {
+    "epoch": 10,
+    "train_loss": 0.1271,
+    "val_macro_f1": 0.792
+   }
+  ],
+  "metrics_val": {
+   "macro_f1": 0.7510613146401198,
+   "accuracy": 0.9896702751838691,
+   "balanced_accuracy": 0.8181894418638572,
+   "f1_per_class": {
+    "rbc": 0.9966344310484386,
+    "leukocyte": 0.8108108108108109,
+    "ring": 0.5571428571428572,
+    "trophozoite": 0.8597285067873304,
+    "schizont": 0.6153846153846154,
+    "gametocyte": 0.6666666666666666
+   },
+   "confusion_matrix": [
+    [
+     11697,
+     4,
+     41,
+     20,
+     2,
+     1
+    ],
+    [
+     1,
+     15,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     7,
+     0,
+     39,
+     8,
+     0,
+     0
+    ],
+    [
+     3,
+     1,
+     6,
+     190,
+     11,
+     4
+    ],
+    [
+     0,
+     1,
+     0,
+     5,
+     20,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     4,
+     3,
+     15
+    ]
+   ],
+   "macro_f1_present": 0.7510613146401198,
+   "missing_classes": []
+  }
+ },
+ "ablation_batch_64": {
+  "befehl": "python scripts/train.py --task stage --name ablation_batch_64 --model simplecnn --fraction 0.2 --epochs 10 --batch-size 64",
+  "parameters": 1174758,
+  "n_train": 13849,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 0.4207,
+    "val_macro_f1": 0.6756
+   },
+   {
+    "epoch": 2,
+    "train_loss": 0.2724,
+    "val_macro_f1": 0.7362
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.2509,
+    "val_macro_f1": 0.6572
+   },
+   {
+    "epoch": 4,
+    "train_loss": 0.208,
+    "val_macro_f1": 0.6764
+   },
+   {
+    "epoch": 5,
+    "train_loss": 0.1898,
+    "val_macro_f1": 0.6654
+   },
+   {
+    "epoch": 6,
+    "train_loss": 0.1596,
+    "val_macro_f1": 0.5831
+   },
+   {
+    "epoch": 7,
+    "train_loss": 0.1344,
+    "val_macro_f1": 0.7657
+   },
+   {
+    "epoch": 8,
+    "train_loss": 0.1195,
+    "val_macro_f1": 0.7582
+   },
+   {
+    "epoch": 9,
+    "train_loss": 0.0968,
+    "val_macro_f1": 0.7851
+   },
+   {
+    "epoch": 10,
+    "train_loss": 0.0894,
+    "val_macro_f1": 0.7426
+   }
+  ],
+  "metrics_val": {
+   "macro_f1": 0.7631727964491138,
+   "accuracy": 0.9904966531691596,
+   "balanced_accuracy": 0.808638490178274,
+   "f1_per_class": {
+    "rbc": 0.9970619544390036,
+    "leukocyte": 0.8888888888888888,
+    "ring": 0.5735294117647058,
+    "trophozoite": 0.8681818181818182,
+    "schizont": 0.5671641791044776,
+    "gametocyte": 0.6842105263157895
+   },
+   "confusion_matrix": [
+    [
+     11708,
+     2,
+     36,
+     16,
+     3,
+     0
+    ],
+    [
+     0,
+     16,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     8,
+     0,
+     39,
+     7,
+     0,
+     0
+    ],
+    [
+     4,
+     1,
+     7,
+     191,
+     11,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     7,
+     19,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     4,
+     5,
+     13
+    ]
+   ],
+   "macro_f1_present": 0.7631727964491138,
+   "missing_classes": []
+  }
+ },
+ "ablation_batch_256": {
+  "befehl": "python scripts/train.py --task stage --name ablation_batch_256 --model simplecnn --fraction 0.2 --epochs 10 --batch-size 256",
+  "parameters": 1174758,
+  "n_train": 13849,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 0.4731,
+    "val_macro_f1": 0.5577
+   },
+   {
+    "epoch": 2,
+    "train_loss": 0.2953,
+    "val_macro_f1": 0.6735
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.2531,
+    "val_macro_f1": 0.6899
+   },
+   {
+    "epoch": 4,
+    "train_loss": 0.2247,
+    "val_macro_f1": 0.7523
+   },
+   {
+    "epoch": 5,
+    "train_loss": 0.1954,
+    "val_macro_f1": 0.6805
+   },
+   {
+    "epoch": 6,
+    "train_loss": 0.1811,
+    "val_macro_f1": 0.6384
+   },
+   {
+    "epoch": 7,
+    "train_loss": 0.1606,
+    "val_macro_f1": 0.7167
+   },
+   {
+    "epoch": 8,
+    "train_loss": 0.1455,
+    "val_macro_f1": 0.6126
+   },
+   {
+    "epoch": 9,
+    "train_loss": 0.1281,
+    "val_macro_f1": 0.7588
+   },
+   {
+    "epoch": 10,
+    "train_loss": 0.1256,
+    "val_macro_f1": 0.7315
+   }
+  ],
+  "metrics_val": {
+   "macro_f1": 0.7355180781833736,
+   "accuracy": 0.9888438971985787,
+   "balanced_accuracy": 0.7887979692800303,
+   "f1_per_class": {
+    "rbc": 0.9963778923594835,
+    "leukocyte": 0.8823529411764706,
+    "ring": 0.5369127516778524,
+    "trophozoite": 0.8558558558558559,
+    "schizont": 0.5074626865671642,
+    "gametocyte": 0.6341463414634146
+   },
+   "confusion_matrix": [
+    [
+     11691,
+     1,
+     47,
+     21,
+     5,
+     0
+    ],
+    [
+     1,
+     15,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     8,
+     0,
+     40,
+     6,
+     0,
+     0
+    ],
+    [
+     2,
+     1,
+     8,
+     190,
+     12,
+     2
+    ],
+    [
+     0,
+     1,
+     0,
+     7,
+     17,
+     4
+    ],
+    [
+     0,
+     0,
+     0,
+     5,
+     4,
+     13
+    ]
+   ],
+   "macro_f1_present": 0.7355180781833736,
+   "missing_classes": []
+  }
+ },
+ "ablation_balance_loss": {
+  "befehl": "python scripts/train.py --task stage --name ablation_balance_loss --model simplecnn --fraction 0.2 --epochs 10 --balance loss",
+  "parameters": 1174758,
+  "n_train": 13849,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 1.6032,
+    "val_macro_f1": 0.1757
+   },
+   {
+    "epoch": 2,
+    "train_loss": 1.3413,
+    "val_macro_f1": 0.326
+   },
+   {
+    "epoch": 3,
+    "train_loss": 1.1311,
+    "val_macro_f1": 0.5369
+   },
+   {
+    "epoch": 4,
+    "train_loss": 1.1343,
+    "val_macro_f1": 0.3033
+   },
+   {
+    "epoch": 5,
+    "train_loss": 1.0998,
+    "val_macro_f1": 0.3504
+   },
+   {
+    "epoch": 6,
+    "train_loss": 1.0317,
+    "val_macro_f1": 0.4815
+   },
+   {
+    "epoch": 7,
+    "train_loss": 0.9576,
+    "val_macro_f1": 0.5517
+   },
+   {
+    "epoch": 8,
+    "train_loss": 0.9512,
+    "val_macro_f1": 0.6192
+   },
+   {
+    "epoch": 9,
+    "train_loss": 0.8871,
+    "val_macro_f1": 0.6049
+   },
+   {
+    "epoch": 10,
+    "train_loss": 0.8188,
+    "val_macro_f1": 0.6582
+   }
+  ],
+  "metrics_val": {
+   "macro_f1": 0.4961329537907824,
+   "accuracy": 0.9503346830840427,
+   "balanced_accuracy": 0.6303115920429793,
+   "f1_per_class": {
+    "rbc": 0.9778432987902701,
+    "leukocyte": 0.4,
+    "ring": 0.11226611226611227,
+    "trophozoite": 0.6545454545454545,
+    "schizont": 0.475,
+    "gametocyte": 0.35714285714285715
+   },
+   "confusion_matrix": [
+    [
+     11276,
+     23,
+     379,
+     85,
+     2,
+     0
+    ],
+    [
+     2,
+     11,
+     0,
+     2,
+     1,
+     0
+    ],
+    [
+     15,
+     0,
+     27,
+     12,
+     0,
+     0
+    ],
+    [
+     5,
+     4,
+     20,
+     162,
+     23,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     9,
+     19,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     10,
+     6,
+     5
+    ]
+   ],
+   "macro_f1_present": 0.4961329537907824,
+   "missing_classes": []
+  }
+ },
+ "ablation_augment_basic": {
+  "befehl": "python scripts/train.py --task stage --name ablation_augment_basic --model simplecnn --fraction 0.2 --epochs 10 --augment basic",
+  "parameters": 1174758,
+  "n_train": 13849,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 0.4002,
+    "val_macro_f1": 0.481
+   },
+   {
+    "epoch": 2,
+    "train_loss": 0.2485,
+    "val_macro_f1": 0.6908
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.2217,
+    "val_macro_f1": 0.6321
+   },
+   {
+    "epoch": 4,
+    "train_loss": 0.1815,
+    "val_macro_f1": 0.7002
+   },
+   {
+    "epoch": 5,
+    "train_loss": 0.1667,
+    "val_macro_f1": 0.6812
+   },
+   {
+    "epoch": 6,
+    "train_loss": 0.1339,
+    "val_macro_f1": 0.688
+   },
+   {
+    "epoch": 7,
+    "train_loss": 0.1181,
+    "val_macro_f1": 0.7417
+   },
+   {
+    "epoch": 8,
+    "train_loss": 0.0943,
+    "val_macro_f1": 0.7571
+   },
+   {
+    "epoch": 9,
+    "train_loss": 0.0767,
+    "val_macro_f1": 0.7928
+   },
+   {
+    "epoch": 10,
+    "train_loss": 0.0706,
+    "val_macro_f1": 0.8104
+   }
+  ],
+  "metrics_val": {
+   "macro_f1": 0.7361131312793168,
+   "accuracy": 0.9890918105941657,
+   "balanced_accuracy": 0.7588865522495275,
+   "f1_per_class": {
+    "rbc": 0.9962929822318803,
+    "leukocyte": 0.8387096774193549,
+    "ring": 0.5771812080536913,
+    "trophozoite": 0.8466522678185745,
+    "schizont": 0.5531914893617021,
+    "gametocyte": 0.6046511627906976
+   },
+   "confusion_matrix": [
+    [
+     11691,
+     0,
+     46,
+     27,
+     1,
+     0
+    ],
+    [
+     3,
+     13,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     43,
+     6,
+     0,
+     0
+    ],
+    [
+     5,
+     1,
+     6,
+     196,
+     3,
+     4
+    ],
+    [
+     0,
+     1,
+     0,
+     11,
+     13,
+     4
+    ],
+    [
+     0,
+     0,
+     0,
+     8,
+     1,
+     13
+    ]
+   ],
+   "macro_f1_present": 0.7361131312793168,
+   "missing_classes": []
+  }
+ },
+ "ablation_augment_none": {
+  "befehl": "python scripts/train.py --task stage --name ablation_augment_none --model simplecnn --fraction 0.2 --epochs 10 --augment none",
+  "parameters": 1174758,
+  "n_train": 13849,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 0.3018,
+    "val_macro_f1": 0.5384
+   },
+   {
+    "epoch": 2,
+    "train_loss": 0.1432,
+    "val_macro_f1": 0.7034
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.0754,
+    "val_macro_f1": 0.339
+   },
+   {
+    "epoch": 4,
+    "train_loss": 0.0373,
+    "val_macro_f1": 0.5549
+   },
+   {
+    "epoch": 5,
+    "train_loss": 0.0131,
+    "val_macro_f1": 0.626
+   },
+   {
+    "epoch": 6,
+    "train_loss": 0.0064,
+    "val_macro_f1": 0.6173
+   },
+   {
+    "epoch": 7,
+    "train_loss": 0.0058,
+    "val_macro_f1": 0.6452
+   },
+   {
+    "epoch": 8,
+    "train_loss": 0.0018,
+    "val_macro_f1": 0.6682
+   },
+   {
+    "epoch": 9,
+    "train_loss": 0.0021,
+    "val_macro_f1": 0.6528
+   },
+   {
+    "epoch": 10,
+    "train_loss": 0.0012,
+    "val_macro_f1": 0.6631
+   }
+  ],
+  "metrics_val": {
+   "macro_f1": 0.6504782733574096,
+   "accuracy": 0.9883480704074044,
+   "balanced_accuracy": 0.6488808368005827,
+   "f1_per_class": {
+    "rbc": 0.9970250743731407,
+    "leukocyte": 0.6,
+    "ring": 0.5285714285714286,
+    "trophozoite": 0.78239608801956,
+    "schizont": 0.5573770491803278,
+    "gametocyte": 0.4375
+   },
+   "confusion_matrix": [
+    [
+     11730,
+     3,
+     21,
+     8,
+     2,
+     1
+    ],
+    [
+     6,
+     9,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     0,
+     37,
+     7,
+     0,
+     0
+    ],
+    [
+     18,
+     1,
+     24,
+     160,
+     10,
+     2
+    ],
+    [
+     1,
+     1,
+     0,
+     10,
+     17,
+     0
+    ],
+    [
+     0,
+     0,
+     3,
+     9,
+     3,
+     7
+    ]
+   ],
+   "macro_f1_present": 0.6504782733574096,
+   "missing_classes": []
+  }
+ }
+}

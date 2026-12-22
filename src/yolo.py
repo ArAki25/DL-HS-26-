@@ -7,7 +7,7 @@ Annotationen und mit *denselben* Vorverarbeitungsschritten erzeugt:
 * gleicher Split (assign_splits, Seed 42) -> val/test sind identisch zur Hauptpipeline
 * gleiche Farbnormalisierung (StainNormalizer aus data/processed/normalization.json)
 * gleiche Skalierung auf eine feste Zellgrösse (estimate_cell_diameter, ohne Annotation),
-  damit die unterschiedliche Vergrösserung der Test-Kamera (~135 px statt ~108 px)
+  damit die unterschiedliche Vergrösserung der Test-Kamera (~136 px statt ~108 px)
   für YOLO genauso abgefangen wird wie für die Segmentierung
 
 Zwei Modi:

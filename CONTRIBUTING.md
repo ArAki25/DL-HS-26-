@@ -11,7 +11,7 @@
 ## Regeln
 
 - Nie direkt auf `main` pushen.
-- Keine Daten, Modelle (`.pt`, `.pth`) und keine `.env` committen. Das `.gitignore` schützt davor, trotzdem vor dem Commit mit `git status` prüfen.
+- Keine Daten und keine `.env` committen. Von den Modellen kommen nur die finalen Gewichte ins Repo (`runs/final_simplecnn/` und `runs/yolo/`, siehe `.gitignore`), keine Zwischenstände. Das `.gitignore` schützt davor, trotzdem vor dem Commit mit `git status` prüfen.
 - Notebooks vor dem Commit mit **Restart & Run All** laufen lassen, damit sie reproduzierbar sind. Pro Notebook arbeitet nur eine Person gleichzeitig, sonst gibt es Merge-Konflikte.
 - Neue Pakete in `requirements.txt` eintragen und im PR erwähnen.
 - Gemeinsam genutzter Code kommt nach `src/`, nicht in Notebooks kopieren.

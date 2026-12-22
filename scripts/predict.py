@@ -3,7 +3,7 @@ klassische Segmentierung findet die Zellen, das trainierte Zell-CNN klassifizier
 
     python scripts/predict.py <bild.png> runs/<name>/best.pt [--out ergebnis.png]
 
-Gibt Zellzahl pro Klasse und Parasitämie (Anteil infizierter Zellen) aus und speichert
+Gibt Zellzahl pro Klasse und Parasitämie (Anteil infizierter roter Blutkörperchen) aus und speichert
 das Bild mit eingezeichneten Boxen.
 """
 import argparse
@@ -67,8 +67,9 @@ def main():
     print(f"{len(boxes)} Zellen gefunden")
     for name in names:
         print(f"  {name:12s} {counts[name]:5d}")
-    if boxes.size:
-        print(f"Parasitämie: {infected / len(boxes):.1%}")
+    red_cells = len(boxes) - counts["leukocyte"]  # weisse Blutkörperchen zählen nicht mit
+    if red_cells:
+        print(f"Parasitämie: {infected / red_cells:.1%}")
 
     draw = ImageDraw.Draw(image)
     for (r0, c0, r1, c1), pred in zip(boxes, preds):

@@ -5,7 +5,10 @@
 
 Eine gefundene Box zählt als Treffer, wenn sie eine annotierte Box mit IoU >= 0.5 überdeckt.
 Wichtig ist vor allem der Recall bei infizierten Zellen: was die Segmentierung verpasst,
-kann kein Klassifikator mehr retten.
+kann kein Klassifikator mehr retten. Die Bilder werden wie in predict.py zuerst farbnormalisiert.
+
+Schnelle Einzelprüfung: hier zählen auch Funde am Bildrand und auf 'difficult'-Zellen als
+Fehlalarm. Die Zahlen im Bericht stammen aus scripts/compare_detection.py.
 """
 import argparse
 import sys
@@ -22,8 +25,9 @@ from tqdm import tqdm  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from src.data import STAGES, assign_splits, load_annotations  # noqa: E402
+from src.data import NORMALIZATION_FILE, STAGES, assign_splits, load_annotations  # noqa: E402
 from src.segmentation import detect_cells, match_boxes  # noqa: E402
+from src.stain import StainNormalizer  # noqa: E402
 
 
 def main():
@@ -41,10 +45,14 @@ def main():
     ann = ann[(ann.split == args.split) & (ann.category != "difficult")]
     groups = list(ann.groupby("image_id"))[:args.limit]
 
+    if not NORMALIZATION_FILE.exists():
+        sys.exit(f"{NORMALIZATION_FILE} fehlt. Zuerst: python scripts/prepare_data.py")
+    normalizer = StainNormalizer.load(NORMALIZATION_FILE)
+
     tp = fp = fn = 0
     inf_found = inf_total = 0
     for k, (image_id, objs) in enumerate(tqdm(groups, desc="Bilder")):
-        image = np.asarray(Image.open(objs.image_path.iloc[0]).convert("RGB"))
+        image = np.asarray(normalizer(Image.open(objs.image_path.iloc[0])))
         gt = objs[["r0", "c0", "r1", "c1"]].to_numpy()
         pred = detect_cells(image, cell_diameter=args.cell_diameter)
         pairs, t, f, n = match_boxes(pred, gt, args.iou)
