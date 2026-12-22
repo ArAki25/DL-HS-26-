@@ -3,7 +3,7 @@
 Deep-Learning-Projekt (FHNW, BSc Business Artificial Intelligence).
 
 **Problem:** Infizierte Blutzellen auf Mikroskopbildern erkennen und das Parasitenstadium bestimmen, für Regionen ohne Fachpersonal.
-**DL-Kern:** Eigene CNNs zur Klassifikation von Zellen (Stadium) und ganzen Ausstrichen, Vergleich mit vortrainierten Modellen, kleines Modell für Smartphone-Mikroskope (Knowledge Distillation). Zellen werden ohne Objektdetektor (kein YOLO) gefunden: klassische Segmentierung, danach Klassifikation. YOLO läuft nur als separater, optionaler Vergleich ([unten](#vergleich-segmentierung-vs-yolo-optional)).
+**DL-Kern:** Ein eigenes CNN (`SimpleCNN`) bestimmt das Stadium jeder Zelle. Wir vergleichen es mit vortrainierten Modellen (`ResNet-18`, `MobileNetV3-Small`). Die Zellen finden wir mit klassischer Segmentierung (Otsu + Watershed) und vergleichen das mit YOLO ([unten](#vergleich-segmentierung-vs-yolo)).
 **Schwierig:** Extremes Klassen-Ungleichgewicht (>95 % gesunde Erythrozyten, nur wenige Gametozyten/Schizonten) und Domain Shift: das offizielle Test-Set stammt aus anderen Ausstrichen.
 **Daten:** [P. vivax (malaria) infected human blood smears](https://www.kaggle.com/datasets/orvile/p-vivax-malaria-infected-human-blood-smears) (= [BBBC041](https://bbbc.broadinstitute.org/bbbc041), Lizenz CC BY-NC-SA 3.0). 1'328 Giemsa-gefärbte Mikroskopbilder (ca. 1600 x 1200 px), ca. 80'000 Zellen mit Box und Kategorie.
 
@@ -18,9 +18,23 @@ Deep-Learning-Projekt (FHNW, BSc Business Artificial Intelligence).
 
 | Name | Zuständig für |
 |---|---|
-| Jhonny | |
-| | |
-| | |
+| Janarthanan Ragunathan | Projektaufbau, Training und Auswertung der CNNs in Google Colab, Dokumentation |
+| Akishan Arichchandran | Datenaufbereitung, Trainings-Setup, Parameterstudie |
+| Sibirnan Gnaneswaran | YOLO: Training und Vergleich mit der Segmentierung |
+| Eufrat Özmen | Fehleranalyse, Grad-CAM, Präsentation |
+
+## Ergebnisse
+
+Die ganze Dokumentation mit allen Zahlen und Grafiken steht in [notebooks/DL_HS26_Malaria_Dokumentation.ipynb](notebooks/DL_HS26_Malaria_Dokumentation.ipynb). Das Training der CNNs in Google Colab steht in [notebooks/colab_cnn_training.ipynb](notebooks/colab_cnn_training.ipynb).
+
+| | Validierung | Test (andere Kamera) |
+|---|---|---|
+| `SimpleCNN`, Macro-F1 | 0.851 | 0.651 |
+| `SimpleCNN`, erkannte infizierte Zellen | 96.6 % | 85.1 % |
+| Zellen finden, F1 Otsu + Watershed | 87.3 % | 81.3 % |
+| Zellen finden, F1 YOLO `cell` | 98.9 % | 95.8 % |
+
+Auf der Validierung funktioniert das CNN gut. Im Test sinken die Werte, weil die Bilder von einer anderen Kamera kommen. YOLO findet die Zellen deutlich besser als die Segmentierung.
 
 ## Setup (einmalig pro Rechner)
 
@@ -129,9 +143,9 @@ python scripts/predict.py <bild.png> runs/<name>/best.pt      # ganze Pipeline a
 
 Jeder Lauf landet in `runs/<datum>_<task>_<modell>/` (`best.pt`, `history.json`, `config.json`, `metrics_val.json`). `runs/` ist nicht im Repo.
 
-## Vergleich: Segmentierung vs. YOLO (optional)
+## Vergleich: Segmentierung vs. YOLO
 
-Misst, ob ein gelernter Detektor die Zellen besser findet als Otsu + Watershed. Die Hauptpipeline bleibt unverändert; YOLO hat eigene Skripte und eigene Abhängigkeiten (`pip install -r requirements-yolo.txt`, Ultralytics, AGPL-3.0). Methodik, Fairness-Regeln und Hypothesen: [docs/yolo_vergleich.md](docs/yolo_vergleich.md).
+Misst, ob ein gelernter Detektor die Zellen besser findet als Otsu + Watershed. Ergebnisse: [docs/yolo_val_results.md](docs/yolo_val_results.md). Die Hauptpipeline bleibt unverändert; YOLO hat eigene Skripte und eigene Abhängigkeiten (`pip install -r requirements-yolo.txt`, Ultralytics, AGPL-3.0). Methodik, Fairness-Regeln und Hypothesen: [docs/yolo_vergleich.md](docs/yolo_vergleich.md).
 
 ```bash
 python scripts/prepare_yolo.py --mode cell      # 1 Klasse, gleiche Splits/Normalisierung/Skalierung
@@ -177,7 +191,7 @@ src/yolo.py          nur Vergleich: YOLO-Export mit gleicher Vorverarbeitung, De
 src/detection_eval.py gemeinsame Auswertung aller Detektions-Pipelines (+ Bootstrap)
 tests/               Tests für die Auswertung (python -m pytest tests)
 scripts/             Download, Vorbereitung, Training, Auswertung, Vorhersage
-notebooks/           Exploration und Experimente, Dateiname: <kürzel>_<thema>.ipynb
+notebooks/           Dokumentation und Colab-Training (weitere Notebooks: <kürzel>_<thema>.ipynb)
 docs/                Notizen, Abbildungen, Bericht
 runs/                Trainingsergebnisse (lokal, nicht im Repo)
 ```
@@ -185,3 +199,7 @@ runs/                Trainingsergebnisse (lokal, nicht im Repo)
 ## Zusammenarbeit
 
 Siehe [CONTRIBUTING.md](CONTRIBUTING.md). Kurz: nie direkt auf `main` pushen, pro Aufgabe ein Branch, Änderungen per Pull Request mit einem Review.
+
+## KI-Nutzung
+
+Wir haben Claude (Anthropic) als KI-Werkzeug benutzt: beim Programmieren, bei der Auswertung und beim Formulieren der Texte. Alle Ergebnisse haben wir geprüft, und wir können den Code und die Texte selbst erklären.
