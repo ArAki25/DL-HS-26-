@@ -1,6 +1,6 @@
 """Architekturstudie: Wie wirken Tiefe, Breite und Dropout beim eigenen SimpleCNN?
 
-    python scripts/architecture_study.py            # ca. 6 Stunden auf 4 CPU-Kernen
+    python scripts/architecture_study.py            # ca. 9 Stunden auf 4 CPU-Kernen
     python scripts/architecture_study.py --only depth_3 basis
 
 Jeder Lauf ändert genau eine Eigenschaft gegenüber der Basis (4 Blöcke, 32 Kanäle im ersten
@@ -8,6 +8,8 @@ Block, Dropout 0.3). Bedingungen wie in der Parameterstudie: 20 % der Trainingsb
 10 Epochen, ausgewertet auf dem ganzen Val-Set. Basis, 3 Blöcke, 16 Kanäle und
 "ohne Dropout" laufen mit drei Seeds: Der Seed ändert Startgewichte, Reihenfolge und Auswahl
 der Bilder und zeigt damit, wie gross der Zufall ist.
+Dazu kommen zwei Einstellungen aus der
+Parameterstudie (keine Augmentation, Gewichte im Loss), ebenfalls mit drei Seeds.
 Das Test-Set wird nicht benutzt.
 
 Fertige Läufe werden übersprungen. Ergebnis: docs/architekturstudie/ergebnisse.json
@@ -36,6 +38,13 @@ RUNS = {
     "width_16_seed44": ["--width", "16", "--seed", "44"],
     "dropout_0_seed43": ["--dropout", "0", "--seed", "43"],
     "dropout_0_seed44": ["--dropout", "0", "--seed", "44"],
+    # Die zwei grössten Effekte der Parameterstudie (Notebook, Abschnitt 9) mit drei Seeds wiederholt
+    "augment_none": ["--augment", "none"],
+    "augment_none_seed43": ["--augment", "none", "--seed", "43"],
+    "augment_none_seed44": ["--augment", "none", "--seed", "44"],
+    "balance_loss": ["--balance", "loss"],
+    "balance_loss_seed43": ["--balance", "loss", "--seed", "43"],
+    "balance_loss_seed44": ["--balance", "loss", "--seed", "44"],
 }
 
 

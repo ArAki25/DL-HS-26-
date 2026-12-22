@@ -20,6 +20,8 @@ Deep-Learning-Projekt im Modul Deep Learning, FHNW, BSc Business Artificial Inte
 | 10 Fehleranalyse | Abschnitt 10 | im Notebook |
 | 11 Bonus: Grad-CAM | Abschnitt 11 | im Notebook |
 
+Die wichtigsten Ergebnisse und Grenzen stehen kurz im Fazit (Abschnitt 12).
+
 ## Worum geht es?
 
 Malaria wird oft unter dem Mikroskop erkannt. Eine Fachperson sucht dabei in einem gefärbten Blutausstrich nach Parasiten. Das braucht Zeit und Erfahrung, und nicht überall gibt es genug Fachpersonal.
@@ -120,7 +122,7 @@ Ein Training startet man so:
 python scripts/train.py --task stage --model simplecnn
 ```
 
-Ohne weitere Angaben fragt das Skript zuerst, wie viele Daten es benutzen soll: Schnelltest (5 %), Klein (20 %), Mittel (50 %) oder Alles (100 %). Für schnelle Versuche reicht ein kleiner Teil. Für die Ergebnisse in der Dokumentation haben wir alle Daten benutzt. Die Auswahl ist bei gleichem `--seed` immer dieselbe, so lassen sich Läufe vergleichen.
+Ohne weitere Angaben fragt das Skript zuerst, wie viele Daten es benutzen soll: Schnelltest (5 %), Klein (20 %), Mittel (50 %) oder Alles (100 %). Für schnelle Versuche reicht ein kleiner Teil. Die drei Hauptmodelle haben wir mit allen Daten trainiert, die Parameterstudie mit 20 %. Die Auswahl ist bei gleichem `--seed` immer dieselbe, so lassen sich Läufe vergleichen.
 
 Weitere Beispiele:
 
