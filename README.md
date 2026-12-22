@@ -22,6 +22,8 @@ Deep-Learning-Projekt im Modul Deep Learning, FHNW, BSc Business Artificial Inte
 
 Die wichtigsten Ergebnisse und Grenzen stehen kurz im Fazit (Abschnitt 12).
 
+**Ergebnisse nachprüfen:** [docs/ergebnisse/](docs/ergebnisse/README.md) zeigt für jede Auswertung, aus welcher Datei und welchem Befehl sie kommt. Dort liegen auch alle CNN-Läufe mit Konfusionsmatrix und die Aufteilung der Bilder.
+
 ## Worum geht es?
 
 Malaria wird oft unter dem Mikroskop erkannt. Eine Fachperson sucht dabei in einem gefärbten Blutausstrich nach Parasiten. Das braucht Zeit und Erfahrung, und nicht überall gibt es genug Fachpersonal.
@@ -198,8 +200,8 @@ train_loader = DataLoader(train_ds, batch_size=128, sampler=balanced_sampler(tra
 | `src/detection_eval.py` | Auswertung für das Finden der Zellen |
 | `scripts/` | Programme für Download, Vorbereitung, Training und Auswertung |
 | `notebooks/` | Dokumentation und Training in Google Colab |
-| `tests/` | Tests für die Auswertung (`python -m pytest tests`) |
-| `docs/` | Notizen, Ergebnisse und Abbildungen der Datenanalyse (`docs/datenanalyse/`) |
+| `tests/` | Tests für die Auswertung und die gespeicherten Ergebnisse (`python -m pytest tests`) |
+| `docs/` | Ergebnisse aller Läufe (`docs/ergebnisse/`, `docs/architekturstudie/`), Datenanalyse (`docs/datenanalyse/`) und YOLO-Vergleich |
 | `runs/` | finale Modelle und Auswertungen, eigene Läufe nur lokal ([Übersicht](runs/README.md)) |
 
 ## Zusammenarbeit
