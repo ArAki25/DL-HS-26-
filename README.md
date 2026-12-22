@@ -36,7 +36,7 @@ Was schwierig ist:
 
 ## Daten
 
-Wir benutzen den Datensatz [BBBC041](https://bbbc.broadinstitute.org/bbbc041) (auf Kaggle: [P. vivax (malaria) infected human blood smears](https://www.kaggle.com/datasets/orvile/p-vivax-malaria-infected-human-blood-smears), Lizenz CC BY-NC-SA 3.0). Er enthält 1'328 Mikroskopbilder mit rund 80'000 markierten Zellen. Zu jeder Zelle gibt es eine Box und eine Klasse:
+Wir benutzen den Datensatz [BBBC041](https://bbbc.broadinstitute.org/bbbc041) (auf Kaggle: [P. vivax (malaria) infected human blood smears](https://www.kaggle.com/datasets/orvile/p-vivax-malaria-infected-human-blood-smears), Lizenz CC BY-NC-SA 3.0). Er enthält 1'328 Mikroskopbilder mit rund 86'000 markierten Zellen. Zu jeder Zelle gibt es eine Box und eine Klasse:
 
 | Klasse | Bedeutung |
 |---|---|
@@ -101,8 +101,8 @@ Die Testbilder kommen von einer anderen Kamera und aus anderen Ausstrichen:
 | | Training und Validierung | Test |
 |---|---|---|
 | Hintergrund | fast weiss | grau-gelblich |
-| Farbe der Zellen | kräftig violett | blass rosa |
-| Grösse eines roten Blutkörperchens | ca. 108 Pixel | ca. 135 Pixel |
+| Farbe der Zellen | kräftig blau-violett | blass, grau-rosa |
+| Grösse eines roten Blutkörperchens | ca. 108 Pixel | ca. 136 Pixel |
 | Dateiformat | PNG | JPG |
 
 Damit das Modell trotzdem funktioniert, machen wir drei Dinge:
@@ -110,7 +110,7 @@ Damit das Modell trotzdem funktioniert, machen wir drei Dinge:
 2. **Bilder beim Training verändern** ([src/augment.py](src/augment.py)): Wir ändern zufällig Farbe, Schärfe, Grösse und Bildqualität. So lernt das Modell, auf die Form der Parasiten zu achten und nicht auf die Farbe.
 3. **Grösse angleichen:** Jede Zelle wird auf 96 x 96 Pixel gebracht. Ganze Bilder werden so skaliert, dass die Zellen überall etwa gleich gross sind.
 
-Ob das hilft, sieht man am Unterschied zwischen Validierung (gleiche Kamera) und Test (andere Kamera).
+Der Unterschied verschwindet dadurch nicht ganz: Die Testzellen bleiben auch nach dem Angleichen heller (Notebook, Abschnitt 1.4).
 
 ## Training und Auswertung
 

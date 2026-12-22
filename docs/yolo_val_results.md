@@ -26,6 +26,17 @@
 | **YOLO `cell --scratch`** | 97.7 | 93.3 | 95.4 [94.2, 96.5] | +14.1 [+11.4, +17.0] | 92.1 | 5.4 | 96.0 |
 | **YOLO `stage` (End-to-End)** | 97.5 | **96.0** | **96.8** [96.2, 97.3] | +15.4 [+12.1, +19.0] | 88.8 | **3.8** | **98.1** |
 
+## Wie genau sitzen die Boxen?
+
+| F1 (%) auf `val` | IoU 0.3 | IoU 0.5 (Standard) | IoU 0.75 |
+| :--- | :---: | :---: | :---: |
+| Otsu + Watershed | 90.2 | 87.3 | 62.9 |
+| YOLO `cell` (vortrainiert) | 98.9 | 98.9 | **96.6** |
+| YOLO `cell --scratch` | 98.6 | 98.5 | 74.0 |
+| YOLO `stage` | 98.8 | 98.8 | 94.9 |
+
+Schwellen jeweils neu auf `val` gewählt, Details in `runs/compare/val_iou030/` und `val_iou075/`.
+
 ## End-to-End-Performance von `YOLO stage e2e` (Box UND Klasse korrekt)
 
 | Split | Macro-F1 | F1 infiziert | Recall infiziert | Parasitämie-MAE (pp) | Sens. Bild | F1 `rbc` | F1 `leukocyte` | F1 `ring` | F1 `trophozoite` | F1 `schizont` | F1 `gametocyte` |
@@ -37,5 +48,5 @@
 
 * **Deutlicher Vorsprung von YOLO bei der Lokalisierung:** Alle drei YOLO-Varianten übertreffen Otsu + Watershed im F1-Score um 11 bis 12 Prozentpunkte auf der Validierung und um 14 bis 15 Prozentpunkte im Test (alle Konfidenzintervalle klar über 0). Auf der CPU sind sie rund ein Drittel schneller (200–221 ms vs. ~320 ms/Bild).
 * **Die Segmentierung verpasst Zellen:** Ihre Precision ist mit 95.1 % gut, sie findet aber nur 72.5 % der infizierten Zellen. Was hier fehlt, kann das nachgeschaltete CNN nicht mehr erkennen.
-* **Vortraining bringt wenig für die Lokalisierung:** Das vortrainierte `cell`-Modell findet auf der Validierung 314 von 320 infizierten Zellen, `--scratch` 309 (+1.6 Prozentpunkte, 95-%-CI [−0.8, +4.2], nicht gesichert). Im Test beträgt der Vorsprung +2.6 Prozentpunkte [+0.6, +5.1].
+* **Vortraining bringt vor allem genauere Boxen:** Bei IoU 0.75 fällt `--scratch` auf 74.0 % F1, das vortrainierte Modell bleibt bei 96.6 %. Beim blossen Finden (IoU 0.5) ist der Unterschied klein: Das vortrainierte `cell`-Modell findet auf der Validierung 314 von 320 infizierten Zellen, `--scratch` 309 (+1.6 Prozentpunkte, 95-%-CI [−0.8, +4.2], nicht gesichert). Im Test beträgt der Vorsprung +2.6 Prozentpunkte [+0.6, +5.1].
 * **Die Lokalisierung verträgt den Kamerawechsel, die Stadien-Klassifikation von YOLO nicht:** `YOLO stage` findet im Test 88.8 % der infizierten Zellen, erkennt aber nur 37.6 % als infiziert. 155 der 303 infizierten Zellen werden als `rbc` eingestuft, und kein Schizont und kein Gametozyt wird richtig erkannt.

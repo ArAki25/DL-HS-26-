@@ -2,7 +2,7 @@
 
     python scripts/train_yolo.py --mode cell                       # COCO-vortrainiert
     python scripts/train_yolo.py --mode cell --scratch             # von Grund auf (fairer zum eigenen CNN)
-    python scripts/train_yolo.py --mode stage --epochs 150
+    python scripts/train_yolo.py --mode stage
     python scripts/train_yolo.py --mode cell --fraction 0.1 --epochs 5 --device cpu   # Schnelltest
 
 Vorher: scripts/prepare_yolo.py --mode <mode>. Ergebnis: runs/yolo/<name>/weights/best.pt

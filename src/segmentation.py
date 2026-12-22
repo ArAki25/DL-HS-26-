@@ -32,7 +32,7 @@ def _cell_mask(image, scale):
 def estimate_cell_diameter(image, scale=0.25):
     """Typischer Zelldurchmesser in Pixeln, ohne Annotationen geschätzt.
 
-    Kameras vergrössern unterschiedlich stark (BBBC041: Training ~108 px, Test ~135 px).
+    Kameras vergrössern unterschiedlich stark (BBBC041: Training ~108 px, Test ~136 px).
     Einzelne, runde Regionen (Solidity > 0.9) sind fast immer genau eine Zelle; deren
     medianer Durchmesser ist robust gegen Zellhaufen. Die Maske verpasst den blassen
     Zellrand, deshalb der Faktor 1.12 (einmal gegen die Trainings-Annotationen kalibriert;
