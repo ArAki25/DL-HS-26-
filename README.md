@@ -14,9 +14,9 @@ Deep-Learning-Projekt im Modul Deep Learning, FHNW, BSc Business Artificial Inte
 | 4 Data Augmentation | Abschnitt 4 | [src/augment.py](src/augment.py) |
 | 5 Lossfunktion | Abschnitt 5 | [scripts/train.py](scripts/train.py) |
 | 6 Baseline-Netzwerke | Abschnitt 6 | [src/models.py](src/models.py) |
-| 7 Eigenes Modell | Abschnitt 7 | [src/models.py](src/models.py) |
+| 7 Eigenes Modell | Abschnitte 7 und 9.1 | [src/models.py](src/models.py), [scripts/architecture_study.py](scripts/architecture_study.py) |
 | 8 Performance und Vergleich | Abschnitt 8 | [Training in Colab](notebooks/colab_cnn_training.ipynb) |
-| 9 Parameterstudien | Abschnitt 9 | [Training in Colab](notebooks/colab_cnn_training.ipynb) |
+| 9 Parameterstudien | Abschnitt 9 | [Training in Colab](notebooks/colab_cnn_training.ipynb), [scripts/architecture_study.py](scripts/architecture_study.py) |
 | 10 Fehleranalyse | Abschnitt 10 | im Notebook |
 | 11 Bonus: Grad-CAM | Abschnitt 11 | im Notebook |
 

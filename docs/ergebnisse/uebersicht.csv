@@ -28,3 +28,5 @@ Architekturstudie,augment_none,42,1174758,13849,10,0.6802,0.8688,0.481,0.782,0.4
 Architekturstudie,augment_none_seed43,43,1174758,14364,10,0.6794,0.9469,0.6154,0.8615,0.2381,0.5294,,,,,,
 Architekturstudie,augment_none_seed44,44,1174758,13432,10,0.6477,0.8187,0.2636,0.6742,0.623,0.5581,,,,,,
 Architekturstudie,balance_loss,42,1174758,13849,10,0.525,0.9219,0.2019,0.6491,0.4578,0.2353,,,,,,
+Architekturstudie,balance_loss_seed43,43,1174758,14364,10,0.459,0.9187,0.1295,0.6667,0.3551,0.087,,,,,,
+Architekturstudie,balance_loss_seed44,44,1174758,13432,10,0.4882,0.9281,0.1397,0.6338,0.3784,0.381,,,,,,

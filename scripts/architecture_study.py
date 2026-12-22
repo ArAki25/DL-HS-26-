@@ -7,8 +7,7 @@ Jeder Lauf ändert genau eine Eigenschaft gegenüber der Basis (4 Blöcke, 32 Ka
 Block, Dropout 0.3). Bedingungen wie in der Parameterstudie: 20 % der Trainingsbilder,
 10 Epochen, ausgewertet auf dem ganzen Val-Set. Basis, 3 Blöcke, 16 Kanäle und
 "ohne Dropout" laufen mit drei Seeds: Der Seed ändert Startgewichte, Reihenfolge und Auswahl
-der Bilder und zeigt damit, wie gross der Zufall ist.
-Dazu kommen zwei Einstellungen aus der
+der Bilder und zeigt damit, wie gross der Zufall ist. Dazu kommen zwei Einstellungen aus der
 Parameterstudie (keine Augmentation, Gewichte im Loss), ebenfalls mit drei Seeds.
 Das Test-Set wird nicht benutzt.
 
