@@ -62,6 +62,6 @@ Mit der korrigierten Schwelle von 0.40 findet YOLO mehr Zellen, die Werte mit YO
 | [results.md](results.md), [results.json](results.json) | Einordnen der Zellen, Validierung und Test | `scripts/report.py` |
 | [run_comparisons.md](run_comparisons.md) | Vergleiche zwischen je zwei Modellen mit Konfidenzintervall, Korrektur der Stadien-Mischung | `scripts/compare_runs.py` |
 | [detection/](detection) | Finden der Zellen und ganze Kette, noch ohne die Korrektur der Randzellen | `scripts/compare_detection.py` |
-| `export_*.json` | Grösse und Geschwindigkeit der Modelle auf der CPU | `scripts/export_model.py` |
+| `export_*.json` | Grösse und Geschwindigkeit der Modelle auf der CPU | `scripts/export_model.py` (für ONNX zusätzlich `pip install onnx onnxscript onnxruntime`) |
 
 Die Gewichte dieser Modelle liegen nicht im Repository.

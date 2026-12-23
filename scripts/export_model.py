@@ -7,6 +7,8 @@ Misst auf der CPU (so wie auf einem Smartphone ohne GPU):
     Parameter, Grösse der Gewichte (MB, FP32), MACs pro Zelle, Latenz in ms pro Zelle
     (Batch 1 und Batch 64, Median aus --runs Durchläufen), optional ONNX-Datei und -Latenz.
 
+Für ONNX braucht es zusätzlich: pip install onnx onnxscript onnxruntime
+
 Schreibt export.json (und model.onnx) neben den Checkpoint. Für den Bericht: ein kleines
 Modell lohnt sich nur, wenn es bei klar weniger Kosten fast gleich gut ist; diese Datei
 liefert die Kosten-Seite, metrics_val.json die Güte.
