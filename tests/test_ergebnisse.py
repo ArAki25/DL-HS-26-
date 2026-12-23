@@ -11,7 +11,9 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 COLAB = json.loads((ROOT / "docs/ergebnisse/cnn_laeufe.json").read_text(encoding="utf-8"))
 STUDY = json.loads((ROOT / "docs/architekturstudie/ergebnisse.json").read_text(encoding="utf-8"))
-METRICS = {f"{name}-{split}": run[f"metrics_{split}"] for source in (COLAB, STUDY)
+FIRST = {r["run"]: {"metrics_val": r["val"], "metrics_test": r["test"]} for r in
+         json.loads((ROOT / "docs/erste_auswertung/results.json").read_text(encoding="utf-8"))}
+METRICS = {f"{name}-{split}": run[f"metrics_{split}"] for source in (COLAB, STUDY, FIRST)
            for name, run in source.items() for split in ("val", "test") if f"metrics_{split}" in run}
 
 

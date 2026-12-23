@@ -1,0 +1,14 @@
+{
+  "model": "simplecnn",
+  "task": "stage",
+  "img_size": 96,
+  "parameters": 1174758,
+  "weights_mb_fp32": 4.5,
+  "macs_per_cell": 475104768,
+  "threads": 1,
+  "latency_ms_per_cell_bs1": 11.745656000130111,
+  "latency_ms_per_cell_bs64": 16.099309757805713,
+  "onnx_mb": 4.48,
+  "onnx_latency_ms_per_cell_bs1": 2.6777794992085546,
+  "onnx_max_abs_diff": 4.76837158203125e-06
+}

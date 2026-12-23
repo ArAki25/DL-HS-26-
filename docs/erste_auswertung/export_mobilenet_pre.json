@@ -1,0 +1,14 @@
+{
+  "model": "mobilenet_v3_small",
+  "task": "stage",
+  "img_size": 96,
+  "parameters": 1524006,
+  "weights_mb_fp32": 5.94,
+  "macs_per_cell": 11053504,
+  "threads": 1,
+  "latency_ms_per_cell_bs1": 5.959680001978995,
+  "latency_ms_per_cell_bs64": 1.29023107035664,
+  "onnx_mb": 5.82,
+  "onnx_latency_ms_per_cell_bs1": 0.7066329999361187,
+  "onnx_max_abs_diff": 3.337860107421875e-06
+}

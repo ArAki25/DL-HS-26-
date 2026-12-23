@@ -13,6 +13,10 @@ Tasks:
     binary  Zelle -> uninfected / infected
     smear   ganzes Bild -> Multi-Label: welche der 4 Stadien kommen vor
 
+Feintuning und Knowledge Distillation wie in unserer ersten Auswertung (docs/erste_auswertung/):
+    python scripts/train.py --task stage --model mobilenet_v3_small --pretrained --fraction 1 \\
+        --backbone-lr 1e-4 --schedule batch --warmup-epochs 1 --teacher runs/<resnet18-run>/best.pt
+
 Ergebnis in runs/<name>/: best.pt, history.json, metrics_val.json, config.json.
 Das Test-Set erst ganz am Schluss mit scripts/evaluate.py anfassen.
 """
@@ -32,8 +36,9 @@ sys.path.insert(0, str(ROOT))
 from src.data import (AUGMENTATIONS, NORMALIZATION_FILE, CellDataset, SmearDataset,  # noqa: E402
                       balanced_sampler, cell_transform, class_names, class_weights, load_cells,
                       load_smears, smear_transform, subsample_images)
-from src.engine import compute_metrics, fit, get_device, predict  # noqa: E402
-from src.models import build_model, count_parameters  # noqa: E402
+from src.engine import (DistillationLoss, compute_metrics, fit, get_device, predict,  # noqa: E402
+                        seed_everything)
+from src.models import build_model, count_parameters, load_checkpoint  # noqa: E402
 
 
 # Name, Anteil der Bilder, vorgeschlagene Epochen
@@ -110,6 +115,17 @@ def main():
     p.add_argument("--depth", type=int, default=None, help="Anzahl Conv-Blöcke (nur simplecnn, sonst 4)")
     p.add_argument("--dropout", type=float, default=None, help="Dropout (nur simplecnn, sonst 0.3)")
     p.add_argument("--amp", action="store_true", help="Training in bfloat16 (schneller auf neuen CPUs/GPUs)")
+    p.add_argument("--backbone-lr", type=float, default=None,
+                   help="eigene Lernrate für alles ausser dem Kopf (Standard: überall --lr)")
+    p.add_argument("--schedule", choices=["epoch", "batch"], default="epoch",
+                   help="Lernrate pro Epoche oder pro Batch senken")
+    p.add_argument("--warmup-epochs", type=int, default=0, help="linearer Warmup (nur mit --schedule batch)")
+    p.add_argument("--patience", type=int, default=None, help="Early Stopping nach so vielen Epochen")
+    p.add_argument("--samples-per-epoch", type=int, default=None,
+                   help="so viele Zellen pro Epoche ziehen (nur mit --balance sampler, Standard: alle)")
+    p.add_argument("--teacher", type=Path, default=None, help="best.pt eines Teacher-Modells (Knowledge Distillation)")
+    p.add_argument("--kd-alpha", type=float, default=0.5, help="Gewicht des Distillation-Terms")
+    p.add_argument("--kd-temperature", type=float, default=4.0)
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--name", default=None, help="Ordnername unter runs/")
@@ -118,7 +134,14 @@ def main():
     if arch and args.model != "simplecnn":
         p.error("--width/--depth/--dropout gibt es nur mit --model simplecnn")
 
-    torch.manual_seed(args.seed)
+    if args.warmup_epochs and args.schedule != "batch":
+        p.error("--warmup-epochs braucht --schedule batch")
+    if args.samples_per_epoch and (args.task == "smear" or args.balance != "sampler"):
+        p.error("--samples-per-epoch gibt es nur bei Zellen mit --balance sampler")
+    if args.teacher and args.task == "smear":
+        p.error("--teacher gibt es nur bei Zellen (stage/binary)")
+
+    seed_everything(args.seed)
     img_size = args.img_size or (384 if args.task == "smear" else 96)
     names = class_names(args.task)
     multilabel = args.task == "smear"
@@ -139,17 +162,22 @@ def main():
     train_ds, val_ds = make_datasets(args.task, img_size, train_df, val_df, args.augment)
     sampler = None
     if not multilabel and args.balance == "sampler":
-        sampler = balanced_sampler(train_ds.labels)
+        sampler = balanced_sampler(train_ds.labels, num_samples=args.samples_per_epoch)
     train_loader = DataLoader(train_ds, args.batch_size, shuffle=sampler is None, sampler=sampler,
                               num_workers=args.workers, pin_memory=device.type == "cuda")
     val_loader = DataLoader(val_ds, args.batch_size, num_workers=args.workers)
 
     model = build_model(args.model, len(names), args.pretrained, arch)
     criterion = make_criterion(args.task, train_ds, len(names), args.balance)
+    if args.teacher:
+        teacher, teacher_ckpt = load_checkpoint(args.teacher, device)
+        if teacher_ckpt["task"] != args.task:
+            sys.exit(f"Der Teacher hat den Task {teacher_ckpt['task']}, erwartet wird {args.task}.")
+        criterion = DistillationLoss(teacher, criterion, args.kd_alpha, args.kd_temperature)
     name = args.name or f"{datetime.now():%Y%m%d-%H%M}_{args.task}_{args.model}"
     out_dir = ROOT / "runs" / name
     normalization = json.loads(NORMALIZATION_FILE.read_text()) if NORMALIZATION_FILE.exists() else None
-    config = {**vars(args), "img_size": img_size, "class_names": list(names),
+    config = {**vars(args), "teacher": str(args.teacher) if args.teacher else None, "img_size": img_size, "class_names": list(names),
               "normalization": normalization,
               "n_train": len(train_ds), "n_val": len(val_ds), "parameters": count_parameters(model)}
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -162,8 +190,10 @@ def main():
           f"-> {out_dir}")
     fit(model, train_loader, val_loader, criterion, names, epochs=args.epochs, lr=args.lr,
         multilabel=multilabel, device=device, out_dir=out_dir, amp=args.amp,
+        backbone_lr=args.backbone_lr, warmup_epochs=args.warmup_epochs, schedule=args.schedule,
+        patience=args.patience,
         checkpoint_extra={"task": args.task, "model": args.model, "arch": arch, "img_size": img_size,
-                          "normalization": normalization})
+                          "normalization": normalization, "teacher": config["teacher"]})
 
     best = torch.load(out_dir / "best.pt", map_location=device)
     model.load_state_dict(best["state_dict"])
