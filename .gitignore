@@ -15,6 +15,7 @@ smears/
 checkpoints/
 *.pt
 *.pth
+*.pkl
 *.onnx
 
 # Trainingsläufe bleiben lokal, ausser den finalen Modellen und den Auswertungen

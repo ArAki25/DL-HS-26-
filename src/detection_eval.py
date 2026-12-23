@@ -179,3 +179,27 @@ def paired_bootstrap(cms_by_method, metric_fn, baseline, n_boot=2000, seed=0):
             row["p_not_better"] = float((d <= 0).mean())
         out[name] = row
     return out
+
+
+def pairwise_bootstrap(cms_by_method, metric_fn, n_boot=2000, seed=0):
+    """Paired Bootstrap für alle Paare (a, b): Differenz metric(a) - metric(b) mit 95 %-CI.
+
+    Gleiche Resamples wie paired_bootstrap (gleicher Seed). Damit lassen sich auch zwei
+    Varianten untereinander vergleichen (z. B. YOLO vortrainiert vs. von Grund auf), nicht
+    nur jede gegen die Baseline. Eine Differenz gilt nur als belegt, wenn das CI die 0
+    ausschliesst.
+    """
+    names = list(cms_by_method)
+    rng = np.random.default_rng(seed)
+    n = len(cms_by_method[names[0]])
+    idx = rng.integers(0, n, size=(n_boot, n))
+    samples = {k: np.array([metric_fn(v[i]) for i in idx]) for k, v in cms_by_method.items()}
+    point = {k: float(metric_fn(v)) for k, v in cms_by_method.items()}
+    out = {}
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            d = samples[a] - samples[b]
+            out[f"{a} vs {b}"] = {"diff": point[a] - point[b],
+                                  "ci95": [float(np.percentile(d, 2.5)), float(np.percentile(d, 97.5))],
+                                  "p_a_not_better": float((d <= 0).mean())}
+    return out

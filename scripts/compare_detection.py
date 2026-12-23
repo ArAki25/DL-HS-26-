@@ -20,13 +20,20 @@ Verglichene Pipelines (je nach Argumenten):
 
 Die YOLO-Konfidenzschwelle wird auf val gewählt (max. Lokalisierungs-F1) und in
 operating_points.json gespeichert; auf test wird diese Schwelle verwendet, nie neu optimiert.
+
+Für End-to-End-YOLO (Modus 'stage') gibt es zusätzlich `e2e-pc`: eine Schwelle pro Klasse,
+auf val so gewählt, dass der F1 jeder Klasse maximal wird. Grund: Die globale Schwelle
+maximiert den F1 über alle Boxen, und der ist zu ~97 % rbc. Parasiten-Boxen haben meist eine
+niedrigere Konfidenz und fallen dadurch weg (Recall infiziert sinkt).
 Zusätzlich wird für YOLO die AP50 (schwellenunabhängig) berichtet. Unsicherheit: paired
 Bootstrap über Bilder (95 %-CI, Differenz zur Hauptpipeline).
 
 Ausgabe in runs/compare/<split>/: metrics.json, summary.md, optional Beispielbilder.
 """
 import argparse
+import hashlib
 import json
+import pickle
 import sys
 import time
 from pathlib import Path
@@ -42,7 +49,7 @@ from predict import classify_cells  # noqa: E402  (scripts/predict.py, identisch
 from src.data import (BINARY_CLASSES, CELL_CLASSES, STAGES, assign_splits,  # noqa: E402
                       load_annotations, subsample_images)
 from src.detection_eval import (average_precision, image_confusion, paired_bootstrap,  # noqa: E402
-                                summarize)
+                                pairwise_bootstrap, summarize)
 from src.engine import get_device  # noqa: E402
 from src.segmentation import detect_cells  # noqa: E402
 from src.stain import StainNormalizer  # noqa: E402
@@ -113,9 +120,12 @@ def build_cms(images, key, gt_names, pred_names, cls_field, conf_thr, iou, gt_ma
     for img in images:
         pred = img[key]
         keep = np.ones(len(pred["boxes"]), bool)
+        cls = np.zeros(len(pred["boxes"]), int) if cls_field is None else pred[cls_field]
         if "conf" in pred:
-            keep &= pred["conf"] >= conf_thr
-        cls = np.zeros(len(pred["boxes"]), int) if cls_field is None else pred[cls_field]  
+            if np.ndim(conf_thr):  # Schwelle pro vorhergesagter Klasse
+                keep &= pred["conf"] >= np.asarray(conf_thr)[np.clip(cls, 0, None)]
+            else:
+                keep &= pred["conf"] >= conf_thr
         keep &= cls >= 0
         cms.append(image_confusion(pred["boxes"][keep], cls[keep], img["gt_boxes"],
                                    gt_map[img["gt_stage"]], img["ignore"],
@@ -136,6 +146,28 @@ def choose_operating_points(images, detectors, iou):
     return out
 
 
+def choose_class_thresholds(images, tag, global_thr, iou):
+    """Schwelle pro Klasse für YOLO-e2e (nur auf val!): Koordinatenweise, je Klasse die
+    Schwelle mit maximalem F1 dieser Klasse, die übrigen Klassen auf der aktuellen Schwelle.
+    Zwei Durchläufe reichen, weil sich die Klassen kaum gegenseitig beeinflussen."""
+    k = len(CELL_CLASSES)
+    thr = np.full(k, global_thr)
+    gt_map = np.arange(k)
+    for _ in range(2):
+        for c in range(k):
+            best_f1, best_t = -1.0, thr[c]
+            for t in CONF_GRID:
+                trial = thr.copy()
+                trial[c] = t
+                cm = build_cms(images, tag, CELL_CLASSES, CELL_CLASSES, "cls", trial, iou, gt_map).sum(0)
+                tp = cm[c, c]
+                f1 = 2 * tp / max(2 * tp + cm[:, c].sum() - tp + cm[c, :].sum() - tp, 1)
+                if f1 > best_f1 + 1e-9:
+                    best_f1, best_t = f1, t
+            thr[c] = best_t
+    return [float(t) for t in thr]
+
+
 def fmt(v, pct=True):
     return "–" if v is None else (f"{v * 100:.1f}" if pct else f"{v:.2f}")
 
@@ -149,7 +181,7 @@ def write_summary(results, boot, timing, split, out_dir):
              "Zählfehler | AP50 | ms/Bild |",
              "|---|---|---|---|---|---|---|---|---|"]
     for name, m in results.items():
-        if "+cnn" in name or name.endswith(" e2e"):
+        if name not in boot["loc_f1"]:  # Klassen-Pipelines (+cnn, e2e, e2e-pc) haben eigene Tabelle
             continue
         b = boot["loc_f1"][name]
         diff = (f"{b['diff_vs_baseline'] * 100:+.1f} [{b['diff_ci95'][0] * 100:+.1f}, "
@@ -176,6 +208,28 @@ def write_summary(results, boot, timing, split, out_dir):
                          f"{fmt(m['infected_f1'])} | {fmt(m['infected_recall'])} | "
                          f"{m['parasitemia_mae_pp']:.2f} | {fmt(m.get('image_sensitivity'))} | "
                          + " | ".join(fmt(m["per_class"][n]["f1"]) for n in names) + " |")
+    for title, key in (("Paarweise Differenzen, Lokalisierungs-F1", "pairs_loc_f1"),
+                       ("Paarweise Differenzen, Recall infizierter Zellen (Lokalisierung)",
+                        "pairs_loc_recall_infected"),
+                       ("Paarweise Differenzen, ganze Pipeline: Macro-F1 (vorh.)", "pairs_macro_f1"),
+                       ("Paarweise Differenzen, ganze Pipeline: Recall infiziert", "pairs_infected_recall")):
+        pairs = boot.get(key) or {}
+        if not pairs:
+            continue
+        lines += ["", f"## {title}", "",
+                  "Δ = a − b in Prozentpunkten. Belegt nur, wenn das 95 %-CI die 0 ausschliesst.", "",
+                  "| a vs b | Δ | 95 %-CI | belegt |", "|---|---|---|---|"]
+        for name, d in pairs.items():
+            sig = "ja" if d["ci95"][0] > 0 or d["ci95"][1] < 0 else "nein"
+            lines.append(f"| {name} | {d['diff'] * 100:+.1f} | [{d['ci95'][0] * 100:+.1f}, "
+                         f"{d['ci95'][1] * 100:+.1f}] | {sig} |")
+    for title, key in (("Recall infizierter Zellen (Lokalisierung), 95 %-CI", "loc_recall_infected"),
+                       ("Recall infiziert, ganze Pipeline, 95 %-CI", "infected_recall")):
+        rows = boot.get(key) or {}
+        if rows:
+            lines += ["", f"## {title}", "", "| Pipeline | Wert | 95 %-CI |", "|---|---|---|"]
+            lines += [f"| {n} | {fmt(r['value'])} | [{fmt(r['ci95'][0])}, {fmt(r['ci95'][1])}] |"
+                      for n, r in rows.items()]
     (out_dir / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return "\n".join(lines)
 
@@ -240,11 +294,26 @@ def main():
 
     images = load_ground_truth(args.split, args.fraction)
     print(f"{args.split}: {len(images)} Bilder, {sum(len(i['gt_boxes']) for i in images)} Zellen")
-    timing = collect_predictions(images, detectors, cell_model, normalizer, device)
+    # Vorhersagen cachen: IoU-Varianten und Neuauswertungen brauchen keine neue Inferenz
+    # Der Name enthält Gewichte, Normalisierung und Code: Ändert sich etwas davon, wird neu gerechnet
+    used = [*args.yolo, *([args.cell_model] if args.cell_model else []), *sorted((ROOT / "src").glob("*.py"))]
+    key = json.dumps([args.split, args.fraction, normalizer.to_dict(),
+                      [[str(f), hashlib.md5(Path(f).read_bytes()).hexdigest()] for f in used]], sort_keys=True)
+    cache = ROOT / "runs" / "compare" / f"cache_{args.split}_{hashlib.md5(key.encode()).hexdigest()[:10]}.pkl"
+    if cache.exists():
+        images, timing = pickle.loads(cache.read_bytes())
+        print(f"Vorhersagen aus Cache: {cache.name}")
+    else:
+        timing = collect_predictions(images, detectors, cell_model, normalizer, device)
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_bytes(pickle.dumps((images, timing)))
 
     op_file = args.op_file or ROOT / "runs" / "compare" / "val" / "operating_points.json"
     if args.split == "val":
         ops = choose_operating_points(images, detectors, args.iou)
+        for t, det in detectors.items():
+            if det.meta["mode"] == "stage" and tuple(det.names) == CELL_CLASSES:
+                ops[t]["conf_per_class"] = choose_class_thresholds(images, t, ops[t]["conf"], args.iou)
         (out_dir / "operating_points.json").write_text(json.dumps(ops, indent=2))
     elif detectors:
         if not op_file.exists():
@@ -274,6 +343,10 @@ def main():
         if det.meta["mode"] == "stage" and tuple(det.names) == CELL_CLASSES:
             if cell_model is None or cls_names == CELL_CLASSES:
                 pipelines[f"{t} e2e"] = (t, "cls", CELL_CLASSES, ops[t]["conf"])
+                if "conf_per_class" in ops[t]:
+                    pipelines[f"{t} e2e-pc"] = (t, "cls", CELL_CLASSES, ops[t]["conf_per_class"])
+                else:
+                    print(f"Hinweis: keine Schwellen pro Klasse für {t} (val neu laufen lassen).")
 
     infected = ("infected",) if cls_names == BINARY_CLASSES else STAGES
     results, cms = {}, {}
@@ -283,7 +356,7 @@ def main():
         cms[name] = build_cms(images, key, gt_names, pred_names, field, thr, args.iou, g_map)
         results[name] = summarize(cms[name], gt_names, pred_names,
                                   infected if field else STAGES)
-        results[name]["conf"] = thr if key != "seg" else None
+        results[name]["conf"] = (list(thr) if np.ndim(thr) else thr) if key != "seg" else None
         if key in ops and field is None:
             results[name]["ap50"] = ops[key]["ap50"]
 
@@ -291,14 +364,26 @@ def main():
     loc_f1 = lambda c: summarize(c, CELL_CLASSES, ("cell",), STAGES)["loc_f1"]  # noqa: E731
     loc_names = [n for n, v in pipelines.items() if v[1] is None]
     boot = {"loc_f1": paired_bootstrap({n: cms[n] for n in loc_names}, loc_f1, "seg", args.bootstrap)}
+    loc_rinf = lambda c: summarize(c, CELL_CLASSES, ("cell",), STAGES)["loc_recall_infected"]  # noqa: E731
+    boot["loc_recall_infected"] = paired_bootstrap({n: cms[n] for n in loc_names}, loc_rinf, "seg",
+                                                   args.bootstrap)
+    if len(loc_names) > 1:
+        boot["pairs_loc_f1"] = pairwise_bootstrap({n: cms[n] for n in loc_names}, loc_f1, args.bootstrap)
+        boot["pairs_loc_recall_infected"] = pairwise_bootstrap({n: cms[n] for n in loc_names},
+                                                               loc_rinf, args.bootstrap)
     cls_pipes = [n for n in results if "macro_f1_present" in results[n]]
-    if "seg+cnn" in cls_pipes:
-        same = [n for n in cls_pipes if pipelines[n][2] == cls_names]
+    same = [n for n in cls_pipes if tuple(pipelines[n][2]) == tuple(cls_names)]
+    boot["macro_f1_present"], boot["infected_recall"] = {}, {}
+    if same:
+        base = "seg+cnn" if "seg+cnn" in same else same[0]
+        sub = {n: cms[n] for n in same}
         mf1 = lambda c: summarize(c, cls_names, cls_names, infected)["macro_f1_present"]  # noqa: E731
-        boot["macro_f1_present"] = paired_bootstrap({n: cms[n] for n in same}, mf1, "seg+cnn",
-                                                    args.bootstrap)
-    else:
-        boot["macro_f1_present"] = {}
+        rinf = lambda c: summarize(c, cls_names, cls_names, infected)["infected_recall"]  # noqa: E731
+        boot["macro_f1_present"] = paired_bootstrap(sub, mf1, base, args.bootstrap)
+        boot["infected_recall"] = paired_bootstrap(sub, rinf, base, args.bootstrap)
+        if len(same) > 1:
+            boot["pairs_macro_f1"] = pairwise_bootstrap(sub, mf1, args.bootstrap)
+            boot["pairs_infected_recall"] = pairwise_bootstrap(sub, rinf, args.bootstrap)
 
     timing_by_pipe = {"seg": timing["seg"], **{t: timing[t] for t in detectors}}
     (out_dir / "metrics.json").write_text(json.dumps(

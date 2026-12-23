@@ -66,3 +66,13 @@ def test_paired_bootstrap_detects_better_method():
     f = lambda c: summarize(c, NAMES, NAMES, ("ring",))["macro_f1_present"]  # noqa: E731
     out = paired_bootstrap({"base": bad, "new": good}, f, "base", n_boot=200)
     assert out["new"]["diff_vs_baseline"] > 0 and out["new"]["p_not_better"] == 0.0
+
+
+def test_pairwise_bootstrap_detects_clear_difference():
+    from src.detection_eval import pairwise_bootstrap
+    rng = np.random.default_rng(0)
+    good = rng.normal(1.0, 0.1, (50, 1))
+    bad = good - 0.5
+    out = pairwise_bootstrap({"good": good, "bad": bad}, lambda c: float(c.mean()), n_boot=200)
+    d = out["good vs bad"]
+    assert abs(d["diff"] - 0.5) < 1e-9 and d["ci95"][0] > 0 and d["p_a_not_better"] == 0.0

@@ -1,0 +1,14 @@
+{
+  "model": "resnet18",
+  "task": "stage",
+  "img_size": 96,
+  "parameters": 11179590,
+  "weights_mb_fp32": 42.72,
+  "macs_per_cell": 333106176,
+  "threads": 1,
+  "latency_ms_per_cell_bs1": 10.888041999351117,
+  "latency_ms_per_cell_bs64": 9.302408820303754,
+  "onnx_mb": 42.64,
+  "onnx_latency_ms_per_cell_bs1": 2.5904440008162055,
+  "onnx_max_abs_diff": 1.6689300537109375e-06
+}

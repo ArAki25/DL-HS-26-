@@ -19,7 +19,7 @@ Hier steht, woher jede Zahl im [Notebook](../../notebooks/DL_HS26_Malaria_Dokume
 | 1, 2.3 | Datensatzanalyse, Split-Vergleich | [docs/datenanalyse/](../datenanalyse) | `python scripts/analyze_dataset.py` |
 | 8.1, 8.2 | Zellen finden: Otsu + Watershed und YOLO | [runs/compare/](../../runs/compare), [yolo_val_results.md](../yolo_val_results.md) | `python scripts/compare_detection.py` |
 | 8.4 | SimpleCNN, ResNet-18, MobileNetV3-Small | `cnn_laeufe.json` (`final_*`) | `scripts/train.py` und `scripts/evaluate.py`, die genauen Befehle stehen in der Datei |
-| 8.5 | Zweite Auswertung mit anderem Training | [docs/zweite_auswertung/](../zweite_auswertung/README.md) | Befehle im verlinkten Bericht |
+| 8.5 | Unsere erste Auswertung mit kurzem Training | [docs/erste_auswertung/](../erste_auswertung/README.md) | Befehle am Ende von [bericht.md](../erste_auswertung/bericht.md) |
 | 9 | Parameterstudie | `cnn_laeufe.json` (`ablation_*`) | ebenso |
 | 9.1 | Architektur, Wiederholung mit drei Seeds | [docs/architekturstudie/ergebnisse.json](../architekturstudie/ergebnisse.json) | `python scripts/architecture_study.py` |
 

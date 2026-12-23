@@ -198,10 +198,10 @@ train_loader = DataLoader(train_ds, batch_size=128, sampler=balanced_sampler(tra
 | `src/segmentation.py` | Zellen finden mit Otsu + Watershed |
 | `src/yolo.py` | YOLO vorbereiten und benutzen |
 | `src/detection_eval.py` | Auswertung für das Finden der Zellen |
-| `scripts/` | Programme für Download, Vorbereitung, Training und Auswertung |
+| `scripts/` | Programme für Download, Vorbereitung, Training und Auswertung. `report.py`, `compare_runs.py` und `export_model.py` gehören zur ersten Auswertung |
 | `notebooks/` | Dokumentation und Training in Google Colab |
 | `tests/` | Tests für die Auswertung und die gespeicherten Ergebnisse (`python -m pytest tests`) |
-| `docs/` | Ergebnisse aller Läufe (`docs/ergebnisse/`, `docs/architekturstudie/`), [zweite Auswertung](docs/zweite_auswertung/README.md) mit anderem Training, Datenanalyse (`docs/datenanalyse/`) und YOLO-Vergleich |
+| `docs/` | Ergebnisse aller Läufe (`docs/ergebnisse/`, `docs/architekturstudie/`), [erste Auswertung](docs/erste_auswertung/README.md) mit kurzem Training, Datenanalyse (`docs/datenanalyse/`) und YOLO-Vergleich |
 | `runs/` | finale Modelle und Auswertungen, eigene Läufe nur lokal ([Übersicht](runs/README.md)) |
 
 ## Zusammenarbeit

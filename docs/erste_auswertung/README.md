@@ -1,18 +1,17 @@
-# Zweite Auswertung: Halten die Ergebnisse auch mit einem anderen Training?
+# Erste Auswertung: unsere erste Einordnung
 
-Neben den Hauptmodellen im [Notebook](../../notebooks/DL_HS26_Malaria_Dokumentation.ipynb) (Abschnitt 8.4) haben wir dieselben drei Netze ein zweites Mal trainiert, mit anderen Einstellungen und auf der CPU. Einige Zahlen weichen deshalb vom Notebook ab.
+Bevor wir die Hauptmodelle lange auf der GPU trainiert haben, haben wir dieselben drei Netze kürzer auf der CPU trainiert und ausgewertet. Der ganze Bericht dazu ist [bericht.md](bericht.md) (19. Dezember 2026, Janarthanan Ragunathan).
 
-**Für die Abgabe gelten die Zahlen im Notebook.** Diese Seite zeigt, welche Aussagen in beiden Auswertungen gleich sind und welche nicht.
-
-Der ganze Bericht und der Code dazu stehen auf dem [Stand der zweiten Auswertung](https://github.com/ArAki25/DL-HS-26-/blob/fbb89eef22abfe8a5734b661e8603cfcf8540916/docs/analyse.md) (19. Dezember 2026).
+**Als Endergebnis gelten die Zahlen im [Notebook](../../notebooks/DL_HS26_Malaria_Dokumentation.ipynb).** Diese Seite zeigt, was sich seither geändert hat und welche Aussagen in beiden Auswertungen gleich sind.
 
 ## Was anders war
 
-| | Notebook (Hauptmodelle) | Zweite Auswertung |
+| | Notebook (Hauptmodelle) | Erste Auswertung |
 |---|---|---|
 | Rechner | Google Colab, Tesla T4 | CPU mit 4 Kernen |
 | Training | 20 Epochen mit je 67'571 Zellen, rund 1.35 Mio. gezogene Zellen | 12 Epochen (`SimpleCNN` 15) mit je 16'384 Zellen, rund 0.20 (0.25) Mio. gezogene Zellen |
 | Lernrate der vortrainierten Netze | `1e-3` für alle Schichten | `1e-3` für den Kopf, `1e-4` für den Rest, 1 Epoche Warmup |
+| Senken der Lernrate | nach jeder Epoche | nach jedem Batch |
 | Zellen am Bildrand (nur beim Finden der Zellen) | nicht annotierte Randzellen werden ignoriert | zählen noch als Fehler, die Korrektur kam erst danach |
 | YOLO-Schwelle, auf der Validierung gewählt | 0.40 | 0.65 bis 0.70, wegen der gezählten Randzellen |
 
@@ -22,7 +21,7 @@ Aufteilung der Bilder, Farbnormalisierung, Sampler und Augmentation waren gleich
 
 Macro-F1 über die vorhandenen Klassen:
 
-| Modell | Val, Notebook | Val, zweite Auswertung | Test, Notebook | Test, zweite Auswertung |
+| Modell | Val, Notebook | Val, erste Auswertung | Test, Notebook | Test, erste Auswertung |
 |---|:---:|:---:|:---:|:---:|
 | `SimpleCNN` | **0.851** | 0.811 | **0.651** | 0.488 |
 | `ResNet-18` | 0.810 | **0.832** | 0.569 | 0.552 |
@@ -39,7 +38,7 @@ Macro-F1 über die vorhandenen Klassen:
 - **Die Stadien klappen auf der neuen Kamera viel schlechter** als auf der Validierung, bei allen Netzen.
 - **Augmentation hilft.** Im Notebook gilt das für `SimpleCNN` auf der Validierung (Abschnitt 9.1). Hier gilt es für `ResNet-18` auch im Test: 87.1 % statt 70.3 % erkannte infizierte Zellen, +16.8 Prozentpunkte [+11.1, +22.9].
 
-## Was nur hier getestet wurde
+## Was wir nur hier getestet haben
 
 **Die ganze Kette mit `ResNet-18`.** Eine infizierte Zelle zählt hier als erkannt, wenn sie gefunden *und* als infiziert eingestuft wurde:
 
@@ -57,8 +56,12 @@ Mit der korrigierten Schwelle von 0.40 findet YOLO mehr Zellen, die Werte mit YO
 
 ## Dateien
 
-| Datei | Inhalt |
-|---|---|
-| [results.md](results.md), [results.json](results.json) | Einordnen der Zellen, Validierung und Test |
-| [run_comparisons.md](run_comparisons.md) | Vergleiche zwischen je zwei Modellen mit Konfidenzintervall |
-| [summary_val_full.md](summary_val_full.md), [summary_test_full.md](summary_test_full.md) | Finden der Zellen und ganze Kette, noch ohne die Korrektur der Randzellen |
+| Datei | Inhalt | Skript |
+|---|---|---|
+| [bericht.md](bericht.md) | der ganze Bericht mit allen Befehlen | |
+| [results.md](results.md), [results.json](results.json) | Einordnen der Zellen, Validierung und Test | `scripts/report.py` |
+| [run_comparisons.md](run_comparisons.md) | Vergleiche zwischen je zwei Modellen mit Konfidenzintervall, Korrektur der Stadien-Mischung | `scripts/compare_runs.py` |
+| [detection/](detection) | Finden der Zellen und ganze Kette, noch ohne die Korrektur der Randzellen | `scripts/compare_detection.py` |
+| `export_*.json` | Grösse und Geschwindigkeit der Modelle auf der CPU | `scripts/export_model.py` |
+
+Die Gewichte dieser Modelle liegen nicht im Repository.
